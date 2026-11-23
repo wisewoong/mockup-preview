@@ -37,7 +37,26 @@
 
   <form class="stack" id="frm" novalidate aria-label="방송국 설정">
     <fieldset class="stack panel" id="fs" style="margin:0"><legend class="sr">설정 입력</legend>
-    <section class="stack" aria-labelledby="h-pf">
+    <section class="stack" aria-labelledby="h-me">
+      <h2 id="h-me">목회자 프로필</h2>
+      <div class="field"><label class="label" for="pn-nick">닉네임 (필수)</label>
+        <input class="input" id="pn-nick" autocomplete="off" value="샘플 닉네임" aria-describedby="pn-nick-h pn-nick-e">
+        <span class="help" id="pn-nick-h">바꾸면 <span class="slot">변경 간격(Q39)</span> 동안 다시 바꿀 수 없어요 · 이미 쓰는 닉네임은 쓸 수 없어요 · 마지막 변경 <span class="slot">날짜</span></span>
+        <span class="err" id="pn-nick-e" role="alert" hidden></span></div>
+      <div class="field"><label class="label" for="pn-intro">목회자 소개</label>
+        <textarea class="textarea" id="pn-intro" rows="3" aria-describedby="pn-intro-h">샘플 소개 글</textarea>
+        <span class="help" id="pn-intro-h">시청자에게 보여요. 계좌번호·연락처·외부 결제 링크는 쓸 수 없어요</span></div>
+      <p class="help">알림은 <a href="../user-site/notification-settings.html">알림 설정</a>, 로그인·계정은 <a href="../user-site/account.html">계정</a>에서 바꿔요 (시청자 사이트)</p>
+    </section>
+
+    <section class="stack" aria-labelledby="h-fe" style="margin-top:24px">
+      <h2 id="h-fe">대표 콘텐츠</h2>
+      <div class="field"><label class="label" for="feat">방송국 첫 화면에 보여 줄 콘텐츠</label>
+        <select class="input" id="feat"><option value="">지정하지 않음 (최근 콘텐츠를 보여 줘요)</option><option>샘플 영상 1</option><option>샘플 영상 2</option></select>
+        <span class="help">공개 중인 영상만 고를 수 있어요. 공개를 내리면 대표 지정이 풀려요 · 목록에 공개 영상이 없으면 고를 수 없어요.</span></div>
+    </section>
+
+    <section class="stack" aria-labelledby="h-pf" style="margin-top:24px">
       <h2 id="h-pf">프로필</h2>
       <div class="field"><label class="label" for="nm">방송국 이름 (필수)</label>
         <input class="input" id="nm" autocomplete="off" value="샘플 방송국" aria-describedby="nm-h nm-e" required>
@@ -145,6 +164,10 @@
     d.s = 'saving'; window.mockRender();
     clearTimeout(timer); timer = setTimeout(function () { d.s = 'saved'; initVis = curVis(); window.mockRender(); var n = $('n-saved'); n.focus(); }, 1000);
   }
+  $('frm').addEventListener('submit', function (e) { // 닉네임 검증(기존 제출 처리보다 먼저)
+    var n = $('pn-nick'), er = $('pn-nick-e'), bad = !n.value.trim();
+    er.hidden = !bad; er.textContent = bad ? '오류: 닉네임을 입력해 주세요' : ''; if (bad) { n.setAttribute('aria-invalid', 'true'); e.preventDefault(); e.stopImmediatePropagation(); n.focus(); } else n.removeAttribute('aria-invalid');
+  }, true);
   $('frm').addEventListener('submit', function (e) {
     e.preventDefault();
     var hit = HIT.test($('nm').value) ? 'name' : HIT.test($('it').value) ? 'intro' : '';

@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="operator-shell.css">
 <link rel="stylesheet" href="operator-verify.css">
 </head>
-<body data-default="role:super s:normal">
+<body data-default="role:super s:normal t:refund">
 <header id="site-header" data-active="refunds"></header>
 <div class="mockbar"><div class="wrap">
   <div data-rolebar></div>
@@ -19,13 +19,15 @@
   <nav id="op-nav" class="op-nav" aria-label="운영사 메뉴"></nav>
   <main class="op-main stack">
     <h1>환불·결제 오류</h1>
-    <p class="muted small">환불 가능 여부·기간 <span class="slot">법무 확인 전</span></p>
+    <p class="muted small" data-show="t=refund">환불 가능 여부·기간 <span class="slot">법무 확인 전</span></p>
+
+    <div class="chips" role="group" aria-label="보기"><button class="chip" type="button" data-set="t:refund">환불·결제 오류</button><button class="chip" type="button" data-set="t:gap">미지급 보정</button></div>
 
     <section data-show="s=loading" role="status" aria-busy="true"><p class="muted">불러오는 중</p><div class="skeleton" style="height:160px"></div></section>
     <div class="notice danger" role="alert" data-show="s=loaderr"><strong>목록을 불러오지 못했어요</strong><p style="margin-top:8px"><button class="btn" type="button" data-set="s:normal">다시 시도</button></p></div>
     <div class="empty" data-show="s=empty"><p><strong>접수된 건이 없어요</strong></p></div>
 
-    <div class="stack" data-show="s=normal|closed|saveerr">
+    <div class="stack" data-show="s=normal|closed|saveerr t=refund">
       <div class="tbl-wrap cards v"><table><caption class="sr">접수 목록 (샘플)</caption>
         <thead><tr><th scope="col">접수일</th><th scope="col">사용자</th><th scope="col">결제 건</th><th scope="col">상태</th><th scope="col">정산</th><th scope="col"><span class="sr">상세</span></th></tr></thead>
         <tbody>
@@ -54,8 +56,35 @@
         </form>
       </section>
     </div>
+    <div class="stack" data-show="s=normal|closed|saveerr t=gap">
+      <section aria-labelledby="h-rec"><h2 id="h-rec">결제 대사 요약</h2>
+        <div class="cur" style="margin-top:8px">
+          <div><span class="muted">대사 대상</span><span class="v"><span class="slot">N</span></span></div>
+          <div><span class="muted">일치</span><span class="v"><span class="slot">N</span></span></div>
+          <div><span class="muted">불일치</span><span class="v"><span class="slot">N</span></span></div>
+          <div><span class="muted">미지급</span><span class="v" id="gap-n"><span class="slot">N</span></span></div>
+          <p class="muted small" style="flex-basis:100%">마지막 대사 <span class="slot">샘플 시각</span> · PG 조회로 성공이 확인된 건은 자동 지급할 수 있고, 불일치·이상 건은 항상 사람이 승인해요. 자동 보정 한도 <span class="slot">정책 값</span></p>
+        </div></section>
+      <div class="notice" role="note"><strong>사용자 화면에는 ‘결제 확인 중’으로 보여요</strong><p class="small">지급이 끝나기 전까지 사용자에게 ‘결제 확인 중’을 보여 줘요. 길어지면 필수 통지를 보내요 <span class="slot">기준 시간 미정</span>. 법적 시한은 법무 확인 전이에요.</p></div>
+      <div class="notice danger" role="alert" data-show="s=saveerr"><strong>저장하지 못했어요</strong><p>입력한 사유는 그대로 두었어요. 잠시 뒤 다시 시도해 주세요.</p></div>
+      <p class="notice" role="status" id="gap-ok" tabindex="-1" hidden><strong>보정을 처리했어요</strong>사용자의 ‘결제 확인 중’이 풀리고 지급 알림이 가요. 처리 기록은 감사 로그에 남아요.</p>
+      <div class="tbl-wrap cards v"><table><caption class="sr">결제 대사 불일치·미지급 목록 (샘플)</caption>
+        <thead><tr><th scope="col">대사일</th><th scope="col">사용자</th><th scope="col">결제 건</th><th scope="col">대사 결과</th><th scope="col">상태</th><th scope="col">사용자 화면</th><th scope="col"><span class="sr">처리</span></th></tr></thead>
+        <tbody>
+          <tr data-g="1"><td data-label="대사일">샘플 날짜</td><td data-label="사용자">샘플닉네임A</td><td class="c-title">샘플 결제 #11</td><td data-label="대사 결과">PG 성공 · 지급 없음</td><td class="c-tag"><span class="tag wait">미지급</span></td><td data-label="사용자 화면"><span class="tag wip">결제 확인 중</span></td><td class="c-act"><button class="btn" type="button" data-gap="1" data-n="샘플 결제 #11" data-r="PG 성공 · 지급 없음 (자동 지급 한도 안 · 사람 승인 필요 여부는 정책)">보정 처리</button></td></tr>
+          <tr data-g="2"><td data-label="대사일">샘플 날짜</td><td data-label="사용자">샘플닉네임B</td><td class="c-title">샘플 결제 #12</td><td data-label="대사 결과">금액 불일치 (이상 건)</td><td class="c-tag"><span class="tag bad">사람 승인 필요</span></td><td data-label="사용자 화면"><span class="tag wip">결제 확인 중</span></td><td class="c-act"><button class="btn" type="button" data-gap="1" data-n="샘플 결제 #12" data-r="금액 불일치 · 이상 건은 항상 사람이 승인">보정 처리</button></td></tr>
+          <tr><td data-label="대사일">샘플 날짜</td><td data-label="사용자">샘플닉네임C</td><td class="c-title">샘플 결제 #13</td><td data-label="대사 결과">PG 성공 · 지급 없음</td><td class="c-tag"><span class="tag ok">보정 완료</span></td><td data-label="사용자 화면"><span class="tag off">해제됨</span></td><td class="c-act"><span class="muted small">처리자 샘플 운영자</span></td></tr>
+        </tbody></table></div>
+    </div>
   </main>
 </div>
+
+<dialog id="gap-dlg" aria-labelledby="gap-t"><h2 id="gap-t">미지급을 보정할까요?</h2>
+  <dl class="kv" style="margin-top:12px"><dt>결제 건</dt><dd id="g-n"></dd><dt>대사 결과</dt><dd id="g-r"></dd><dt>지급 내용</dt><dd>열매 <span class="slot">N</span> 지급</dd></dl>
+  <label class="field" style="margin-top:12px"><span class="label">보정 사유 <span class="muted">필수</span></span><textarea class="textarea" id="g-why" rows="3" aria-describedby="g-e"></textarea><span class="err" id="g-e" hidden>사유를 입력해 주세요.</span></label>
+  <p style="margin-top:12px">사용자의 ‘결제 확인 중’이 풀리고 지급 알림이 가요.</p>
+  <p class="muted small">원장에 지급 기록이 추가돼요. 잘못 보정하면 덮어쓰지 않고 반대 기록으로 바로잡아요. 담당자와 시각이 기록돼요.</p>
+  <div class="row" style="margin-top:20px;justify-content:flex-end"><button class="btn" type="button" data-close autofocus>취소</button><button class="btn danger" type="button" id="g-go">보정 처리</button></div></dialog>
 
 <script src="operator-shell.js"></script>
 <script>
@@ -65,6 +94,20 @@
     var bad = !$('why').value.trim();
     $('why-e').hidden = !bad; $('why').setAttribute('aria-invalid', String(bad)); $('saved').hidden = bad;
     if (bad) $('why').focus();
+  });
+  var cur = null;
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-gap]'); if (!t) return;
+    cur = t; $('g-n').textContent = t.dataset.n; $('g-r').textContent = t.dataset.r; $('g-why').value = ''; $('g-e').hidden = true;
+    var d = $('gap-dlg'); d._opener = t; d.showModal();
+  });
+  $('g-go').addEventListener('click', function () {
+    var bad = !$('g-why').value.trim(); $('g-e').hidden = !bad; $('g-why').setAttribute('aria-invalid', String(bad));
+    if (bad) { $('g-why').focus(); return; }
+    var tr = cur.closest('tr'); tr.querySelector('.c-tag').innerHTML = '<span class="tag ok">보정 완료</span>';
+    tr.querySelector('[data-label="사용자 화면"]').innerHTML = '<span class="tag off">해제됨</span>';
+    tr.querySelector('.c-act').innerHTML = '<span class="muted small">처리자 샘플 운영자</span>';
+    $('gap-dlg').close(); var m = $('gap-ok'); m.hidden = false; m.focus();
   });
   window.mockRender();
 })();

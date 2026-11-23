@@ -34,6 +34,11 @@
 <div class="notice danger" role="alert" data-show="state=error"><strong>불러오지 못했어요</strong><p style="margin-top:8px"><button class="btn lnk" type="button" data-set="state:list">다시 시도</button></p></div>
 <div role="status" data-show="state=loading" aria-label="불러오는 중"><div class="skeleton" style="height:96px"></div><div class="skeleton" style="height:96px;margin-top:12px"></div><div class="skeleton" style="height:96px;margin-top:12px"></div></div>
 <ul class="plain st-cards" data-show="state=list|one|many">
+<li class="item" data-show="state=list|many">
+  <div><p><strong>은혜교회 방송국</strong> <span class="tag wait">초대 대기</span></p>
+  <p class="help">매니저로 초대했어요 · 초대한 사람 <span class="slot">닉네임</span> · <span class="slot">7일</span> 뒤 만료</p></div>
+  <div class="act"><button class="btn lnk" type="button" data-open="inv-dlg" aria-label="은혜교회 방송국 초대 응답">수락·거절</button></div>
+</li>
 <li class="item">
   <div><p><strong>샘플 방송국</strong> <span class="tag host">소유자</span><span class="tag live">LIVE</span></p>
   <p class="help"><span class="tag">마지막 사용</span> <span class="slot">날짜 시각</span></p>
@@ -63,6 +68,21 @@
 </div>
 </div></main>
 
+<dialog class="sheet" id="inv-dlg" aria-labelledby="inv-t"><h2 id="inv-t">은혜교회 방송국 초대</h2>
+  <div id="inv-body"><p style="margin-top:12px">매니저로 초대받았어요. 수락하면 방송 중 채팅 관리를 도울 수 있어요. 후원 내용과 정산은 보이지 않아요.</p>
+  <p class="muted small" style="margin-top:8px">거절하면 초대한 사람에게 알림이 가요 <span class="slot">알림 문구</span>.</p>
+  <div class="row" style="margin-top:20px;justify-content:flex-end"><button class="btn" type="button" id="inv-no" autofocus>거절</button><button class="btn primary" type="button" id="inv-yes">수락</button></div></div>
+  <div id="inv-res" role="status" hidden><p style="margin-top:12px"></p><div class="row" style="margin-top:20px;justify-content:flex-end"><button class="btn" type="button" data-close>닫기</button></div></div>
+</dialog>
 <script src="mock.js"></script>
+<script>
+(function () {
+  var d = document.getElementById('inv-dlg'), r = document.getElementById('inv-res');
+  function done(t) { document.getElementById('inv-body').hidden = true; r.hidden = false; r.querySelector('p').innerHTML = t; r.querySelector('button').focus(); }
+  document.getElementById('inv-yes').addEventListener('click', function () { done('초대를 수락했어요. <a href="stations.html">방송국 선택</a>에서 들어갈 방송국을 고르세요.'); });
+  document.getElementById('inv-no').addEventListener('click', function () { done('초대를 거절했어요. 초대한 사람에게 알렸어요.'); });
+  d.addEventListener('close', function () { document.getElementById('inv-body').hidden = false; r.hidden = true; });
+})();
+</script>
 </body>
 </html>

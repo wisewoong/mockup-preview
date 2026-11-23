@@ -53,7 +53,8 @@
     retry: S(P('M20 12a8 8 0 11-2.5-5.8M20 4v5h-5')),
     user: S('<circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2.2"/>' + P('M4 21a8 8 0 0116 0')),
     site: S(P('M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5')),
-    copy: S(P('M9 9h11v11H9zM5 15V4h11'))
+    copy: S(P('M9 9h11v11H9zM5 15V4h11')),
+    bell: S(P('M6 17v-6a6 6 0 0112 0v6l2 2H4z') + P('M10 21h4'))
   };
   window.mockIcons = function (root) {
     (root || document).querySelectorAll('[data-icon]:not([data-iconed])').forEach(function (el) {
@@ -72,13 +73,39 @@
 (function () {
   var b = document.body, q = new URLSearchParams(location.search), H = document.getElementById('site-header');
   var ROLE = { owner: '소유자', adm0: '관리자', admall: '관리자', mgr: '매니저' };
-  var D = { dashboard: ['dashboard', 'dashboard.html', '대시보드'], live: ['live', 'live-start.html', '라이브 시작'], videos: ['videos', 'videos.html', '영상'], donation: ['donation', 'donation-settings.html', '후원 설정'], stats: ['stats', 'stats.html', '현황'], settlements: ['settlements', 'settlements.html', '정산'], chat: ['chat', 'live-control.html', '채팅 관리'], members: ['members', 'members.html', '구성원'], notices: ['notices', 'notices.html', '공지'] };
+  var D = { dashboard: ['dashboard', 'dashboard.html', '대시보드'], live: ['live', 'live-start.html', '라이브 시작'], videos: ['videos', 'videos.html', '영상'], donation: ['donation', 'donation-settings.html', '후원 설정'], stats: ['stats', 'stats.html', '현황'], settlements: ['settlements', 'settlements.html', '정산'], chat: ['chat', 'live-control.html', '채팅 관리'], members: ['members', 'members.html', '구성원'], notices: ['notices', 'notices.html', '공지'], schedule: ['schedule', 'schedule.html', '예약'] };
   var ST = '샘플 방송국'; // 방송국명은 샘플
+  // 알림 샘플(알림함·헤더 배지 공용): [id, 점 색, 유형 글자, 제목, 요약, 이동, 볼 수 있는 역할(O 소유자·A 관리자·M 매니저), 안 읽음]
+  var PN = window.PN = [
+    ['v1', 'ok', '인증 결과', '목사 인증이 승인됐어요', '인증 배지가 방송국에 표시돼요', 'verification.html', 'OA', 1],
+    ['v2', 'wait', '인증 결과', '목사 인증에 보완이 필요해요', '안내된 서류를 다시 올려 주세요', 'verification.html', 'OA', 1],
+    ['v3', 'bad', '인증 결과', '목사 인증이 반려됐어요', '사유와 다시 신청하는 방법을 확인해 보세요', 'verification.html', 'OA', 0],
+    ['v4', 'wip', '인증 결과', '인증 취소 여부를 검토하고 있어요', '검토 결과는 알림으로 다시 알려 드려요', 'verification.html', 'OA', 0],
+    ['s1', 'wait', '제재·이의', '방송국에 제한 조치가 적용됐어요', '사유와 이의제기 방법을 확인해 보세요', 'sanctions.html', 'OA', 1],
+    ['s2', 'ok', '제재·이의', '이의제기 결과가 나왔어요', '결과와 이후 안내를 확인해 보세요', 'sanctions.html', 'OA', 0],
+    ['r1', 'ok', '영상 재처리', '영상 재처리가 끝났어요', '영상 목록에서 상태를 확인해 보세요', 'videos.html', 'OA', 1],
+    ['p1', 'ok', '정산', '정산 지급이 완료됐어요', '정산 내역에서 확인해 보세요', 'settlements.html', 'O', 1],
+    ['p2', 'bad', '정산', '정산 지급에 실패했어요', '수령 정보를 확인하고 운영팀에 문의해 주세요', 'settlements.html', 'O', 0],
+    ['p3', 'wait', '정산', '정산이 보류됐어요', '보류 사유는 정산 내역에서 볼 수 있어요', 'settlements.html', 'O', 0],
+    ['p4', 'bad', '정산', '수령 정보가 반려됐어요', '반려 사유를 확인하고 다시 제출해 주세요', 'payout-info.html', 'O', 0],
+    ['d1', 'wip', '정책 안내', '후원 한도가 조정됐어요', '조정된 범위 안으로 설정이 바뀌었어요', 'donation-settings.html', 'O', 0],
+    ['d2', 'wip', '정책 안내', '수수료 정책이 바뀔 예정이에요', '적용 시작일 전에 내용을 확인해 보세요', 'donation-settings.html', 'O', 0],
+    ['t1', 'ok', '파트너', '파트너로 지정됐어요', '적용되는 수수료는 정산 화면에서 볼 수 있어요', 'settlements.html', 'O', 0],
+    ['t2', 'off', '파트너', '파트너 지정이 해제됐어요', '해제 이후 정산부터 기본 수수료가 적용돼요', 'settlements.html', 'O', 0],
+    ['q1', 'ok', '문의 답변', '문의에 답변이 달렸어요', '운영팀 문의에서 답변을 확인해 보세요', 'inquiry.html', 'OA', 0],
+    ['m1', 'wip', '구성원', '방송국 구성원으로 초대받았어요', '수락 또는 거절할 수 있어요', 'members.html', 'OAM', 1],
+    ['m2', 'off', '구성원', '구성원 역할이 해제됐어요', '해제된 역할의 화면은 더 이상 볼 수 없어요', 'members.html', 'OAM', 0],
+    ['c1', 'wip', '약관 개정', '이용약관이 바뀔 예정이에요', '시행일 전에 변경 내용을 확인해 보세요', 'consent.html', 'OA', 0],
+    ['n1', 'off', '운영 공지', '말씀ON 운영 공지가 올라왔어요', '공지에서 전체 내용을 볼 수 있어요', 'notices.html', 'OAM', 0, '운영사가 올린 전체 공지예요. 매니저는 방송국 공지 화면을 볼 수 없어서 이 알림에서 바로 내용을 보여 드려요. 공지 내용은 샘플이에요.']
+  ];
+  var PR = window.pnRead = {};
+  window.pnItems = function (role) { var k = role === 'owner' ? 'O' : role === 'mgr' ? 'M' : 'A'; return PN.filter(function (n) { return n[6].indexOf(k) > -1; }); };
+  window.pnUnread = function (role) { return window.pnItems(role).filter(function (n) { return n[7] && !PR[n[0]]; }).length; };
   function nav(role, a, tab) {
     // PC: 소유자 전체(정산은 소유자만), 관리자(전체 부여)는 정산 제외, 부여 없는 관리자는 라이브 시작·후원 설정도 숨김, 매니저는 채팅 관리만
     // 하단 탭은 4항목 이내(대시보드·라이브·영상·현황), 나머지는 내 정보 메뉴
     var K = role === 'mgr' ? ['chat'] : role === 'adm0' ? ['dashboard', 'videos', 'chat', 'stats'] : tab ? ['dashboard', 'live', 'videos', 'stats'] : ['dashboard', 'live', 'videos', 'donation', 'stats'].concat(role === 'owner' ? ['settlements'] : []);
-    if (!tab && role !== 'mgr') K.push('notices', 'members'); // 방송국 공지: 소유자·관리자만(매니저 숨김), 하단 4칸에는 못 넣어 '내 정보' 대화상자로
+    if (!tab && role !== 'mgr') K.push('schedule', 'notices', 'members'); // 방송국 공지: 소유자·관리자만(매니저 숨김), 하단 4칸에는 못 넣어 '내 정보' 대화상자로
     return K.map(function (k) { var n = D[k]; return '<a href="' + n[1] + '"' + (a === n[0] || (a === 'live' && n[0] === 'chat') ? ' aria-current="page"' : '') + '>' + n[2] + '</a>'; }).join('');
   }
   if (q.get('theme')) document.documentElement.dataset.theme = q.get('theme');
@@ -94,13 +121,13 @@
     H.innerHTML = '<div class="wrap"><a class="brand" href="dashboard.html">말씀ON 목회자</a><nav class="nav" aria-label="주 메뉴"></nav>' +
       (multi ? '<button class="btn who" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="st-dlg" data-open="st-dlg"><strong>' + ST + '</strong><span class="tag role"></span><span class="caret" aria-hidden="true">▾</span></button>'
         : '<span class="who"><strong>' + ST + '</strong> <span class="tag role"></span></span>') +
-      '<div class="htools"><a class="btn ib hbtn hide-m" href="../user-site/main.html" data-icon="site" data-label="시청자 사이트로 이동">사이트 이동</a>' +
+      '<div class="htools"><a class="btn ib hbtn bellbtn" href="notifications.html" data-icon="bell" data-label="알림">알림</a><a class="btn ib hbtn hide-m" href="../user-site/main.html" data-icon="site" data-label="시청자 사이트로 이동">사이트 이동</a>' +
       '<button class="btn hbtn" type="button" data-open="me-dlg" data-icon="user" data-label="내 정보">내 정보</button></div></div>';
     window.mockIcons(H);
     var T = document.createElement('nav'); T.className = 'bottombar four'; T.setAttribute('aria-label', '하단 메뉴'); document.body.appendChild(T);
     meDlg = document.createElement('dialog'); meDlg.id = 'me-dlg'; meDlg.setAttribute('aria-labelledby', 'me-t');
     meDlg.innerHTML = '<h2 id="me-t">내 정보</h2><p class="muted small" style="margin-top:4px">' + ST + ' · <span class="role"></span></p>' +
-      '<ul class="plain" style="margin-top:12px"><li id="me-donation"><a href="donation-settings.html">후원 설정</a></li><li id="me-settle"><a href="settlements.html">정산 내역</a></li><li id="me-notices"><a href="notices.html">방송국 공지</a></li><li id="me-members"><a href="members.html">구성원</a></li><li id="me-station"><a href="station-settings.html">방송국 설정</a></li><li id="me-sanc"><a href="sanctions.html">제재 안내</a></li><li id="me-verify"><a href="verification.html">목사 인증</a></li><li id="me-inquiry"><a href="inquiry.html">운영팀 문의</a></li><li id="me-stations"><a href="stations.html">방송국 선택</a></li><li><a href="create-station.html">새 방송국 만들기</a></li><li><a href="../user-site/main.html">사이트 이동 (시청자 사이트)</a></li><li><a href="../user-site/history.html">내 정보 (시청자 사이트)</a></li></ul>' +
+      '<ul class="plain" style="margin-top:12px"><li id="me-notifications"><a href="notifications.html">알림 <span class="muted small me-cnt"></span></a></li><li id="me-donation"><a href="donation-settings.html">후원 설정</a></li><li id="me-settle"><a href="settlements.html">정산 내역</a></li><li id="me-schedule"><a href="schedule.html">방송 예약</a></li><li id="me-payout"><a href="payout-info.html">수령 정보</a></li><li id="me-notices"><a href="notices.html">방송국 공지</a></li><li id="me-members"><a href="members.html">구성원</a></li><li id="me-station"><a href="station-settings.html">방송국 설정</a></li><li id="me-sanc"><a href="sanctions.html">제재 안내</a></li><li id="me-verify"><a href="verification.html">목사 인증</a></li><li id="me-inquiry"><a href="inquiry.html">운영팀 문의</a></li><li id="me-stations"><a href="stations.html">방송국 선택</a></li><li><a href="create-station.html">새 방송국 만들기</a></li><li><a href="../user-site/main.html">사이트 이동 (시청자 사이트)</a></li><li><a href="../user-site/notification-settings.html">알림 설정 (시청자 사이트)</a></li><li><a href="../user-site/account.html">계정 (시청자 사이트)</a></li><li><a href="../user-site/history.html">내 정보 (시청자 사이트)</a></li></ul>' +
       '<div class="row" style="margin-top:20px;justify-content:flex-end"><button class="btn" type="button" data-close>닫기</button></div>';
     document.body.appendChild(meDlg);
     // Esc·닫기 어느 쪽으로 닫아도 열었던 버튼으로 포커스 복귀(close 이벤트 한 곳에서만)
@@ -127,7 +154,11 @@
     if (H) {
       H.querySelector('.nav').innerHTML = nav(role, a);
       document.querySelector('.bottombar').innerHTML = nav(role, a, true);
-      [['me-notices', role === 'mgr'], ['me-members', role === 'mgr'], ['me-station', role === 'mgr'], ['me-sanc', role === 'mgr'], ['me-verify', role === 'mgr'], ['me-inquiry', role === 'mgr'], ['me-stations', !multi], ['me-donation', role === 'mgr' || role === 'adm0'], ['me-settle', role !== 'owner']].forEach(function (x) { var l = document.getElementById(x[0]); if (l) l.hidden = x[1]; });
+      [['me-schedule', role === 'mgr' || role === 'adm0'], ['me-payout', role !== 'owner'], ['me-notices', role === 'mgr'], ['me-members', role === 'mgr'], ['me-station', role === 'mgr'], ['me-sanc', role === 'mgr'], ['me-verify', role === 'mgr'], ['me-inquiry', role === 'mgr'], ['me-stations', !multi], ['me-donation', role === 'mgr' || role === 'adm0'], ['me-settle', role !== 'owner']].forEach(function (x) { var l = document.getElementById(x[0]); if (l) l.hidden = x[1]; });
+      var un = a === 'notifications' && b.dataset.s === 'empty' ? 0 : window.pnUnread(role), bell = H.querySelector('.bellbtn'), bt = un > 0 ? '알림, 안 읽음 ' + un + '개' : '알림', cn = bell.querySelector('.cnt');
+      if (!cn) { cn = document.createElement('span'); cn.className = 'cnt'; cn.setAttribute('aria-hidden', 'true'); bell.appendChild(cn); }
+      cn.textContent = un > 0 ? un : ''; bell.setAttribute('aria-label', bt); bell.title = bt;
+      var mc = document.querySelector('.me-cnt'); if (mc) mc.textContent = un > 0 ? '안 읽음 ' + un + '개' : '';
       document.querySelector('.bottombar').style.gridTemplateColumns = 'repeat(' + (role === 'mgr' ? 1 : 4) + ',1fr)';
       document.querySelectorAll('.role').forEach(function (r) { r.textContent = ROLE[role] || role; r.classList.remove('host', 'adm', 'mgr'); r.classList.add(role === 'owner' ? 'host' : role === 'mgr' ? 'mgr' : 'adm'); });
     }

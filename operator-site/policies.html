@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>정책 값 관리 - 말씀ON 운영사</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="operator-shell.css">
+</head>
+<body data-default="role:super s:normal t:retention">
+<!-- OP-04·10·11·12, ST-12, TS-05. limits.html 의 "현재→예약→새 버전 추가→이력" 틀을 탭 6개로 재사용. 값·기간은 모두 슬롯(법무·사용자 결정 전). -->
+<header id="site-header" data-active="policies"></header>
+<div class="mockbar"><div class="wrap">
+  <div data-rolebar></div>
+  <div class="group"><b>화면 상태</b><button data-set="s:normal">정상</button><button data-set="s:loading">로딩</button><button data-set="s:loaderr">불러오기 실패</button><button data-set="s:saveerr">저장 실패</button><button data-set="s:conflict">충돌</button><button data-set="s:noperm">권한 없음</button></div>
+</div></div>
+
+<div class="wrap op">
+  <nav id="op-nav" class="op-nav" aria-label="운영사 메뉴"></nav>
+  <main class="op-main stack">
+    <h1>정책 값 관리</h1>
+    <p class="muted small">코드에 고정하지 않는 운영 정책 값이에요. 덮어쓰지 않고 적용 시작일이 있는 새 버전으로 추가해요. 값은 법무·사용자 결정 전이라 모두 <span class="slot">슬롯</span>이에요.</p>
+
+    <div class="empty" data-show="s=noperm"><p><strong>운영자 권한이 없어요</strong></p><p>이 화면은 운영자 권한이 필요해요. 최고 관리자에게 문의해 주세요.</p></div>
+    <section data-show="s=loading" role="status" aria-busy="true"><p class="muted">불러오는 중</p><div class="skeleton" style="height:80px"></div><div class="skeleton" style="height:160px;margin-top:12px"></div></section>
+    <div class="notice danger" role="alert" data-show="s=loaderr"><strong>정책 값을 불러오지 못했어요</strong><p style="margin-top:8px"><button class="btn" type="button" data-set="s:normal">다시 시도</button></p></div>
+
+    <div class="stack" data-show="s=normal|saveerr|conflict">
+      <div class="chips" role="group" aria-label="정책 종류">
+        <button class="chip" type="button" data-set="t:retention">보존 기간</button>
+        <button class="chip" type="button" data-set="t:spam">도배·위반 단계</button>
+        <button class="chip" type="button" data-set="t:limit">구성원 한도</button>
+        <button class="chip" type="button" data-set="t:codes">조정 사유 코드</button>
+        <button class="chip" type="button" data-set="t:flags">기능 노출</button>
+        <button class="chip" type="button" data-set="t:tts">TTS 정책</button>
+      </div>
+      <div class="notice" data-show="role=op"><strong>최고 관리자만 변경할 수 있어요</strong><p class="small">값과 이력은 볼 수 있어요.</p></div>
+      <div class="notice danger" role="alert" data-show="s=saveerr"><strong>저장하지 못했어요</strong><p>입력한 값은 그대로 두었어요. 잠시 뒤 다시 추가해 주세요.</p></div>
+      <div class="notice danger" role="alert" data-show="s=conflict"><strong>다른 운영자가 먼저 바꿨어요</strong><p>입력한 값은 그대로 두었어요. 새로 불러온 뒤 다시 확인해 주세요.</p><p style="margin-top:8px"><button class="btn" type="button" data-set="s:normal">새로 불러오기</button></p></div>
+      <p class="notice" role="status" id="okmsg" hidden><strong>예약 버전으로 추가했어요</strong>아래 예약된 버전에서 확인할 수 있어요. 변경자와 시각이 감사 로그에 남아요.</p>
+      <div id="panel" class="stack"></div>
+    </div>
+  </main>
+</div>
+
+<dialog id="add-dlg" aria-labelledby="add-t"><h2 id="add-t">새 버전을 추가할까요?</h2>
+  <p class="muted small" id="d-tab" style="margin-top:4px"></p>
+  <div class="tbl-wrap" style="margin-top:12px"><table><caption class="sr">변경 전후 비교</caption>
+    <thead><tr><th scope="col">항목</th><th scope="col">현재</th><th scope="col">새 값</th></tr></thead><tbody id="d-rows"></tbody></table></div>
+  <p style="margin-top:12px">적용 시작일 <span id="d-date">—</span>부터 쓰여요.</p>
+  <p class="muted small" id="d-why"></p>
+  <div class="notice danger" style="margin-top:12px" id="d-risk" hidden><strong>노출 상태가 바뀌는 변경이에요</strong>
+    <label class="check" style="margin-top:8px"><input type="checkbox" id="d-ok"> 내용을 확인했어요</label></div>
+  <p class="muted small" style="margin-top:12px">변경자와 시각이 기록돼요. 기존 값은 이력에 남아요.</p>
+  <p class="help" id="d-help" hidden>내용을 확인하면 눌러 볼 수 있어요</p>
+  <div class="row" style="margin-top:20px;justify-content:flex-end"><button class="btn" type="button" data-close autofocus>취소</button><button class="btn primary" type="button" id="d-go">추가</button></div>
+</dialog>
+
+<dialog id="cancel-dlg" aria-labelledby="cx-t"><h2 id="cx-t">예약을 취소할까요?</h2><p class="muted small" style="margin-top:8px">취소하면 이 버전은 적용되지 않아요. 기록은 이력에 남아요.</p>
+  <div class="row" style="margin-top:20px;justify-content:flex-end"><button class="btn" type="button" data-close autofocus>돌아가기</button><button class="btn danger" type="button" data-close>예약 취소</button></div></dialog>
+
+<script src="operator-shell.js"></script>
+<script>
+(function () {
+  var b = document.body, $ = function (i) { return document.getElementById(i); }, S = function (x) { return '<span class="slot">' + x + '</span>'; };
+  // 탭 정의: rows=현재 값 표, fields=새 버전 입력(없으면 rows 로 만든다), risk=확인 체크 필요
+  var T = {
+    retention: { h: '보존 기간 단계표', n: '채팅·댓글·증거 보존은 법적 근거 없는 임시값이에요. 사건 연결 건은 종결 전까지 파기하지 않아요 (법무 확인 대기).',
+      rows: [['채팅·VOD 댓글 일반 보존', '기간'], ['사건 종결 후 증거 보존', '기간'], ['소프트 삭제 사본 보존', '기간'], ['감사 로그 보존', '기간']] },
+    spam: { h: '도배 판단 기준·위반 단계표', n: '위반 단계표는 운영자가 확정할 때 참고하는 정책이에요. 신고 건수만으로 자동 조치하지 않아요. 중대 유형은 소수 목록만 둬요.',
+      rows: [['도배: 같은 내용 반복', '횟수·시간'], ['도배: 단위 시간당 글 수', '건수·시간'], ['일일 신고 한도', '건수'], ['위반 1단계 조치', '조건·조치'], ['위반 2단계 조치', '조건·조치'], ['위반 3단계 조치', '조건·조치'], ['중대 유형 목록', '소수 목록']] },
+    limit: { h: '구성원 한도', n: '한도를 낮춰도 기존 구성원은 유지돼요. 수락 대기 초대도 한도에 포함돼요.',
+      rows: [['방송국 관리자 한도', '명수'], ['매니저 한도', '명수'], ['초대 유효기간', '기간']] },
+    codes: { h: '조정 사유 코드', n: '코드는 삭제하지 않고 사용 중단만 해요. 이미 쓴 정산 조정 기록은 그대로 남아요.',
+      rows: [['결제 오류', '<span class="tag ok">사용 중</span>'], ['중복 결제', '<span class="tag ok">사용 중</span>'], ['부정 거래', '<span class="tag ok">사용 중</span>'], ['탐지로 숨긴 후원', '<span class="tag ok">사용 중</span>'], ['샘플 중단 코드', '<span class="tag off">사용 중단</span>']],
+      fields: [['new', '추가할 코드 이름', 'text'], ['stop', '사용 중단할 코드', 'select', ['결제 오류', '중복 결제', '부정 거래', '탐지로 숨긴 후원']]] },
+    flags: { h: '기능 노출 플래그', n: '2차·보류 기능은 화면에서 숨겨요. 숨김 상태를 바꾸면 사용자·목회자 화면 노출이 달라져요.', risk: 1,
+      rows: [['멤버십 (2차)', '<span class="tag off">숨김</span>'], ['헌금 (수령 주체 확정 전)', '<span class="tag off">숨김</span>'], ['선교 후원·선교 신고 유형', '<span class="tag off">숨김</span>']],
+      fields: [['f1', '멤버십 (2차)', 'select', ['변경 없음', '노출', '숨김']], ['f2', '헌금', 'select', ['변경 없음', '노출', '숨김']], ['f3', '선교 후원·선교 신고 유형', 'select', ['변경 없음', '노출', '숨김']]] },
+    tts: { h: 'TTS 정책', n: 'TTS는 후원 메시지에만 써요. 예배 모드에서는 강제 비활성이라 이 화면에서 켤 수 없어요. 금액 한도는 <a href="limits.html">후원·TTS 한도</a>에서 정해요.',
+      rows: [['TTS 읽기 글자 수 상한', '글자 수'], ['TTS 재생 대기 한도', '건수·시간'], ['공급자 장애 시 텍스트 대체', '정책'], ['예배 모드 TTS', '<span class="tag off">강제 비활성</span> 변경 불가']],
+      fields: [['f1', 'TTS 읽기 글자 수 상한', 'text'], ['f2', 'TTS 재생 대기 한도', 'text'], ['f3', '공급자 장애 시 텍스트 대체', 'select', ['변경 없음', '켜짐', '꺼짐']]] }
+  };
+  var cur = '', fields = [];
+  function val(r) { return /</.test(r[1]) ? r[1] : S(r[1]); }
+  function build(k) {
+    var c = T[k], sup = b.dataset.role === 'super';
+    fields = c.fields || c.rows.map(function (r, i) { return ['f' + i, r[0], 'text']; });
+    $('panel').innerHTML =
+      '<p class="muted small">' + c.n + '</p>' +
+      '<section aria-labelledby="h-cur"><h2 id="h-cur">현재 값: ' + c.h + '</h2><div class="tbl-wrap cards" style="margin-top:8px"><table><caption class="sr">' + c.h + ' 현재 값</caption><thead><tr><th scope="col">항목</th><th scope="col">값</th></tr></thead><tbody>' +
+        c.rows.map(function (r) { return '<tr><th scope="row">' + r[0] + '</th><td data-label="값">' + val(r) + '</td></tr>'; }).join('') + '</tbody></table></div>' +
+        '<p class="muted small" style="margin-top:8px">적용 시작 날짜 ' + S('샘플 날짜') + '</p></section>' +
+      '<section aria-labelledby="h-res"><h2 id="h-res">예약된 버전</h2><div class="item" style="margin-top:8px"><p><strong>적용 시작일 ' + S('샘플 날짜') + '</strong> · ' + c.rows[0][0] + ' 외 ' + S('N') + '개 <span class="tag wait">예약</span> · <span class="muted">등록자 샘플 운영자</span></p>' +
+        '<button class="linkbtn" type="button" id="cx"' + (sup ? '' : ' disabled aria-describedby="cx-why"') + '>예약 취소</button>' + (sup ? '' : ' <span class="help" id="cx-why">최고 관리자만 변경할 수 있어요</span>') + '</div></section>' +
+      '<section aria-labelledby="h-add"><h2 id="h-add">새 버전 추가</h2><p class="muted small" style="margin:4px 0 8px">비워 둔 항목은 현재 값을 그대로 써요.</p>' +
+        (sup ? '<details class="add" open><summary>새 버전 추가</summary><form class="stack" id="frm" onsubmit="return false" aria-label="' + c.h + ' 새 버전" novalidate>' +
+          fields.map(function (f) {
+            var inp = f[2] === 'select' ? '<select class="input" id="f-' + f[0] + '">' + (f[3][0] === '변경 없음' ? '' : '<option value="">변경 없음</option>') + f[3].map(function (o) { return '<option' + (o === '변경 없음' ? ' value=""' : '') + '>' + o + '</option>'; }).join('') + '</select>' : '<input class="input" id="f-' + f[0] + '" placeholder="현재 값 대신 새 값">';
+            return '<label class="field"><span class="label">' + f[1] + '</span>' + inp + '</label>';
+          }).join('') +
+          '<label class="field"><span class="label">적용 시작일 <span class="muted">필수</span></span><span class="help">내일부터 고를 수 있어요 ' + S('사용자 결정 전') + '</span><input class="input" id="f-date" type="date" aria-describedby="f-date-e"><span class="err" id="f-date-e" hidden>내일 이후 날짜를 골라 주세요.</span></label>' +
+          '<label class="field"><span class="label">사유 <span class="muted">필수</span></span><textarea class="textarea" id="f-why" rows="3" aria-describedby="f-why-e"></textarea><span class="err" id="f-why-e" hidden>사유를 입력해 주세요.</span></label>' +
+          '<span class="err" id="f-any-e" hidden>바꿀 항목을 하나 이상 입력해 주세요.</span>' +
+          '<p class="row"><button class="btn primary" type="button" id="add">새 버전 추가</button></p></form></details>'
+        : '<p><button class="btn" type="button" disabled aria-describedby="ro-why">새 버전 추가</button></p><p class="help" id="ro-why">최고 관리자만 변경할 수 있어요</p>') + '</section>' +
+      '<section aria-labelledby="h-his"><h2 id="h-his">이력</h2><div class="tbl-wrap cards" style="margin-top:8px"><table><caption class="sr">' + c.h + ' 이력</caption><thead><tr><th scope="col">적용 시작일</th><th scope="col">변경 내용</th><th scope="col">등록자</th><th scope="col">등록 시각</th><th scope="col">상태</th></tr></thead><tbody>' +
+        [['예약', 'wait'], ['적용 중', 'ok'], ['종료', 'off']].map(function (s) { return '<tr><td data-label="적용 시작일">' + S('샘플 날짜') + '</td><td data-label="변경 내용">' + c.rows[0][0] + ' 외 ' + S('N') + '개</td><td data-label="등록자">샘플 운영자</td><td data-label="등록 시각">샘플 시각</td><td data-label="상태"><span class="tag ' + s[1] + '">' + s[0] + '</span></td></tr>'; }).join('') + '</tbody></table></div></section>';
+    var cx = $('cx'); if (cx && sup) cx.addEventListener('click', function () { var d = $('cancel-dlg'); d._opener = cx; d.showModal(); });
+    var ad = $('add'); if (ad) ad.addEventListener('click', submit);
+    $('okmsg').hidden = true;
+  }
+  function submit() {
+    var c = T[cur], v = fields.map(function (f) { return $('f-' + f[0]).value.trim(); }), any = v.some(Boolean);
+    var bad = { 'f-date': !$('f-date').value, 'f-why': !$('f-why').value.trim() }, first = null;
+    $('f-any-e').hidden = any;
+    Object.keys(bad).forEach(function (k) { $(k + '-e').hidden = !bad[k]; $(k).setAttribute('aria-invalid', String(bad[k])); if (bad[k] && !first) first = $(k); });
+    if (!any) first = first || $('f-' + fields[0][0]);
+    if (first) { first.focus(); return; }
+    $('d-tab').textContent = c.h;
+    $('d-rows').innerHTML = fields.map(function (f, i) { return v[i] ? '<tr><th scope="row">' + f[1] + '</th><td>' + S('현재 값') + '</td><td class="chg">' + v[i].replace(/</g, '&lt;') + '</td></tr>' : ''; }).join('');
+    $('d-date').textContent = $('f-date').value; $('d-why').textContent = '사유: ' + $('f-why').value.trim();
+    $('d-ok').checked = false; $('d-risk').hidden = !c.risk; $('d-go').textContent = '추가';
+    var d = $('add-dlg'); d._opener = $('add'); window.mockAfter(); d.showModal();
+  }
+  window.mockAfter = function () {
+    if (b.dataset.t !== cur && T[b.dataset.t]) { cur = b.dataset.t; if ($('panel')) build(cur); }
+    else if ($('panel') && !$('panel').innerHTML) build(cur);
+    var off = !$('d-risk').hidden && !$('d-ok').checked; $('d-go').disabled = off; $('d-help').hidden = !off;
+  };
+  document.addEventListener('input', function (e) { if (e.target.id === 'd-ok') window.mockAfter(); });
+  // 역할을 바꾸면 패널을 다시 그린다
+  document.addEventListener('click', function (e) { if (e.target.closest('[data-set^="role:"]')) { cur = ''; setTimeout(window.mockAfter, 0); } });
+  $('d-go').addEventListener('click', function () {
+    var g = this; g.disabled = true; g.textContent = '저장 중…';
+    setTimeout(function () {
+      $('add-dlg').close();
+      if (b.dataset.s === 'normal') { cur = ''; window.mockAfter(); $('okmsg').hidden = false; }  // 실패·충돌 상태면 입력값을 그대로 둔다
+      window.mockRender();
+    }, 500);
+  });
+  window.mockRender();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>페이지를 찾을 수 없어요 - 말씀ON</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+  .errp { max-width: 560px; margin: 0 auto; padding: 56px 0 96px; text-align: center; }
+  .errp > * + * { margin-top: 12px; }
+  .errp .row { justify-content: center; }
+  .errp .code { font-size: .9rem; color: var(--muted); }
+  .errp .why { text-align: left; }
+</style>
+</head>
+<body data-default="s:normal">
+<!-- 공통 오류 화면(not-found). 숫자·시각은 슬롯, 안내는 글자로 전달(색 의존 없음) -->
+<header id="site-header"></header>
+<div class="mockbar"><div class="wrap">
+  
+  <p class="muted">공통 오류 화면이에요. 상태 변형은 없어요.</p>
+</div></div>
+<main class="wrap"><div class="errp">
+<p class="code">오류 <span class="slot">404</span></p><h1 id="h-e" tabindex="-1">페이지를 찾을 수 없어요</h1><p>주소가 바뀌었거나 없어진 페이지일 수 있어요. 주소를 다시 확인해 주세요.</p><p><a class="btn primary" href="main.html">홈으로</a></p>
+</div></main>
+<script src="mock.js"></script>
+<script>document.getElementById('h-e').focus();</script>
+</body>
+</html>

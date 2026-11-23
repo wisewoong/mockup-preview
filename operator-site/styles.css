@@ -416,3 +416,16 @@ input[type="checkbox"]:not([role="switch"]):checked, input[type="radio"]:checked
 input[type="radio"]:checked { box-shadow: inset 0 0 0 4px var(--bg); }
 input[type="checkbox"]:not([role="switch"]):checked::after { content: ""; position: absolute; left: 30%; top: 12%; width: 28%; height: 52%; border: solid var(--bg); border-width: 0 3px 3px 0; transform: rotate(45deg); }
 input[type="checkbox"]:not([role="switch"]):disabled, input[type="radio"]:disabled { opacity: .5; }
+
+/* 터치 영역 정책(문장 속 인라인 링크·.mockbar는 예외):
+   모바일(767px 이하)에서 체크박스·라디오는 label 전체가 눌리고 높이 var(--tap) 이상,
+   목록·카드·머리글 안의 이동 링크와 칩·선택 상자는 min-height var(--tap)으로 키운다. 기존 규칙은 수정하지 않고 여기서만 덧붙인다. */
+@media (max-width: 767px) {
+  label:has(> input[type="radio"]), label:has(> input[type="checkbox"]) { min-height: var(--tap); align-items: center; cursor: pointer; }
+  .chips .chip, select.input, summary { min-height: var(--tap); }
+  li > a, .section-head a, .ch-line a, .t > a, a.name, a.nm-link, a.go, dd > a, h1 > a, p > a:only-child:not(.btn):not(.linkbtn),
+  .small > a:only-child, a.linkbtn { display: inline-flex; align-items: center; min-height: var(--tap); }
+}
+@media (max-width: 767px) {
+  .chips .chip, select.input, li > a, .section-head a, .ch-line a, .t > a, a.name, a.nm-link, a.go, dd > a, h1 > a, p > a:only-child:not(.btn):not(.linkbtn), .small > a:only-child, a.linkbtn { min-width: var(--tap); }
+}

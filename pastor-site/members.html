@@ -22,6 +22,7 @@
 <section data-show="role=mgr"><div class="empty"><p><strong>이 화면은 <span class="slot">관리자 이상</span>만 쓸 수 있어요</strong></p><p><a class="btn" href="dashboard.html">대시보드로</a></p></div></section>
 
 <div class="stack" data-show="role=owner|adm0|admall">
+<div class="notice" id="left" role="status" tabindex="-1" hidden><strong>구성원에서 탈퇴했어요</strong><p class="small">초대한 사람과 소유자에게 알렸어요. <a href="stations.html">방송국 선택</a>으로 이동해 주세요.</p></div>
 <div class="mem-head"><h1>구성원</h1><button class="btn primary" type="button" id="inv" data-open="inv-dlg" aria-describedby="inv-why">구성원 초대</button></div>
 <p class="help" id="inv-why" hidden></p>
 <p class="small" id="lim-line"></p>
@@ -38,6 +39,20 @@
     <thead><tr><th scope="col">이름(닉네임)</th><th scope="col">역할</th><th scope="col">상태</th><th scope="col">초대한 사람</th><th scope="col">날짜</th><th scope="col">작업</th></tr></thead>
     <tbody id="tb"></tbody></table>
   <div class="mcards" id="cards"></div>
+</section>
+
+<section class="stack" data-show="s=normal|conflict" aria-labelledby="gh-t" style="margin-top:24px">
+  <h2 id="gh-t">권한 변경 이력</h2>
+  <p class="small muted"><span data-show="role=owner">모든 구성원의 권한 변경이 기록돼요.</span><span data-show="role=adm0|admall">내 권한이 바뀐 기록만 볼 수 있어요.</span> 권한이 바뀌면 대상에게 알림이 가요. 보관 기간 <span class="slot">기간</span></p>
+  <table class="mem"><caption class="sr">권한 변경 이력</caption>
+    <thead><tr><th scope="col">시각</th><th scope="col">변경한 사람</th><th scope="col">대상</th><th scope="col">권한</th></tr></thead>
+    <tbody>
+      <tr><td><span class="slot">날짜·시각</span></td><td>소유자</td><td>샘플 관리자 A</td><td>방송 시작·종료 <span class="tag ok">부여</span></td></tr>
+      <tr><td><span class="slot">날짜·시각</span></td><td>소유자</td><td>샘플 관리자 A</td><td>스트림 키 <span class="tag off">회수</span></td></tr>
+      <tr data-show="role=owner"><td><span class="slot">날짜·시각</span></td><td>소유자</td><td>샘플 관리자 B</td><td>TTS 제어 <span class="tag ok">부여</span></td></tr>
+      <tr data-show="role=owner"><td><span class="slot">날짜·시각</span></td><td>소유자</td><td>샘플 관리자 B</td><td>후원 메시지 확인 <span class="tag off">회수</span></td></tr>
+    </tbody></table>
+  <div class="empty" hidden><p><strong>권한이 바뀐 기록이 없어요</strong></p></div>
 </section>
 
 <p class="help">후원 금액과 정산은 구성원에게 공개되지 않아요. 소유자만 볼 수 있어요.</p>
@@ -61,6 +76,12 @@
   </form>
 </dialog>
 
+<dialog class="sheet" id="leave-dlg" aria-labelledby="leave-t"><h2 id="leave-t">구성원에서 탈퇴할까요?</h2>
+  <p style="margin-top:12px">탈퇴하면 이 방송국의 메뉴와 권한을 더 이상 쓸 수 없어요. 다시 참여하려면 새로 초대를 받아야 해요.</p>
+  <p class="muted small" style="margin-top:8px">초대한 사람(<span class="slot">초대한 사람 닉네임</span>)과 소유자에게 알림이 가요 <span class="slot">알림 문구</span>. 소유자는 탈퇴할 수 없어요 (방송국 폐쇄 또는 소유자 교체 후).</p>
+  <div class="row" style="margin-top:20px;justify-content:flex-end"><button class="btn" type="button" data-close autofocus>취소</button><button class="btn primary" type="button" id="leave-ok">탈퇴하기</button></div>
+</dialog>
+
 <script src="mock.js"></script>
 <script>
 (function () {
@@ -82,13 +103,13 @@
   function me() { return b.dataset.role === 'owner' ? 'owner' : 'adm'; }
   function acts(x) {
     var o = me() === 'owner', h = '', t = function (s) { return '<span class="help" style="margin:0">' + s + '</span>'; };
-    if (x.r === 'owner') return t('변경할 수 없어요 · 소유자 교체는 <a href="inquiry.html">운영팀 문의</a>로');
+    if (x.r === 'owner') return t('변경할 수 없어요 · 소유자 교체는 <a href="inquiry.html">운영팀 문의</a>로 · 소유자는 탈퇴할 수 없어요 (방송국 폐쇄 또는 소유자 교체 후)');
     if (x.st === 'd') return '<span class="sr">작업 없음</span>—';
     var M = function (l) { return window.moreMenu('더보기', l); }, D = function (k) { return 'data-a="' + k + '" data-id="' + x.id + '"'; };
     if (x.st === 'x') return B('다시 보내기', 'lnk', x.id, 'resend');
     if (x.st === 'p') return (o || x.by === '샘플관리자1') ? B('다시 보내기', 'lnk', x.id, 'resend') + M([['초대 취소', '', D('cancel')]]) : t('초대한 사람만 취소할 수 있어요');
     if (x.r === 'admin') {
-      if (!o) return x.id === 'a1' ? t('내 계정이에요 · 탈퇴는 <a href="dashboard.html">내 역할</a>에서') : t('소유자만 변경·해제할 수 있어요');
+      if (!o) return x.id === 'a1' ? '<button class="btn lnk bad" type="button" data-open="leave-dlg">구성원에서 탈퇴</button>' : t('소유자만 변경·해제할 수 있어요');
       var n = on[x.id].reduce(function (s, v) { return s + v; }, 0);
       return '<button class="btn lnk ik" type="button" data-a="tg" data-id="' + x.id + '" aria-expanded="' + !!open[x.id] + '" aria-controls="g-' + x.id + '">권한 부여 ' + n + '/5 ' + (open[x.id] ? '▴' : '▾') + '</button>' + M([['역할 변경', '', D('role')], ['해제', 'bad', D('del')]]);
     }
@@ -156,6 +177,7 @@
     if (i === 3) { e.target.checked = !e.target.checked; msg[k] = 'err'; } else { on[p[0]][i] = e.target.checked ? 1 : 0; msg[k] = 'ok'; }
     window.mockRender(); var c = document.querySelector('[data-g="' + g + '"]'); if (c) c.focus();
   });
+  $('leave-ok').addEventListener('click', function () { $('leave-dlg').close(); $('left').hidden = false; $('left').focus(); });
   window.mockRender();
 })();
 </script>

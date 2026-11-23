@@ -24,14 +24,14 @@
   <div class="group"><b>상태</b>
     <button data-set="s:normal">정상</button><button data-set="s:empty">내역 없음</button><button data-set="s:guest">비로그인</button><button data-set="s:loading">로딩</button><button data-set="s:balfail">잔액 실패</button><button data-set="s:error">목록 실패</button><button data-set="s:pending">처리 중 결제</button><button data-set="s:under19">만 19세 미만</button><button data-set="s:morefail">더 보기 실패</button>
   </div>
-  <p class="muted">미사용 환불 요청 버튼(D3)과 알림 설정·탈퇴 링크(D5)는 설정 화면이 1차 보류라 넣지 않았어요. 금액·잔액은 모두 샘플이에요.</p>
+  <p class="muted">환불 신청은 refund-request.html로 연결해요. 금액·잔액은 모두 샘플이에요.</p>
 </div></div>
 
 <main class="wrap"><div class="col">
   <h1 id="h-hist" tabindex="-1">내 후원·결제 내역</h1>
 
   <div data-show="s=normal|empty|loading|balfail|error|pending|under19|morefail">
-    <div class="notice" role="status" data-show="s=pending" style="margin-top:16px"><strong>결제 결과를 확인하고 있어요</strong><p class="muted small"><span class="slot">[V1 상품명]</span> <span class="slot">[V1 가격]</span>원 · 이 화면을 닫아도 결과가 반영돼요.</p></div>
+    <div class="notice" role="status" data-show="s=pending" style="margin-top:16px"><strong>결제 결과를 확인하고 있어요</strong><p class="muted small"><span class="badge plain wip">결제 확인 중</span> <span class="slot">[V1 상품명]</span> <span class="slot">[V1 가격]</span>원 · 이 화면을 닫아도 결과가 반영돼요.</p><p class="muted small">결제사 결과를 <span class="slot">재확인 간격·횟수</span> 다시 확인해요. 새로 고치면 최신 상태를 볼 수 있어요.</p><p class="small"><button class="btn" type="button" data-icon="retry" data-keep>다시 확인</button> 결제됐는데 <span class="slot">확인 대기 시간</span> 넘게 열매가 들어오지 않으면 <a href="inquiry.html?k=pay">문의하기</a></p></div>
 
     <div class="bal" style="margin-top:16px">
       <div data-show="s=normal|pending|under19|error|morefail"><span>현재 잔액</span> <strong>3,500 <span class="slot">S1 명칭</span></strong> <span class="muted small">(샘플)</span></div>
@@ -41,7 +41,7 @@
       <a class="btn primary" href="charge.html" data-show="s=normal|empty|pending|error|morefail|balfail"><span class="slot">S1 명칭</span> 충전하기</a>
       <p class="muted small" data-show="s=under19">충전과 후원은 만 19세부터 할 수 있어요. <span class="slot">법무 7-2 확인 전</span></p>
     </div>
-    <p class="muted small" style="margin-top:8px"><span class="slot">S2 환불 안내 문구</span></p>
+    <p class="muted small" style="margin-top:8px"><span class="slot">S2 환불 안내 문구</span> <a class="tap-link" href="refund-request.html">환불 신청</a></p>
 
     <div data-show="s=normal|pending|under19|morefail|balfail">
       <div class="chips" role="group" aria-label="종류" style="margin-top:16px">

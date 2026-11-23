@@ -6,7 +6,7 @@
 <title>영상 관리 - 말씀ON 목회자</title>
 <link rel="stylesheet" href="styles.css">
 </head>
-<body data-default="role:owner s:normal pr:ready vis:private rt:need dlg:closed src:auto op:none">
+<body data-default="vt:info cs:normal role:owner s:normal pr:ready vis:private rt:need dlg:closed src:auto op:none">
 <!-- 영상 관리(DESIGN-REMAINING). 숫자·기간·재시도 한도는 슬롯. 구독자 공개·멤버십 전용은 없음. 상세 시트는 상태 막대 값(첫 행)을 그대로 보여 주는 목업 -->
 <header id="site-header" data-active="videos"></header>
 
@@ -16,6 +16,7 @@
   <div class="group"><b>처리 상태</b><button data-set="pr:run">처리 중</button><button data-set="pr:ready">준비 완료</button><button data-set="pr:failed">실패</button><button data-set="pr:retrying">다시 처리 중</button><button data-set="pr:failedagain">다시 실패</button><button data-set="pr:reqsent">요청 접수</button><button data-set="pr:opproc">운영자 처리 중</button><button data-set="pr:opdone">운영자 완료</button><button data-set="pr:opfail">처리 불가</button></div>
   <div class="group"><b>공개 범위</b><button data-set="vis:private">비공개</button><button data-set="vis:link">링크 공개</button><button data-set="vis:public">전체 공개</button><b>권리 확인</b><button data-set="rt:need">필요</button><button data-set="rt:done">완료</button><b>출처</b><button data-set="src:auto">자동 녹화</button><button data-set="src:upload">업로드</button><b>운영 조치</b><button data-set="op:none">없음</button><button data-set="op:blocked">차단</button></div>
   <div class="group"><b>상세·대화상자</b><button data-set="dlg:closed">닫힘</button><button data-set="dlg:detail">상세 열림</button><button data-set="dlg:rc">권리 확인 게이트</button><button data-set="dlg:pub">공개 변경 확인</button><button data-set="dlg:reject">서버 거절</button><button data-set="dlg:saveerr">저장 실패</button><button data-set="dlg:conflict">동시 변경</button><button data-set="dlg:ok">성공</button></div>
+  <div class="group"><b>댓글 관리 탭</b><button data-set="cs:normal">댓글 있음</button><button data-set="cs:empty">0건</button><button data-set="cs:loading">로딩</button><button data-set="cs:err">실패</button><button id="open-cm" data-set="vt:cm">탭 열기</button></div>
   <p class="muted">대화상자가 열려 있으면 이 막대는 눌리지 않아요. 먼저 닫아 주세요. 상세 시트는 어느 행의 [관리]를 눌러도 막대 값(첫 행)을 보여 주는 목업이에요. 사용자 결정 전: 운영자 재처리 요청의 수신 화면. 구독 알림은 체크박스(최초 공개 1회, 05 Q49).</p>
 </div></div>
 
@@ -48,7 +49,8 @@
 
 <!-- 영상 상세 시트 -->
 <dialog class="sheet wide" id="v-dlg" aria-labelledby="v-t"><h2 id="v-t">영상 상세</h2>
-  <div class="stack" style="margin-top:12px">
+  <div class="tabs" role="group" aria-label="상세 보기" style="margin-top:8px"><button type="button" role="tab" data-set="vt:info" aria-selected="true">상세</button><button type="button" role="tab" data-set="vt:cm" aria-selected="false">댓글 관리</button></div>
+  <div class="stack" style="margin-top:12px" data-show="vt=info">
     <p><strong id="v-name">샘플 설교 영상</strong> <span class="tag" id="v-src"></span></p>
     <div class="notice danger" role="alert" data-show="op=blocked"><strong>운영 조치로 공개할 수 없어요</strong><p class="small">사유와 이의제기는 <a href="sanctions.html">제재 안내</a>에서 볼 수 있어요.</p></div>
     <div class="notice danger" role="alert" data-show="dlg=reject"><strong>권리 확인이 필요해서 공개할 수 없어요</strong><p class="small">선택한 값은 그대로 남아 있어요.</p></div>
@@ -70,8 +72,8 @@
       <div class="notice danger" role="alert" data-show="pr=failed"><strong>영상 처리에 실패했어요</strong><p class="small">사유: <span class="slot">실패 사유</span></p><p style="margin-top:8px"><button class="btn" type="button" id="reproc" data-icon="retry" data-keep>다시 처리</button></p></div>
       <p role="status" data-show="pr=retrying"><progress aria-label="다시 처리 중"></progress> 다시 처리하는 중이에요.</p>
       <div class="notice danger" role="alert" data-show="pr=failedagain"><strong>다시 처리했지만 실패했어요</strong><p class="small">다시 처리는 <span class="slot">재시도 한도</span>까지 할 수 있어요. 한도에 도달해서 더 할 수 없어요.</p><p class="row" style="margin-top:8px"><button class="btn" type="button" disabled aria-describedby="rp-why">다시 처리</button><button class="btn" type="button" id="opreq">운영자에게 재처리 요청</button></p><p class="help" id="rp-why">재시도 한도에 도달했어요</p></div>
-      <div class="notice" role="status" data-show="pr=reqsent"><strong>요청했어요</strong><p class="small">접수됐고 결과는 알림으로 알려 드려요.</p></div>
-      <p role="status" data-show="pr=opproc">운영자가 다시 처리하는 중이에요. 결과는 알림으로 알려 드려요.</p>
+      <div class="notice" role="status" data-show="pr=reqsent"><strong>요청했어요</strong><p class="small">접수됐고 결과는 알림으로 알려 드려요. <a href="notifications.html">알림에서 보기 ›</a></p></div>
+      <p role="status" data-show="pr=opproc">운영자가 다시 처리하는 중이에요. 결과는 알림으로 알려 드려요. <a href="notifications.html">알림에서 보기 ›</a></p>
       <p role="status" data-show="pr=opdone">운영자가 다시 처리했어요. 권리 확인 뒤 공개할 수 있어요.</p>
       <div class="notice danger" role="alert" data-show="pr=opfail"><strong>이 영상은 처리할 수 없어요</strong><p class="small">사유: <span class="slot">운영자 회신 사유</span></p><p style="margin-top:8px"><a class="btn" href="upload.html">다시 올리기</a></p></div>
     </section>
@@ -102,7 +104,24 @@
     </div>
     <div class="row" style="justify-content:flex-end"><button class="btn" type="button" data-close>닫기</button></div>
   </div>
+  <section class="stack" style="margin-top:12px" data-show="vt=cm" aria-labelledby="cm-t">
+    <h3 id="cm-t">댓글 관리</h3>
+    <p class="small muted">소유자와 관리자만 볼 수 있어요. 숨긴 댓글은 숨긴 본인과 상위 역할만 다시 보이게 할 수 있어요. 삭제한 댓글은 목록에서만 사라지고 서버에는 남아요 <span class="slot">보존 기간</span>.</p>
+    <p class="notice" role="status" id="cm-flash" hidden></p>
+    <section role="status" aria-busy="true" data-show="cs=loading"><p class="muted">불러오는 중</p><div class="skeleton" style="height:56px"></div><div class="skeleton" style="height:56px;margin-top:12px"></div></section>
+    <div class="notice danger" role="alert" data-show="cs=err"><strong>댓글을 불러오지 못했어요</strong><p style="margin-top:8px"><button class="btn lnk" type="button" data-icon="retry" data-keep data-set="cs:normal">다시 시도</button></p></div>
+    <div class="empty" data-show="cs=empty"><p><strong>이 영상에 달린 댓글이 없어요</strong></p></div>
+    <ul class="plain" id="cm-list" data-show="cs=normal" aria-label="댓글 목록"></ul>
+    <div class="empty" id="cm-none" hidden><p><strong>남은 댓글이 없어요</strong></p></div>
+    <div class="row" style="justify-content:flex-end"><button class="btn" type="button" data-close>닫기</button></div>
+  </section>
 </dialog>
+
+<dialog id="cm-del-dlg" aria-labelledby="cm-del-t"><h2 id="cm-del-t">이 댓글을 삭제할까요?</h2>
+  <p style="margin-top:8px">삭제하면 시청자 화면과 이 목록에서 보이지 않아요. 되돌릴 수 없어요.</p>
+  <div class="row" style="margin-top:20px;justify-content:flex-end"><button class="btn" type="button" data-close autofocus>취소</button><button class="btn bad" type="button" id="cm-del-ok">삭제</button></div>
+</dialog>
+
 
 <!-- 권리 확인 게이트 -->
 <dialog id="rc-dlg" aria-labelledby="rc-t"><h2 id="rc-t">권리 확인이 필요해요</h2>
@@ -245,6 +264,34 @@
     if (e.target.dataset.fs !== undefined) { F[e.target.dataset.fs] = e.target.value; document.activeElement.blur(); window.mockRender(); }
     if (e.target.dataset.fneedc !== undefined) { F.need = e.target.checked; window.mockRender(); }
   });
+  window.mockRender();
+})();
+</script>
+<script>
+// 댓글 관리 탭(CV-09): 샘플 댓글. 숨김 해제는 숨긴 본인·상위 역할만(소유자 > 관리자)
+(function () {
+  var d = document.body.dataset, $ = function (i) { return document.getElementById(i); };
+  var C = [{ id: 1, n: '샘플 닉네임 1', t: '샘플 댓글 내용 1', hid: 0, by: '', flag: 0 }, { id: 2, n: '샘플 닉네임 2', t: '샘플 댓글 내용 2 (외부 후원 유도 의심)', hid: 0, by: '', flag: 1 }, { id: 3, n: '샘플 닉네임 3', t: '샘플 댓글 내용 3', hid: 1, by: 'owner', flag: 0 }, { id: 4, n: '샘플 닉네임 4', t: '샘플 댓글 내용 4', hid: 1, by: 'adm', flag: 0 }], delId = null;
+  function tabs() { document.querySelectorAll('[role=tab][data-set^="vt:"]').forEach(function (b) { b.setAttribute('aria-selected', String(b.dataset.set === 'vt:' + d.vt)); }); }
+  function me() { return d.role === 'owner' ? 'owner' : 'adm'; }
+  function fl(t) { var f = $('cm-flash'); f.textContent = t; f.hidden = !t; }
+  function draw() {
+    tabs(); $('cm-list').innerHTML = C.map(function (c) {
+      var can = !c.hid || me() === 'owner' || c.by === 'adm';
+      var act = !c.hid ? '<button class="btn lnk" type="button" data-cm="hide" data-id="' + c.id + '">숨김</button>' : can ? '<button class="btn lnk" type="button" data-cm="show" data-id="' + c.id + '">숨김 해제</button>' : '<span class="muted small">소유자가 숨긴 댓글은 소유자만 풀 수 있어요</span>';
+      return '<li style="padding:12px 0;border-top:1px solid var(--line)"><p><strong>' + c.n + '</strong> ' + (c.hid ? '<span class="tag off">숨김 · ' + (c.by === 'owner' ? '소유자가 숨김' : '관리자가 숨김') + '</span>' : '<span class="tag ok">표시 중</span>') + (c.flag ? ' <span class="tag bad">외부 후원 유도 의심</span>' : '') + '</p><p style="overflow-wrap:anywhere">' + c.t + '</p>' + (c.flag ? '<p class="help">자동 확인만으로 제재하지 않아요. 운영자가 검토해요.</p>' : '') + '<div class="row" style="justify-content:flex-end;gap:4px">' + act + '<button class="btn lnk bad" type="button" data-cm="del" data-id="' + c.id + '">삭제</button></div></li>';
+    }).join('');
+    $('cm-none').hidden = d.cs !== 'normal' || C.length > 0; $('cm-list').hidden = d.cs !== 'normal' || C.length === 0;
+  }
+  var prev = window.mockAfter; window.mockAfter = function (x) { if (prev) prev(x); draw(); };
+  document.addEventListener('click', function (e) {
+    if (e.target.id === 'open-cm') d.dlg = 'detail';
+    var t = e.target.closest('[data-cm]'); if (!t) return; var id = +t.dataset.id, c = C.filter(function (x) { return x.id === id; })[0];
+    if (t.dataset.cm === 'hide') { c.hid = 1; c.by = me(); fl('댓글을 숨겼어요'); window.mockRender(); }
+    if (t.dataset.cm === 'show') { c.hid = 0; c.by = ''; fl('숨김을 풀었어요'); window.mockRender(); }
+    if (t.dataset.cm === 'del') { delId = id; var dl = $('cm-del-dlg'); dl._opener = t; dl.showModal(); }
+  });
+  $('cm-del-ok').addEventListener('click', function () { C = C.filter(function (x) { return x.id !== delId; }); $('cm-del-dlg').close(); fl('댓글을 삭제했어요'); window.mockRender(); });
   window.mockRender();
 })();
 </script>

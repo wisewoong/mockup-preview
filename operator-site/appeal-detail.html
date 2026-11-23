@@ -20,7 +20,7 @@
 @media (min-width: 1024px) { .rd .tbl-wrap table { min-width: 0; } }
 </style>
 </head>
-<body data-default="role:super s:normal kind:content st:sent dlg:closed sv:res">
+<body data-default="role:super s:normal kind:content st:sent dlg:closed sv:res re:avail">
 <!-- 신고 수는 참고(조치 근거 아님). 결과는 덮어쓰지 않고 새 이력으로 남긴다. 담당자·시각은 자동 기록. 모든 이름·파일은 가상 샘플.
      kind 키는 목회자 sanctions와 같다. st 대응(목회자 appeal:): sent·resub=sent, review=review, more=more, ok=ok, no=no
      권한(임시, 리드 결정): content·ext·station-l은 일반 운영자도 결정, station-s·station-c·settle은 최고 관리자만 -->
@@ -30,6 +30,7 @@
   <div class="group"><b>화면 상태</b><button data-set="s:normal">정상</button><button data-set="s:loading">로딩</button><button data-set="s:loaderr">불러오기 실패</button><button data-set="s:notfound">없는 건</button><button data-set="s:noreason">사유 미입력</button><button data-set="s:saveerr">저장 실패</button><button data-set="s:locked">다른 운영자 처리 중</button><button data-set="s:self">내가 원 조치 담당</button><button data-set="s:saved">저장됨</button></div>
   <div class="group"><b>조치 종류</b><button data-set="kind:station-l">방송국 제한</button><button data-set="kind:station-s">방송국 정지</button><button data-set="kind:station-c">방송국 폐쇄</button><button data-set="kind:content">영상 공개 제한</button><button data-set="kind:settle">정산 보류</button><button data-set="kind:ext">외부 후원 정보 검토</button></div>
   <div class="group"><b>건 상태</b><button data-set="st:sent">접수</button><button data-set="st:resub">보완 제출됨</button><button data-set="st:review">검토 중</button><button data-set="st:more">보완 요청 중</button><button data-set="st:ok">인용</button><button data-set="st:no">기각</button></div>
+  <div class="group"><b>재이의 (기각 건)</b><button data-set="re:avail">가능</button><button data-set="re:sent">접수됨</button><button data-set="re:used">이미 사용</button></div>
   <div class="group"><b>대화상자</b><button data-set="dlg:closed">닫힘</button><button data-set="dlg:confirm">저장 확인</button><button data-set="dlg:file">증빙 보기</button></div>
 </div></div>
 
@@ -131,6 +132,17 @@
           <p><button class="linkbtn" type="button" id="fix" aria-describedby="fix-h" style="padding-left:0">결과 정정</button></p>
           <p class="help" id="fix-h" style="margin-top:0"></p>
         </section>
+
+        <section class="panel stack" aria-labelledby="h-re" data-show="st=no"><h2 id="h-re">재이의 (건당 1회)</h2>
+          <p class="muted small">기각된 건은 새 증빙이 있을 때 1회만 다시 이의를 낼 수 있어요. 새 증빙이 없으면 서버가 접수하지 않아요. 기한 <span class="slot">재이의 기한(정책)</span></p>
+          <div data-show="re=avail"><p><span class="tag wait">재이의 가능</span> 아직 제출하지 않았어요.</p>
+            <p class="small muted">목회자가 새 증빙을 붙여 제출하면 이 건이 ‘재이의 접수’ 상태로 돌아와요. 원래 심사한 운영자와 다른 사람이 처리해요 <span class="slot">1인 운영 기간 대체 방식은 최고 관리자 사후 확인(질문 27)</span></p></div>
+          <div data-show="re=sent"><p><span class="tag wip">재이의 접수됨</span> 새 증빙 <span class="slot">N</span>건이 붙었어요.</p>
+            <ul class="plain"><li>새 증빙 1 · 샘플 파일명 <span class="muted small">샘플 시각</span></li><li>새 증빙 2 · 샘플 파일명 <span class="muted small">샘플 시각</span></li></ul>
+            <p class="small muted">새 증빙을 확인한 뒤 위 결과 폼과 같은 방식으로 인용·기각을 정해요. 이 결과가 마지막이에요. 더는 재이의를 받지 않아요.</p></div>
+          <div data-show="re=used"><p><span class="tag off">재이의 사용함</span> 더 제출할 수 없어요.</p>
+            <p class="small muted">이유: 재이의는 건당 1회예요. 이미 한 번 사용했어요. 새로운 사정은 문의로 받아요 <span class="slot">문의 경로 안내 문구 법무 확인 전</span> <a href="inquiries.html">문의 접수함 ›</a></p></div>
+        </section>
       </div>
 
       <section aria-labelledby="h-h"><h2 id="h-h">처리 이력</h2>
@@ -142,6 +154,7 @@
           <li data-show="kind=station-s|station-c|settle"><strong>검토 의견</strong> · 샘플 운영자4 · 샘플 시각<br>의견: 샘플 의견</li>
           <li data-show="st=resub"><strong>보완 제출</strong> · 목회자 · 샘플 시각</li>
           <li data-show="st=resub|more"><strong>보완 요청</strong> · 샘플 운영자 · 샘플 시각<br>요청 내용: 샘플 요청 내용</li>
+          <li data-show="st=no re=sent|used"><strong>재이의 접수</strong> · 목회자 · 샘플 시각<br>새 증빙 첨부</li>
           <li><strong>접수</strong> · 목회자 · 샘플 시각</li>
         </ol></section>
     </div>

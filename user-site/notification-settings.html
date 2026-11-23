@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>알림 설정 - 말씀ON</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+  .col { max-width: 680px; margin: 0 auto; padding: 24px 0 64px; }
+  .swrow { display: flex; align-items: center; gap: 12px; min-height: var(--tap); }
+  .swrow input[role="switch"] { -webkit-appearance: none; appearance: none; position: relative; width: 48px; height: 28px; flex: none; margin: 0; border-radius: 999px; background: var(--bg-sub); border: 1px solid var(--edge); cursor: pointer; transition: background .2s; }
+  .swrow input[role="switch"]::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: var(--muted); transition: transform .2s, background .2s; }
+  .swrow input[role="switch"]:checked { background: var(--accent); border-color: var(--accent); }
+  .swrow input[role="switch"]:checked::after { transform: translateX(20px); background: var(--on-accent); }
+  .swrow input[role="switch"]:disabled { opacity: .5; cursor: default; }
+  .swrow label { font-weight: 700; color: var(--strong); flex: 1; }
+  ul.nl { list-style: none; margin: 8px 0 0; padding: 0; }
+  ul.nl li { padding: 8px 0; border-top: 1px solid var(--line); }
+</style>
+</head>
+<body data-default="s:ready e:ok">
+<!-- 알림 설정(SB-06, Q34·35). 변경은 즉시 저장. 필수 통지(결제·환불·제재·이의 결과·보안)는 끌 수 없고 이메일도 병행한다. 이메일 없음·미인증이면 이메일 대신 인앱 배너로 안내. 목회자 사이트는 별도 화면 없이 이 화면을 링크할 예정(유형 목록은 사용자 기준 샘플). -->
+<header id="site-header" data-active="my"></header>
+
+<div class="mockbar"><div class="wrap">
+  <div class="group"><b>상태</b>
+    <button data-set="s:ready">정상</button><button data-set="s:savefail">저장 실패</button><button data-set="s:loading">로딩</button><button data-set="s:loaderr">로드 실패</button>
+  </div>
+  <div class="group"><b>이메일</b><button data-set="e:ok">확인됨</button><button data-set="e:no">미인증</button><button data-set="e:none">없음</button></div>
+</div></div>
+
+<main class="wrap"><div class="col">
+  <h1 id="h-ns" tabindex="-1">알림 설정</h1>
+  <p class="small muted" style="margin-top:8px"><a class="tap-link" href="my.html">MY로 돌아가기</a> · <a class="tap-link" href="notifications.html">알림함</a></p>
+
+  <div data-show="s=loading" role="status" aria-busy="true" style="margin-top:16px"><p class="muted">불러오는 중</p><div class="skeleton" style="height:48px;margin-top:12px"></div><div class="skeleton" style="height:48px;margin-top:12px"></div></div>
+  <div class="notice danger" role="alert" data-show="s=loaderr" style="margin-top:16px"><strong>알림 설정을 불러오지 못했어요</strong><p style="margin-top:8px"><button class="btn" data-icon="retry" data-keep>다시 시도</button></p></div>
+
+  <div data-show="s=ready|savefail">
+    <div class="notice danger" role="alert" data-show="s=savefail" style="margin-top:16px"><strong>설정을 저장하지 못했어요</strong><p class="muted small">스위치를 원래대로 되돌렸어요. 다시 시도해 주세요.</p></div>
+    <div class="notice" role="status" data-show="e=no|none" style="margin-top:16px"><strong data-show="e=no">이메일을 확인하지 않아 메일로는 보내지 못해요</strong><strong data-show="e=none">등록된 이메일이 없어 메일로는 보내지 못해요</strong><p class="muted small">필수 통지는 이 앱 안 알림과 상단 배너로 알려 드려요. <a href="account.html">계정 관리</a>에서 이메일을 확인해 주세요.</p></div>
+
+    <h2 style="margin-top:28px">끌 수 있는 알림</h2>
+    <ul class="nl" aria-label="선택 알림">
+      <li><div class="swrow"><label for="n1">구독 방송국의 방송 시작·예정</label><input type="checkbox" role="switch" id="n1" checked></div></li>
+      <li><div class="swrow"><label for="n2">구독 방송국의 새 다시보기</label><input type="checkbox" role="switch" id="n2" checked></div></li>
+      <li><div class="swrow"><label for="n3">내 댓글에 달린 답글</label><input type="checkbox" role="switch" id="n3" checked></div></li>
+      <li><div class="swrow"><label for="n4">신고 처리 결과</label><input type="checkbox" role="switch" id="n4" checked aria-describedby="n4-h"></div><p class="help" id="n4-h">결과 종류만 알려 드려요. <span class="slot">신고자 알림 범위 [Q51]</span></p></li>
+    </ul>
+
+    <h2 style="margin-top:28px">끌 수 없는 알림</h2>
+    <p class="muted small">서비스 이용과 안전에 꼭 필요한 알림이에요.</p>
+    <ul class="nl" aria-label="필수 통지">
+      <li><div class="swrow"><label for="m1">결제·충전·환불 결과</label><input type="checkbox" role="switch" id="m1" checked disabled aria-describedby="m-h"></div></li>
+      <li><div class="swrow"><label for="m2">이용 제한·제재·이의제기 결과</label><input type="checkbox" role="switch" id="m2" checked disabled aria-describedby="m-h"></div></li>
+      <li><div class="swrow"><label for="m3">계정·보안(비밀번호 변경, 휴면 안내)</label><input type="checkbox" role="switch" id="m3" checked disabled aria-describedby="m-h"></div></li>
+    </ul>
+    <p class="help" id="m-h">끌 수 없어요. 이 알림은 이메일로도 함께 보내요 <span class="slot">필수 통지 목록 [Q34·35]</span></p>
+    <p class="help" role="status" id="saved" hidden>저장했어요</p>
+  </div>
+</div></main>
+<script src="mock.js"></script>
+<script>
+// 목업: 스위치 변경은 즉시 저장 표시, 저장 실패 상태에서는 원래대로 되돌림
+document.querySelectorAll('.nl input:not(:disabled)').forEach(function (i) {
+  i.addEventListener('change', function () {
+    var sv = document.getElementById('saved');
+    if (document.body.dataset.s === 'savefail') { i.checked = !i.checked; sv.hidden = true; return; }
+    sv.hidden = false;
+  });
+});
+</script>
+</body>
+</html>

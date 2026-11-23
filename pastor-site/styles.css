@@ -792,3 +792,30 @@ body[data-bar="off"] .mockbar { display: none; } /* 캡처용: ?bar=off */
 .cs-save { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
 .cs-form { padding-bottom: 96px; }
 @media (max-width: 700px) { .pre .px { font-size: .85em; } .cs-form .btn.primary { width: 100%; min-height: 48px; } }
+
+/* 터치 영역 정책(문장 속 인라인 링크·.mockbar는 예외):
+   모바일(767px 이하)에서 체크박스·라디오는 label 전체가 눌리고 높이 var(--tap) 이상,
+   목록·카드·머리글 안의 이동 링크와 칩·선택 상자는 min-height var(--tap)으로 키운다. 기존 규칙은 수정하지 않고 여기서만 덧붙인다. */
+@media (max-width: 767px) {
+  label:has(> input[type="radio"]), label:has(> input[type="checkbox"]) { min-height: var(--tap); align-items: center; cursor: pointer; }
+  .chips .chip, select.input, summary { min-height: var(--tap); }
+  li > a, .section-head a, .ch-line a, .t > a, a.name, a.nm-link, a.go, dd > a, h1 > a, p > a:only-child:not(.btn):not(.linkbtn),
+  .small > a:only-child, a.linkbtn { display: inline-flex; align-items: center; min-height: var(--tap); }
+}
+@media (max-width: 767px) {
+  .chips .chip, select.input, li > a, .section-head a, .ch-line a, .t > a, a.name, a.nm-link, a.go, dd > a, h1 > a, p > a:only-child:not(.btn):not(.linkbtn), .small > a:only-child, a.linkbtn { min-width: var(--tap); }
+}
+
+/* 알림 종 + 안 읽음 개수(숫자가 글자 역할, 접근성 이름에도 포함) */
+.bellbtn { position: relative; }
+.bellbtn .cnt { position: absolute; top: 4px; right: 0; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 9px; background: var(--strong); color: var(--bg); font-size: .8rem; font-weight: 700; line-height: 18px; text-align: center; font-variant-numeric: tabular-nums; }
+.bellbtn .cnt:empty { display: none; }
+.pn { list-style: none; margin: 0; padding: 0; }
+.pn a { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; align-items: start; padding: 12px 0; border-top: 1px solid var(--line); text-decoration: none; color: var(--text); min-height: var(--tap); }
+.pn a:hover .t { text-decoration: underline; }
+.pn .nb { display: grid; gap: 2px; min-width: 0; }
+.pn .t { overflow-wrap: anywhere; }
+.pn .unread .t { color: var(--strong); font-weight: 700; }
+.pn .newb { font-size: .9rem; font-weight: 700; color: var(--strong); white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; }
+.pn .newb::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.pn .tag { margin-right: 0; }

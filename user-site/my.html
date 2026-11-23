@@ -26,7 +26,7 @@
 </style>
 </head>
 <body data-default="s:normal">
-<!-- MY: 개인정보·설정·로그아웃·탈퇴. 활동 기록(본 영상·방문·후원)은 헤더 내 활동에만 둔다. 즐겨찾기·내 신고·문의는 햄버거 드로어. 잔액은 샘플 값. 닉네임·계정 관리, 알림 설정은 화면이 없어 링크를 걸지 않는다. -->
+<!-- MY: 개인정보·설정·로그아웃·탈퇴. 활동 기록(본 영상·방문·후원)은 헤더 내 활동에만 둔다. 즐겨찾기·내 신고·문의는 햄버거 드로어. 잔액은 샘플 값. 계정 관리(account.html)·알림 설정(notification-settings.html) 링크 있음. -->
 <header id="site-header" data-active="my"></header>
 
 <div class="mockbar"><div class="wrap">
@@ -42,7 +42,7 @@
     <div class="prof" data-show="s=normal|zero|balfail|under19|logoutfail">
       <img class="pa" src="../portraits/women/32.jpg" alt="">
       <div class="grow"><strong>샘플닉네임</strong><p class="muted small"><span class="slot">로그인 계정 표기</span></p></div>
-      <span class="muted small acct">닉네임·계정 관리 <span class="slot">화면 미작성</span></span>
+      <a class="btn acct" href="account.html">닉네임·계정 관리</a>
     </div>
     <div class="prof" role="status" aria-busy="true" data-show="s=loading"><div class="skeleton" style="width:56px;height:56px;border-radius:50%"></div><div class="skeleton" style="height:40px;flex:1"></div></div>
     <div class="notice danger" role="alert" data-show="s=proffail" style="margin-top:16px"><strong>내 정보를 불러오지 못했어요</strong><p style="margin-top:8px"><button class="btn" data-icon="retry" data-keep>다시 시도</button></p></div>
@@ -59,7 +59,8 @@
     <h2 style="margin-top:28px">설정</h2>
     <ul class="menu">
       <li><a href="history.html"><span>충전·후원 내역</span></a></li>
-      <li><div class="rowst"><span>알림 설정</span><span class="val"><span class="slot">화면 미작성</span></span></div></li>
+      <li><a href="refund-request.html"><span>환불 신청</span></a></li>
+      <li><a href="notification-settings.html"><span>알림 설정</span></a></li>
       <li><a href="reco-settings.html"><span>추천·기록 설정</span><span class="val">추천 켜짐</span></a></li>
     </ul>
 

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>이 화면을 볼 권한이 없어요 - 말씀ON</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+  .errp { max-width: 560px; margin: 0 auto; padding: 56px 0 96px; text-align: center; }
+  .errp > * + * { margin-top: 12px; }
+  .errp .row { justify-content: center; }
+  .errp .code { font-size: .9rem; color: var(--muted); }
+  .errp .why { text-align: left; }
+</style>
+</head>
+<body data-default="s:normal why:role">
+<!-- 공통 오류 화면(forbidden). 숫자·시각은 슬롯, 안내는 글자로 전달(색 의존 없음) -->
+<header id="site-header"></header>
+<div class="mockbar"><div class="wrap">
+  
+  <div class="group"><b>이유</b><button data-set="why:role">역할 부족</button><button data-set="why:login">로그인 필요</button><button data-set="why:limited">방송국 제한</button></div>
+</div></div>
+<main class="wrap"><div class="errp">
+<p class="code">오류 <span class="slot">403</span></p><h1 id="h-e" tabindex="-1">이 화면을 볼 권한이 없어요</h1><p class="why" data-show="why=role"><strong>역할이 부족해요.</strong> 이 화면을 볼 수 있는 계정이 아니에요. 필요한 조건은 <span class="slot">조건 이름</span>이에요.</p><p class="why" data-show="why=login"><strong>로그인이 필요해요.</strong> 로그인한 뒤 다시 열어 주세요.</p><p class="why" data-show="why=limited"><strong>이용이 제한돼 있어요.</strong> 이 방송국은 지금 일부 기능이 제한돼 있어요. 제한 내용은 <span class="slot">안내 문구</span>예요.</p><p class="row"><a class="btn primary" href="main.html">홈으로</a><span data-show="why=login"><a class="btn" href="login.html">로그인</a></span></p>
+</div></main>
+<script src="mock.js"></script>
+<script>document.getElementById('h-e').focus();</script>
+</body>
+</html>

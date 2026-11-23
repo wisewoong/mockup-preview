@@ -8,12 +8,14 @@
 <link rel="stylesheet" href="operator-shell.css">
 <link rel="stylesheet" href="operator-reports.css">
 </head>
-<body data-default="role:op s:normal">
+<body data-default="role:op s:normal link:on rv:mine rc:none">
 <!-- 조치는 수정 없이 새 조치로 기록. 신고 수는 참고 정보. 원문·증빙은 개인정보라 모두 가상 샘플. -->
 <header id="site-header" data-active="reports"></header>
 <div class="mockbar"><div class="wrap">
   <div data-rolebar></div>
   <div class="group"><b>화면 상태</b><button data-set="s:normal">정상</button><button data-set="s:appeal">이의제기</button><button data-set="s:locked">다른 운영자 처리 중</button><button data-set="s:saveerr">저장 실패</button><button data-set="s:saved">저장됨</button></div>
+  <div class="group"><b>후원 분쟁 연결</b><button data-set="link:on">연결됨</button><button data-set="link:off">연결 안 됨</button></div>
+  <div class="group"><b>내가 이 건 심사 담당</b><button data-set="rv:mine">예</button><button data-set="rv:other">아니요</button></div>
 </div></div>
 
 <div class="wrap op">
@@ -65,7 +67,43 @@
       </form>
     </div>
 
+
+    <section class="panel stack" aria-labelledby="h-rc"><h2 id="h-rc">신고 결과 코드</h2>
+      <p class="muted small">허위 여부는 자동으로 판정하지 않고 운영자가 확정해요. 신고 건수만으로 자동 조치하지 않아요. 이 코드는 신고자에게 공개되지 않아요 <span class="slot">신고자 공개 범위는 법무 확인 전</span></p>
+      <p role="status" id="rc-now" class="notice" hidden></p>
+      <form class="stack" id="rc-f" onsubmit="return false" novalidate>
+        <fieldset class="radios" id="rc-set" aria-describedby="rc-e"><legend>결과 코드 <span class="muted">필수</span></legend>
+          <label><input type="radio" name="rc" value="정상 처리"> 정상 처리 (신고 근거 있음)</label>
+          <label><input type="radio" name="rc" value="허위 의심"> 허위 의심</label>
+          <label><input type="radio" name="rc" value="신고 제한 조치"> 신고 제한 조치</label>
+          <span class="err" id="rc-e" hidden>결과 코드를 선택해 주세요.</span></fieldset>
+        <div class="stack" id="rs-box" hidden>
+          <p class="help">제한 대상은 신고한 사람이에요. 신고된 방송국 소유자에게는 쓰지 않아요. 반복된 허위 신고일 때만 운영자가 확정해요 <span class="slot">반복 기준 미정</span></p>
+          <label class="field"><span class="label">제한할 신고자 <span class="muted">필수</span></span><select class="input" id="rs-who" aria-describedby="rs-who-e"><option value="">선택해 주세요</option><option>샘플 신고자 A (허위 의심 이력 샘플 N건)</option><option>샘플 신고자 B (허위 의심 이력 샘플 N건)</option><option>샘플 신고자 C (허위 의심 이력 샘플 N건)</option></select><span class="err" id="rs-who-e" hidden>제한할 신고자를 골라 주세요.</span></label>
+          <label class="field"><span class="label">제한 기간 <span class="muted">필수</span></span><select class="input" id="rs-term" aria-describedby="rs-term-e"><option value="">선택해 주세요</option><option>기간 A (샘플)</option><option>기간 B (샘플)</option><option>기간 C (샘플)</option></select><span class="help"><span class="slot">기간 단위·최대 기간 정책 미정</span></span><span class="err" id="rs-term-e" hidden>제한 기간을 골라 주세요.</span></label>
+        </div>
+        <label class="field"><span class="label">사유 <span class="muted">필수</span></span><textarea class="textarea" id="rc-why" rows="3" aria-describedby="rc-why-e"></textarea><span class="err" id="rc-why-e" hidden>사유를 입력해 주세요.</span></label>
+        <p class="read-line">담당자 샘플 운영자 · 시각은 저장 시 자동 기록돼요 · 권한 범위 <span class="slot">일반 운영자 가능 여부 미정</span></p>
+        <p class="row"><button class="btn" type="button" id="rc-save">결과 코드 기록</button></p>
+      </form></section>
+
+    <section class="panel stack" aria-labelledby="h-an"><h2 id="h-an">익명 후원자 식별 열람</h2>
+      <p class="muted small">이 신고·분쟁 건에 연결된 익명 후원만 볼 수 있어요. 심사 담당과 최고 관리자만 열람하고, 열람할 때마다 사유와 기록이 남아요 <span class="slot">제공 기준은 법무 확인 전</span></p>
+      <div data-show="link=off"><div class="empty"><p><strong>연결된 익명 후원이 없어요</strong></p><p>신고·분쟁에 연결된 건만 열람할 수 있어요.</p></div></div>
+      <div class="stack" data-show="link=on">
+        <dl class="kv"><dt>연결된 후원</dt><dd>샘플 후원 메시지 #1 (익명)</dd><dt>후원자</dt><dd id="an-who"><span class="muted">가려져 있어요</span></dd></dl>
+        <p class="notice" role="status" id="an-log" hidden><strong>열람 기록이 남았어요</strong>열람 사유와 시각이 감사 로그에 기록됐어요. 이 정보는 외부에 공유하지 않아요. <a href="audit.html">감사 로그에서 보기 (종류: 익명 식별 열람) ›</a></p>
+        <p><button class="btn" type="button" id="an-open" aria-describedby="an-why">식별 정보 열람</button></p>
+        <p class="help" id="an-why" hidden>심사 담당이거나 최고 관리자만 열람할 수 있어요</p>
+      </div></section>
+
     <div class="notice" data-show="s=appeal" role="status"><strong>이의제기가 접수됐어요</strong><p>처리는 이의제기 화면에서 해요. <a href="appeal-detail.html">이의제기 상세로</a></p></div>
+
+        <section class="panel stack" aria-labelledby="h-dm"><h2 id="h-dm">후원 메시지 숨김·복원</h2>
+      <p class="muted small">신고된 후원 메시지의 본문만 운영자가 검토 후 숨기거나 복원해요. 신고 건수만으로 자동 조치하지 않고, 후원 금액은 이 화면에 보이지 않아요.</p>
+      <p><span class="tag" id="dm-st">공개 중</span> <span class="small muted">메시지 본문은 위 신고된 원문에서 확인해요</span></p>
+      <div><button class="btn" type="button" id="dm-open" data-open="dm-dlg">후원 메시지 숨기기</button> <button class="btn" type="button" id="dm-undo" hidden>숨김 복원</button></div>
+      <p class="help" id="dm-res" role="status" hidden>숨김 처리하고 감사 기록에 남겼어요.</p></section>
 
     <section aria-labelledby="h-h"><h2 id="h-h">이전 조치 이력</h2>
       <ol class="tl" style="margin-top:8px">
@@ -76,15 +114,75 @@
   </main>
 </div>
 
+<dialog id="dm-dlg" aria-labelledby="dm-t"><h2 id="dm-t">후원 메시지를 숨길까요?</h2>
+  <p style="margin-top:12px">메시지 본문만 시청자에게 보이지 않게 돼요. 후원 금액·정산에는 영향이 없어요. 복원하면 다시 보여요.</p>
+  <label class="field" style="margin-top:12px"><span class="label">사유 <span class="muted">필수</span></span><input class="input" id="dm-why" aria-describedby="dm-e"></label>
+  <span class="err" id="dm-e" role="alert" hidden>사유를 입력해 주세요.</span>
+  <p class="muted small" style="margin-top:8px">담당자·시각·사유가 감사 기록에 남아요 <span class="slot">보존 기간</span>.</p>
+  <div class="row" style="margin-top:20px;justify-content:flex-end"><button class="btn" type="button" data-close autofocus>취소</button><button class="btn danger" type="button" id="dm-go">숨기기</button></div></dialog>
+
+<dialog id="rs-dlg" aria-labelledby="rs-t"><h2 id="rs-t">신고 제한 조치를 기록할까요?</h2>
+  <dl class="kv" style="margin-top:12px"><dt>대상 신고자</dt><dd id="rs-cw"></dd><dt>제한 기간</dt><dd id="rs-ct"></dd><dt>사유</dt><dd id="rs-cy"></dd></dl>
+  <p style="margin-top:12px">대상 신고자에게 ‘허위 신고 제한 안내’ 알림이 가요. 제한 중에는 새 신고를 접수할 수 없어요.</p>
+  <p class="muted small">신고 건수만으로 자동 적용되는 조치가 아니에요. 담당자와 시각이 기록돼요. 이의는 문의로 받아요 <span class="slot">사전 고지·이의 경로 법무 확인 전</span></p>
+  <div class="row" style="margin-top:20px;justify-content:flex-end"><button class="btn" type="button" data-close autofocus>취소</button><button class="btn danger" type="button" id="rs-go">제한 기록</button></div></dialog>
+
+<dialog id="an-dlg" aria-labelledby="an-t"><h2 id="an-t">열람 사유</h2>
+  <p class="muted small" style="margin-top:4px">열람하면 사유와 시각이 감사 로그에 남아요.</p>
+  <div class="stack" style="margin-top:12px">
+    <label class="field"><span class="label">사유 <span class="muted">필수</span></span><select class="input" id="an-sel" aria-describedby="an-e"><option value="">선택해 주세요</option><option>신고 처리 확인</option><option>분쟁 대응</option><option>기타</option></select></label>
+    <label class="field"><span class="label">한 줄 메모 <span class="muted">필수</span></span><input class="input" id="an-txt" aria-describedby="an-e"></label>
+    <span class="err" id="an-e" hidden>열람 사유를 고르고 메모를 입력해 주세요.</span></div>
+  <div class="row" style="margin-top:20px;justify-content:flex-end"><button class="btn" type="button" data-close autofocus>취소</button><button class="btn danger" type="button" id="an-go">열람</button></div></dialog>
+
 <script src="operator-shell.js"></script>
 <script>
+(function () {
+  document.getElementById('dm-go').addEventListener('click', function () {
+    var w = document.getElementById('dm-why'), e = document.getElementById('dm-e');
+    if (!w.value.trim()) { e.hidden = false; w.setAttribute('aria-invalid', 'true'); w.focus(); return; }
+    e.hidden = true; w.value = ''; document.getElementById('dm-dlg').close();
+    document.getElementById('dm-st').textContent = '숨김'; document.getElementById('dm-res').hidden = false;
+    document.getElementById('dm-open').hidden = true; document.getElementById('dm-undo').hidden = false;
+  });
+  document.getElementById('dm-undo').addEventListener('click', function () {
+    document.getElementById('dm-st').textContent = '공개 중'; document.getElementById('dm-res').textContent = '복원하고 감사 기록에 남겼어요.'; document.getElementById('dm-res').hidden = false;
+    document.getElementById('dm-open').hidden = false; document.getElementById('dm-undo').hidden = true;
+  });
+})();
 (function () {
   var b = document.body, $ = function (i) { return document.getElementById(i); };
   window.mockAfter = function () {
     var lock = b.dataset.s === 'locked';
     $('frm').querySelectorAll('input:not([disabled][aria-describedby="perm-why"]),textarea,#save').forEach(function (x) { x.disabled = lock; });
     document.querySelector('input[aria-describedby="perm-why"]').disabled = true;
+    var ok = b.dataset.role === 'super' || b.dataset.rv === 'mine';
+    $('an-open').disabled = !ok; $('an-why').hidden = ok;
+    $('rs-box').hidden = !(document.querySelector('input[name=rc]:checked') || {}).value || document.querySelector('input[name=rc]:checked').value !== '신고 제한 조치';
   };
+  document.addEventListener('change', function (e) { if (e.target.name === 'rc') window.mockRender(); });
+  function chk(map) {
+    var first = null;
+    Object.keys(map).forEach(function (k) { var el = $(k), er = $(k + '-e'); er.hidden = !map[k]; el.setAttribute('aria-invalid', String(map[k])); if (map[k] && !first) first = el; });
+    if (first) first.focus(); return !first;
+  }
+  function done(code) { var n = $('rc-now'); n.hidden = false; n.innerHTML = '<strong>결과 코드를 기록했어요: ' + code + '</strong>이력에서 확인할 수 있어요. 수정이 필요하면 새 코드로 기록해요.'; }
+  $('rc-save').addEventListener('click', function () {
+    var r = document.querySelector('input[name=rc]:checked'); $('rc-e').hidden = !!r;
+    if (!r) { document.querySelector('input[name=rc]').focus(); return; }
+    var rs = r.value === '신고 제한 조치';
+    if (!chk(Object.assign({ 'rc-why': !$('rc-why').value.trim() }, rs ? { 'rs-who': !$('rs-who').value, 'rs-term': !$('rs-term').value } : {}))) return;
+    if (!rs) { done(r.value); return; }
+    $('rs-cw').textContent = $('rs-who').value; $('rs-ct').textContent = $('rs-term').value; $('rs-cy').textContent = $('rc-why').value.trim();
+    var d = $('rs-dlg'); d._opener = $('rc-save'); d.showModal();
+  });
+  $('rs-go').addEventListener('click', function () { $('rs-dlg').close(); done('신고 제한 조치 · ' + $('rs-who').value.split(' (')[0]); });
+  $('an-open').addEventListener('click', function () { $('an-sel').value = ''; $('an-txt').value = ''; $('an-e').hidden = true; var d = $('an-dlg'); d._opener = $('an-open'); d.showModal(); });
+  $('an-go').addEventListener('click', function () {
+    var bad = !$('an-sel').value || !$('an-txt').value.trim(); $('an-e').hidden = !bad;
+    if (bad) { ($('an-sel').value ? $('an-txt') : $('an-sel')).focus(); return; }
+    $('an-dlg').close(); $('an-who').textContent = '샘플 후원자 닉네임 (가상 · 회원 번호 샘플)'; $('an-log').hidden = false;
+  });
   $('save').addEventListener('click', function () {
     var bad = { 'f-act': !document.querySelector('input[name=act]:checked'), 'f-why': !$('f-why').value.trim(),
       'f-ev': !document.querySelector('input[name=ev]:checked') };

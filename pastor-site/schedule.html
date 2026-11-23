@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>방송 예약 - 말씀ON 목회자</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+  .nl { list-style: none; margin: 0; padding: 0; }
+  .nl > li { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); }
+  .nl .tt { color: var(--strong); font-weight: 700; overflow-wrap: anywhere; }
+  .nl .mt { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin-top: 4px; }
+  fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+</style>
+</head>
+<body data-default="role:owner s:normal edit:none">
+<!-- 방송 예약 관리(LV-01·CT-05). 소유자와 '방송 시작' 권한을 받은 관리자만 쓴다. 매니저는 메뉴 숨김+직접 접근 시 안내, 시작 권한 없는 관리자는 권한 없음 안내.
+     취소·지연 상태 이름과 알림 규칙(최초 1회)은 명세 §22-27 미확정이라 슬롯. 예약 시각이 지나도 자동으로 시작되지 않는다: 시작은 목회자가 라이브 시작 화면에서 직접(방송은 서버가 확인한 뒤 방송 중으로 바뀜). -->
+<header id="site-header" data-active="schedule"></header>
+
+<div class="mockbar"><div class="wrap">
+  <div data-rolebar></div>
+  <div class="group"><b>화면 상태</b><button data-set="s:normal">기본</button><button data-set="s:empty">예약 0건</button><button data-set="s:loading">로딩</button><button data-set="s:loaderr">실패</button><button data-set="s:saveerr">저장 실패</button></div>
+  <div class="group"><b>작성 폼</b><button data-set="edit:none">닫힘</button><button data-set="edit:new">새 예약</button></div>
+  <p class="muted">목록·날짜는 샘플이에요. 취소·지연 상태 이름, 알림 규칙, 시각 범위는 정책 확정 전이라 슬롯이에요. 시각 지난 예약 샘플이 1건 들어 있어요.</p>
+</div></div>
+
+<main class="wrap"><div class="col">
+<section data-show="role=mgr"><div class="empty"><p><strong>이 화면은 <span class="slot">관리자 이상</span>만 쓸 수 있어요</strong></p><p>방송 예약은 소유자와 방송 시작 권한을 받은 관리자가 관리해요.</p><p><a class="btn" href="live-control.html">채팅 관리로</a></p></div></section>
+<section class="notice" role="alert" data-show="role=adm0"><strong>권한이 없어요</strong><p class="small">방송 예약은 소유자가 방송 시작 권한을 주면 쓸 수 있어요.</p><p style="margin-top:8px"><a class="btn lnk" href="dashboard.html">대시보드로 가기</a></p></section>
+
+<div class="stack" data-show="role=owner|admall">
+  <div class="mem-head"><h1 id="h-sc" tabindex="-1">방송 예약</h1>
+    <button class="btn primary" type="button" id="new1" data-show="edit=none">새 예약</button>
+    <button class="btn lnk" type="button" data-show="edit=new" data-set="edit:none">작성 닫기</button></div>
+  <p class="small">예약은 시청자에게 방송 일정을 알리는 용도예요. 시각이 되어도 자동으로 시작되지 않아요 · <a href="live-start.html">라이브 시작</a>에서 직접 시작해 주세요.</p>
+  <p class="notice" role="status" id="flash" hidden></p>
+  <section role="status" aria-busy="true" data-show="s=loading"><p class="muted">불러오는 중</p><div class="skeleton" style="height:72px"></div><div class="skeleton" style="height:72px;margin-top:12px"></div></section>
+  <div class="notice danger" role="alert" data-show="s=loaderr"><strong>예약을 불러오지 못했어요</strong><p style="margin-top:8px"><button class="btn lnk" type="button" data-icon="retry" data-keep data-set="s:normal">다시 시도</button></p></div>
+
+  <section class="panel" data-show="edit=new s=normal|empty|saveerr" aria-labelledby="f-t">
+    <h2 id="f-t">새 예약</h2>
+    <form class="stack" id="sc-form" onsubmit="return false" novalidate style="margin-top:12px">
+      <div class="notice danger" role="alert" data-show="s=saveerr"><strong>예약을 저장하지 못했어요</strong><p class="small">입력한 내용은 그대로예요. 잠시 후 다시 시도해 주세요.</p></div>
+      <div class="field"><label class="label" for="sc-title">제목 <span class="muted">필수</span></label>
+        <input class="input" id="sc-title" type="text" autocomplete="off" aria-describedby="e-title"><span class="err" id="e-title" role="alert" hidden></span></div>
+      <div class="field"><label class="label" for="sc-cat">카테고리</label>
+        <select class="input" id="sc-cat"><option>설교</option><option>예배</option><option>강해</option><option>찬양</option></select></div>
+      <div class="field"><label class="label" for="sc-at">예정 시각 <span class="muted">필수</span></label>
+        <input class="input" id="sc-at" type="datetime-local" aria-describedby="h-at e-at"><p class="help" id="h-at">지금보다 뒤의 시각만 고를 수 있어요 · 고를 수 있는 범위 <span class="slot">기간</span></p>
+        <span class="err" id="e-at" role="alert" hidden></span></div>
+      <label class="check"><input type="checkbox" id="sc-worship"><span>예배 방송으로 예약해요 <span class="muted small">(카테고리가 '예배'면 기본 선택, 예배 방송은 음성(TTS)을 쓸 수 없어요)</span></span></label>
+      <fieldset class="pick"><legend class="label" style="font-weight:700;margin-bottom:6px">채팅</legend>
+        <label><input type="radio" name="chat" value="closed" checked><span><span class="t">닫힘으로 시작</span><span class="small muted">예배 방송은 기본 닫힘이에요</span></span></label>
+        <label><input type="radio" name="chat" value="open"><span><span class="t">열림으로 시작</span><span class="small muted">방송 중에도 바꿀 수 있어요</span></span></label>
+      </fieldset>
+      <p class="help">예약을 저장해도 구독자 알림은 보내지 않아요. 알림은 변경·취소할 때 선택해요.</p>
+      <div class="row" style="justify-content:flex-end"><button class="btn lnk" type="button" data-set="edit:none">취소</button><button class="btn primary" type="submit" id="sc-go">예약 저장</button></div>
+    </form>
+  </section>
+
+  <section aria-labelledby="l-t" data-show="s=normal|saveerr">
+    <h2 id="l-t" class="sr">예약 목록</h2>
+    <div class="notice" role="status" id="late" hidden><strong>예정 시각이 지난 예약이 있어요</strong><p class="small">자동으로 시작되지 않았어요. 지금 시작하거나 시각을 다시 잡거나 취소해 주세요. 지연으로 표시되는 기준은 <span class="slot">기준 확정 전</span>이에요.</p>
+      <p style="margin-top:8px"><a class="btn lnk" href="live-start.html">라이브 시작으로 가기</a></p></div>
+    <ul class="nl" id="nl"></ul>
+  </section>
+  <div class="empty" data-show="s=empty"><p><strong>예약한 방송이 없어요</strong></p><p>일정을 미리 알려 두면 시청자가 기다릴 수 있어요.</p><p><button class="btn lnk" type="button" data-set="edit:new">첫 예약 만들기</button></p></div>
+</div>
+</div></main>
+
+<dialog id="cx-dlg" aria-labelledby="cx-t"><h2 id="cx-t">이 예약을 취소할까요?</h2>
+  <p style="margin-top:8px"><strong id="cx-n"></strong> 예약이 취소 상태(<span class="slot">상태 이름 미확정</span>)로 바뀌어요.</p>
+  <label class="check" style="margin-top:12px"><input type="checkbox" id="cx-send"><span>구독자에게 알림 보내기</span></label>
+  <p class="help">알림은 <span class="slot">예약당 최초 1회 규칙</span>이 적용돼요. 한 번 보낸 알림은 취소할 수 없어요.</p>
+  <div class="row" style="margin-top:20px;justify-content:flex-end"><button class="btn" type="button" data-close autofocus>돌아가기</button><button class="btn bad" type="button" id="cx-ok">예약 취소</button></div>
+</dialog>
+<dialog id="re-dlg" aria-labelledby="re-t"><h2 id="re-t">예정 시각을 바꿀까요?</h2>
+  <p style="margin-top:8px"><strong id="re-n"></strong> 예약의 시각을 아래로 바꿔요.</p>
+  <div class="field" style="margin-top:12px"><label class="label" for="re-at">새 예정 시각</label><input class="input" id="re-at" type="datetime-local" aria-describedby="e-re"><span class="err" id="e-re" role="alert" hidden></span></div>
+  <label class="check" style="margin-top:12px"><input type="checkbox" id="re-send"><span>구독자에게 변경 알림 보내기</span></label>
+  <p class="help">알림은 <span class="slot">예약당 최초 1회 규칙</span>이 적용돼요.</p>
+  <div class="row" style="margin-top:20px;justify-content:flex-end"><button class="btn" type="button" data-close autofocus>돌아가기</button><button class="btn primary" type="button" id="re-ok">시각 바꾸기</button></div>
+</dialog>
+
+<script src="mock.js"></script>
+<script>
+(function () {
+  var b = document.body, d = b.dataset, $ = function (i) { return document.getElementById(i); };
+  var past = new Date(Date.now() - 36e5).toISOString().slice(0, 16), fut = new Date(Date.now() + 864e5 * 3).toISOString().slice(0, 16);
+  var ROWS = [{ id: 'a', t: '샘플 예약 1', st: 'sched', worship: 0 }, { id: 'b', t: '샘플 예약 2 (시각 지남)', st: 'late', worship: 1 }, { id: 'c', t: '샘플 예약 3', st: 'cancel', worship: 0 }], seq = 0, cur = null;
+  function flash(t) { var f = $('flash'); f.textContent = t; f.hidden = !t; }
+  var TAG = { sched: '<span class="tag wip">예정</span>', late: '<span class="tag wait">지연 <span class="slot">상태 이름 미확정</span></span>', cancel: '<span class="tag off">취소 <span class="slot">상태 이름 미확정</span></span>' };
+  function list() {
+    $('nl').innerHTML = ROWS.map(function (r) {
+      var acts = r.st === 'cancel' ? '' : window.moreMenu('예약 ' + r.t + ' 더보기', [['시각 바꾸기', '', 'data-a="re" data-id="' + r.id + '"'], ['예약 취소', 'bad', 'data-a="cx" data-id="' + r.id + '"']]);
+      return '<li><div><p class="tt">' + r.t + '</p><div class="mt">' + TAG[r.st] + (r.worship ? '<span class="tag">예배 방송</span>' : '') + '<span class="muted small">예정 <span class="slot">날짜·시각</span></span></div></div>' + acts + '</li>';
+    }).join('');
+    $('late').hidden = !ROWS.some(function (r) { return r.st === 'late'; });
+  }
+  window.mockAfter = function () { list(); };
+  function err(id, msg, f) { var e = $('e-' + id); e.hidden = !msg; e.textContent = msg ? '오류: ' + msg : ''; if (msg) f.setAttribute('aria-invalid', 'true'); else f.removeAttribute('aria-invalid'); }
+  $('sc-cat').addEventListener('change', function () { $('sc-worship').checked = this.value === '예배'; });
+  $('sc-form').addEventListener('submit', function () {
+    var t = $('sc-title').value.trim(), at = $('sc-at').value, first = null;
+    err('title', t ? '' : '제목을 입력해 주세요', $('sc-title')); if (!t) first = $('sc-title');
+    var m = !at ? '예정 시각을 골라 주세요' : at < new Date(Date.now()).toISOString().slice(0, 16) ? '지금보다 뒤의 시각을 골라 주세요' : '';
+    err('at', m, $('sc-at')); if (m && !first) first = $('sc-at');
+    if (first) { first.focus(); return; }
+    if (d.s === 'saveerr') { flash(''); $('sc-go').focus(); return; }
+    ROWS.unshift({ id: 'n' + (++seq), t: t, st: 'sched', worship: $('sc-worship').checked ? 1 : 0 });
+    d.edit = 'none'; $('sc-title').value = ''; $('sc-at').value = ''; flash('예약을 저장했어요'); window.mockRender(); $('flash').scrollIntoView({ block: 'nearest' });
+  });
+  function find(id) { return ROWS.filter(function (r) { return r.id === id; })[0]; }
+  document.addEventListener('click', function (e) {
+    var n = e.target.closest('#new1,[data-set="edit:new"]'); if (n && !e.target.closest('.mockbar')) { flash(''); d.edit = 'new'; window.mockRender(); $('sc-title').focus(); return; }
+    var m = e.target.closest('.mi[data-a]'); if (m) {
+      cur = m.dataset.id; var r = find(cur), more = m.closest('.more-w').querySelector('.more'), dl;
+      if (m.dataset.a === 'cx') { $('cx-n').textContent = r.t; $('cx-send').checked = false; dl = $('cx-dlg'); }
+      else { $('re-n').textContent = r.t; $('re-at').value = fut; $('re-send').checked = false; err('re', '', $('re-at')); dl = $('re-dlg'); }
+      dl._opener = more; dl.showModal(); return;
+    }
+    if (e.target.id === 'cx-ok') { find(cur).st = 'cancel'; $('cx-dlg').close(); flash($('cx-send').checked ? '예약을 취소했고 구독자에게 알림을 보냈어요' : '예약을 취소했어요'); window.mockRender(); }
+    if (e.target.id === 're-ok') {
+      var v = $('re-at').value, mm = !v ? '새 예정 시각을 골라 주세요' : v < new Date().toISOString().slice(0, 16) ? '지금보다 뒤의 시각을 골라 주세요' : '';
+      err('re', mm, $('re-at')); if (mm) { $('re-at').focus(); return; }
+      find(cur).st = 'sched'; $('re-dlg').close(); flash($('re-send').checked ? '시각을 바꿨고 구독자에게 알림을 보냈어요' : '시각을 바꿨어요'); window.mockRender();
+    }
+  });
+  ['cx-dlg', 're-dlg'].forEach(function (i) { $(i).addEventListener('close', function () { var o = $(i)._opener; if (o && o.isConnected && o.offsetParent) o.focus(); }); });
+  window.mockRender();
+})();
+</script>
+</body>
+</html>

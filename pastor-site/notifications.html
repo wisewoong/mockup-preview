@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>알림 - 말씀ON 목회자</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-default="role:owner s:normal f:unread">
+<!-- 목회자 알림함. 인증·제재·재처리·정산·정책 조정 등 다른 화면이 '알림으로 알려 드려요'라고 한 내용을 받는 곳. 행 전체가 해당 화면 링크이고 누르면 읽음으로 바뀐다.
+     역할: 소유자=전부, 관리자=방송국 운영 관련만(정산·후원 한도·수령 정보·파트너 숨김, 후원 금액 비공개 규칙), 매니저=구성원 초대·해제와 운영 공지만. 알림 설정은 user-site/notification-settings.html을 함께 쓴다(시청자 사이트 화면을 그대로 연결). 매니저의 운영 공지 알림은 notices.html(관리자 이상)로 보내지 않고 행 안에서 펼쳐 본문을 보여 준다. -->
+<header id="site-header" data-active="notifications"></header>
+
+<div class="mockbar"><div class="wrap">
+  <div data-rolebar></div>
+  <div class="group"><b>화면 상태</b><button data-set="s:normal">기본</button><button data-set="s:empty">알림 0건</button><button data-set="s:loading">로딩</button><button data-set="s:loaderr">불러오기 실패</button></div>
+  <div class="group"><b>보기</b><button data-set="f:unread">안 읽음</button><button data-set="f:all">전체</button></div>
+  <p class="muted">목록은 샘플이에요. 행을 누르면 읽음으로 바뀌고 헤더 종 옆 숫자도 줄어요(이동은 막아 둔 목업). 날짜는 모두 샘플이에요.</p>
+</div></div>
+
+<main class="wrap"><div class="col">
+  <div class="mem-head"><h1 id="h-pn" tabindex="-1">알림</h1>
+    <button class="btn lnk" type="button" id="allread" data-show="s=normal">모두 읽음으로</button></div>
+  <p class="notice" role="status" id="flash" hidden></p>
+  <p class="help">인증·제재·정산 같은 필수 안내는 끌 수 없어요 · <a href="../user-site/notification-settings.html">알림 설정</a></p>
+
+  <section role="status" aria-busy="true" data-show="s=loading"><p class="muted">불러오는 중</p><div class="skeleton" style="height:72px"></div><div class="skeleton" style="height:72px;margin-top:12px"></div><div class="skeleton" style="height:72px;margin-top:12px"></div></section>
+  <div class="notice danger" role="alert" data-show="s=loaderr"><strong>알림을 불러오지 못했어요</strong><p style="margin-top:8px"><button class="btn lnk" type="button" data-icon="retry" data-keep data-set="s:normal">다시 시도</button></p></div>
+  <div class="empty" data-show="s=empty"><p><strong>새 알림이 없어요</strong></p><p class="muted">인증 결과, 정산, 제재 안내 같은 소식이 생기면 여기서 알려 드려요.</p></div>
+
+  <div data-show="s=normal" class="stack">
+    <div class="chips" role="group" aria-label="보기"><button class="chip" type="button" data-set="f:unread">안 읽음 <span id="uc"></span></button><button class="chip" type="button" data-set="f:all">전체</button></div>
+    <ul class="pn" id="pn" aria-label="알림 목록"></ul>
+    <div class="empty" id="fempty" hidden><p><strong>안 읽은 알림이 없어요</strong></p><p><button class="btn lnk" type="button" data-set="f:all">전체 보기</button></p></div>
+  </div>
+</div></main>
+
+<script src="mock.js"></script>
+<script>
+(function () {
+  var OPEN = {}, b = document.body, $ = function (i) { return document.getElementById(i); };
+  function draw() {
+    var all = b.dataset.f === 'all', L = window.pnItems(b.dataset.role), un = window.pnUnread(b.dataset.role);
+    $('uc').textContent = un;
+    var rows = L.filter(function (n) { return all || (n[7] && !window.pnRead[n[0]]); });
+    $('pn').innerHTML = rows.map(function (n) {
+      var u = n[7] && !window.pnRead[n[0]];
+      return '<li><a href="' + n[5] + '" data-id="' + n[0] + '"' + (n[8] && b.dataset.role === 'mgr' ? ' aria-expanded="' + !!OPEN[n[0]] + '" aria-controls="pb-' + n[0] + '"' : '') + (u ? ' class="unread"' : '') + '><span class="nb"><span><span class="tag ' + n[1] + '">' + n[2] + '</span></span><span class="t">' + (u ? '<span class="sr">새 알림, </span>' : '') + n[3] + '</span><span class="muted small">' + n[4] + '</span><span class="muted small"><span class="slot">샘플 날짜</span></span></span>' + (u ? '<span class="newb">새 알림</span>' : '') + '</a>' + (n[8] && b.dataset.role === 'mgr' ? '<p class="small" id="pb-' + n[0] + '" style="padding:0 16px 12px"' + (OPEN[n[0]] ? '' : ' hidden') + '>' + n[8] + '</p>' : '') + '</li>';
+    }).join('');
+    $('fempty').hidden = rows.length > 0; $('pn').hidden = rows.length === 0;
+    $('allread').disabled = un === 0;
+  }
+  window.mockAfter = draw;
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('#pn a');
+    if (a) { e.preventDefault(); var it = window.PN.filter(function (n) { return n[0] === a.dataset.id; })[0]; if (it[8] && b.dataset.role === 'mgr') { OPEN[a.dataset.id] = !OPEN[a.dataset.id]; } window.pnRead[a.dataset.id] = 1; window.mockRender(); } // 목업: 실제로는 읽음 처리 후 해당 화면으로 이동
+    if (e.target.closest('#allread')) {
+      window.pnItems(b.dataset.role).forEach(function (n) { window.pnRead[n[0]] = 1; });
+      window.mockRender(); var f = $('flash'); f.textContent = '모두 읽음으로 바꿨어요'; f.hidden = false;
+    }
+    if (e.target.closest('[data-set]') && !e.target.closest('#allread')) $('flash').hidden = true;
+  });
+  window.mockRender();
+})();
+</script>
+</body>
+</html>

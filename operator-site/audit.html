@@ -24,7 +24,7 @@
     <form class="filters" onsubmit="return false" aria-label="감사 로그 조회">
       <label class="field"><span class="label">시작일</span><input class="input" type="date" id="d1" aria-describedby="d-e"></label>
       <label class="field"><span class="label">종료일</span><input class="input" type="date" id="d2" aria-describedby="d-e"></label>
-      <label class="field"><span class="label">종류</span><select class="input" id="kind"><option>전체</option><option>정책</option><option>제재</option><option>심사</option><option>금칙어</option><option>문서</option><option>공지</option><option>정산</option></select></label>
+      <label class="field"><span class="label">종류</span><select class="input" id="kind"><option>전체</option><option>정책</option><option>제재</option><option>심사</option><option>금칙어</option><option>문서</option><option>공지</option><option>정산</option><option>익명 식별 열람</option><option>신고 제한</option><option>후원 메시지 숨김·복원</option><option>보존</option></select></label>
       <button class="btn" type="button" id="q">조회</button>
     </form>
     <p class="err" id="d-e" role="alert" hidden>종료일은 시작일 이후로 골라 주세요.</p>
@@ -59,7 +59,24 @@
         <tr><td data-label="요약"><strong>수령 정보 확인</strong> <span class="tag">정산</span></td><td data-label="시각">샘플 시각</td><td data-label="운영자">샘플 운영자</td><td data-label="대상">샘플 방송국 · 정산 <span class="slot">샘플 기간</span></td><td><details><summary>전후 보기</summary><div class="tbl-wrap"><table class="d"><caption class="sr">변경 전후</caption><thead><tr><th scope="col">항목</th><th scope="col">전</th><th scope="col">후</th></tr></thead><tbody><tr><th scope="row" class="chg">수령 정보</th><td>확인 대기</td><td class="chg">확인됨</td></tr></tbody></table></div></details></td></tr>
         <tr><td data-label="요약"><strong>수령 정보 반려 (사유 기록됨)</strong> <span class="tag">정산</span></td><td data-label="시각">샘플 시각</td><td data-label="운영자">샘플 운영자</td><td data-label="대상">샘플 방송국 · 정산 <span class="slot">샘플 기간</span></td><td><details><summary>전후 보기</summary><div class="tbl-wrap"><table class="d"><caption class="sr">변경 전후</caption><thead><tr><th scope="col">항목</th><th scope="col">전</th><th scope="col">후</th></tr></thead><tbody><tr><th scope="row" class="chg">수령 정보</th><td>확인 대기</td><td class="chg">반려</td></tr></tbody></table></div></details></td></tr>
         <tr><td data-label="요약"><strong>수령 정보 전체 열람 (열람 사유 기록됨)</strong> <span class="tag">정산</span></td><td data-label="시각">샘플 시각</td><td data-label="운영자">샘플 운영자</td><td data-label="대상">샘플 방송국 · 정산 <span class="slot">샘플 기간</span></td><td><details><summary>전후 보기</summary><div class="tbl-wrap"><table class="d"><caption class="sr">변경 전후</caption><thead><tr><th scope="col">항목</th><th scope="col">전</th><th scope="col">후</th></tr></thead><tbody><tr><th scope="row" class="chg">열람</th><td>마스킹</td><td class="chg">전체 열람</td></tr></tbody></table></div></details></td></tr>
+        <tr><td data-label="요약"><strong>익명 후원자 식별 열람 (열람 사유 기록됨)</strong> <span class="tag">익명 식별 열람</span></td><td data-label="시각">샘플 시각</td><td data-label="운영자">샘플 운영자</td><td data-label="대상">샘플 신고 건 · 후원 메시지 #1</td><td><details><summary>전후 보기</summary><div class="tbl-wrap"><table class="diff"><caption class="sr">변경 전후</caption><thead><tr><th scope="col">항목</th><th scope="col">전</th><th scope="col">후</th></tr></thead><tbody><tr><th scope="row" class="chg">열람 사유</th><td>—</td><td class="chg">신고 처리 확인 · 메모 기록</td></tr><tr><th scope="row">열람자 자격</th><td>—</td><td>심사 담당 · 최고 관리자 중 하나</td></tr></tbody></table></div></details></td></tr>
+        <tr><td data-label="요약"><strong>후원 메시지 숨김 (사유 기록됨)</strong> <span class="tag">후원 메시지 숨김·복원</span></td><td data-label="시각">샘플 시각</td><td data-label="운영자">샘플 운영자</td><td data-label="대상">샘플 후원 메시지 (금액 비노출)</td><td><span class="muted small">사유 기록됨</span></td></tr>
+        <tr><td data-label="요약"><strong>신고 제한 조치 (사유·기간 기록됨)</strong> <span class="tag">신고 제한</span></td><td data-label="시각">샘플 시각</td><td data-label="운영자">샘플 운영자</td><td data-label="대상">샘플 신고자 A · 신고 건</td><td><details><summary>전후 보기</summary><div class="tbl-wrap"><table class="diff"><caption class="sr">변경 전후</caption><thead><tr><th scope="col">항목</th><th scope="col">전</th><th scope="col">후</th></tr></thead><tbody><tr><th scope="row" class="chg">신고 접수</th><td>가능</td><td class="chg"><span class="slot">기간</span> 동안 제한</td></tr></tbody></table></div></details></td></tr>
+        <tr><td data-label="요약"><strong>증거 보존 연장 (사유 기록됨)</strong> <span class="tag">보존</span></td><td data-label="시각">샘플 시각</td><td data-label="운영자">샘플 운영자</td><td data-label="대상">샘플 사건 · 파기 대기</td><td><details><summary>전후 보기</summary><div class="tbl-wrap"><table class="diff"><caption class="sr">변경 전후</caption><thead><tr><th scope="col">항목</th><th scope="col">전</th><th scope="col">후</th></tr></thead><tbody><tr><th scope="row" class="chg">보존 만료일</th><td><span class="slot">날짜</span></td><td class="chg"><span class="slot">날짜</span> 이후로 연장</td></tr></tbody></table></div></details></td></tr>
       </tbody></table></div>
+
+    <hr class="sep">
+    <section aria-labelledby="h-purge" class="stack" id="purge"><h2 id="h-purge">증거 파기 대기·보존 연장</h2>
+      <p class="muted small">사건이 종결되면 보존 기간 <span class="slot">보존 기간(정책)</span> 뒤에 파기 대기로 올라와요. 법적 보류가 필요하면 최고 관리자가 사유를 남기고 연장해요. 보존 기간은 법적 근거 없는 임시값이에요 <span class="slot">법무 확인 대기</span> · 기간 값은 <a href="policies.html?t=retention">정책 값 관리</a>에서 정해요.</p>
+      <p class="notice" role="status" id="ex-ok" tabindex="-1" hidden><strong>보존을 연장했어요</strong>사유와 담당자가 위 감사 로그에 남아요.</p>
+      <div class="tbl-wrap cards"><table><caption class="sr">파기 대기 목록 (샘플)</caption>
+        <thead><tr><th scope="col">사건</th><th scope="col">종결일</th><th scope="col">보존 만료일</th><th scope="col">상태</th><th scope="col"><span class="sr">처리</span></th></tr></thead>
+        <tbody>
+          <tr><th scope="row">샘플 사건 1</th><td data-label="종결일"><span class="slot">날짜</span></td><td data-label="보존 만료일"><span class="slot">날짜</span></td><td data-label="상태" class="ex-st"><span class="tag wait">파기 대기</span></td><td class="ex-act"><button class="btn" type="button" data-ext="샘플 사건 1" data-role="super" aria-describedby="ex-why">보존 연장</button></td></tr>
+          <tr><th scope="row">샘플 사건 2</th><td data-label="종결일"><span class="slot">날짜</span></td><td data-label="보존 만료일"><span class="slot">날짜</span></td><td data-label="상태"><span class="tag wip">법적 보류 중</span></td><td class="ex-act"><button class="btn" type="button" data-ext="샘플 사건 2" data-role="super" aria-describedby="ex-why">보존 연장</button></td></tr>
+        </tbody></table></div>
+      <p class="help" id="ex-why" data-show="role=op">최고 관리자만 연장할 수 있어요</p>
+    </section>
 
     <hr class="sep">
     <section aria-labelledby="h-adm" class="stack"><h2 id="h-adm">운영자 권한</h2>
@@ -86,12 +103,33 @@
     <div class="row" style="justify-content:flex-end"><button class="btn" type="button" data-close autofocus>취소</button><button class="btn primary" type="button" id="r-go">변경</button></div>
   </form></dialog>
 
+<dialog id="ex-dlg" aria-labelledby="ex-t"><h2 id="ex-t">보존을 연장할까요?</h2>
+  <p class="muted small" style="margin-top:4px">대상: <span id="ex-n"></span></p>
+  <form class="stack" onsubmit="return false" style="margin-top:12px">
+    <label class="field"><span class="label">새 보존 만료일 <span class="muted">필수</span></span><input class="input" type="date" id="ex-d" aria-describedby="ex-de"><span class="err" id="ex-de" hidden>만료일을 골라 주세요.</span></label>
+    <label class="field"><span class="label">사유 <span class="muted">필수</span></span><textarea class="textarea" id="ex-w" rows="3" aria-describedby="ex-we"></textarea><span class="err" id="ex-we" hidden>사유를 입력해 주세요.</span></label>
+    <p class="muted small">연장하는 동안 이 사건의 증거는 파기되지 않아요. 담당자와 시각이 감사 로그에 남아요. 근거 <span class="slot">법적 보류 기준 법무 확인 전</span></p>
+    <div class="row" style="justify-content:flex-end"><button class="btn" type="button" data-close autofocus>취소</button><button class="btn danger" type="button" id="ex-go">연장</button></div>
+  </form></dialog>
+
 <script src="operator-shell.js"></script>
 <script>
 (function () {
   var $ = function (i) { return document.getElementById(i); }, b = document.body;
   document.addEventListener('click', function (e) {
     var o = e.target.closest('[data-n]'); if (o) { $('r-n').textContent = o.dataset.n; $('r-why').value = ''; $('r-e').hidden = true; }
+  });
+  window.mockAfter = function () { document.querySelectorAll('[data-role="super"]').forEach(function (x) { x.disabled = b.dataset.role !== 'super'; }); };
+  var exb = null;
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-ext]'); if (!t) return;
+    exb = t; $('ex-n').textContent = t.dataset.ext; $('ex-d').value = ''; $('ex-w').value = ''; $('ex-de').hidden = $('ex-we').hidden = true; var d = $('ex-dlg'); d._opener = t; d.showModal();
+  });
+  $('ex-go').addEventListener('click', function () {
+    var bd = !$('ex-d').value, bw = !$('ex-w').value.trim(); $('ex-de').hidden = !bd; $('ex-we').hidden = !bw;
+    if (bd || bw) { (bd ? $('ex-d') : $('ex-w')).focus(); return; }
+    exb.closest('tr').querySelector('td[data-label="상태"]').innerHTML = '<span class="tag wip">법적 보류 중</span>';
+    $('ex-dlg').close(); var m = $('ex-ok'); m.hidden = false; m.focus();
   });
   $('q').addEventListener('click', function () {
     var a = $('d1').value, z = $('d2').value, bad = a && z && z < a;

@@ -4,10 +4,10 @@
   var ROLE = { op: '일반 운영자', super: '최고 관리자' };
   var NAV = [
     ['처리', [['reports', '신고·모더레이션'], ['appeals', '이의제기'], ['verification', '목회자 심사'], ['refunds', '환불·결제 오류'], ['inquiries', '문의 접수함'], ['vod-reprocess', 'VOD 재처리'], ['partners', '파트너 지정'], ['banned-words', '금칙어 관리']]],
-    ['회원·방송국', [['members', '회원 관리'], ['stations', '방송국 관리']]],
+    ['회원·방송국', [['members', '회원 관리'], ['stations', '방송국 관리'], ['categories', '카테고리 관리', 1]]],
     ['문서·공지', [['documents', '약관·정책 문서'], ['notices', '플랫폼 공지']]],
     ['정산', [['settlements', '정산 목록'], ['settlement-batch', '정산 마감'], ['payout-reviews', '수령 정보 확인']]],
-    ['위험 설정', [['products', '열매 충전 상품', 1], ['fees', '수수료율', 1], ['limits', '후원·TTS 한도', 1]]],
+    ['위험 설정', [['products', '열매 충전 상품', 1], ['fees', '수수료율', 1], ['limits', '후원·TTS 한도', 1], ['policies', '정책 값 관리', 1]]],
     ['기록·권한', [['audit', '감사 로그·운영자 권한']]]
   ];
   if (q.get('theme')) document.documentElement.dataset.theme = q.get('theme');

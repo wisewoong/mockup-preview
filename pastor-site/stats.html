@@ -126,6 +126,7 @@
     var owner = d.role === 'owner'; sw.disabled = !owner;
     $('pub-h').textContent = owner ? '시청자에게 구독자 수를 보여 줄지 정해요.' : '소유자만 바꿀 수 있어요';
     var m = $('m-dlg');
+    if (d.dlg === 'msg' && !m.open && !m._opener && d.t !== 'don' && d.role === 'owner') { d.t = 'don'; window.mockRender(); return; } /* 후원 행이 보이는 탭으로 먼저 전환 */
     if (d.dlg === 'msg' && !m.open) { var o = m._opener || Array.prototype.filter.call(document.querySelectorAll('[data-m]'), vis)[0]; if (!o) { d.dlg = 'closed'; return; } m._opener = o; $('m-who').innerHTML = who(DON[o.dataset.m]); $('m-body').textContent = DON[o.dataset.m].m; m.showModal(); }
     if (d.dlg === 'closed' && m.open) m.close();
   };

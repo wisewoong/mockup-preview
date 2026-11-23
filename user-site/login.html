@@ -30,15 +30,18 @@
   <div class="group" data-show="m=signup"><b>가입 상태</b>
     <button data-set="s:normal">정상</button><button data-set="s:loading">처리 중</button><button data-set="s:missing">필수 누락</button><button data-set="s:dupemail">이메일 중복</button><button data-set="s:dupnick">닉네임 중복</button><button data-set="s:shortpw">비밀번호 짧음</button><button data-set="s:baddate">생년월일 오류</button><button data-set="s:under14">만 14세 미만</button>
   </div>
+  <div class="group"><b>계정 흐름</b>
+    <button data-set="m:flow f:resend">인증 메일 재발송</button><button data-set="m:flow f:cool">재발송 대기</button><button data-set="m:flow f:verifyok">인증 성공</button><button data-set="m:flow f:verifyexp">인증 링크 만료</button><button data-set="m:flow f:resetmail">재설정 메일 요청</button><button data-set="m:flow f:mailsent">재설정 메일 발송됨</button><button data-set="m:flow f:resetnew">새 비밀번호</button><button data-set="m:flow f:resetexp">재설정 링크 만료</button><button data-set="m:flow f:resetused">링크 재사용 거절</button><button data-set="m:flow f:resetdone">재설정 완료</button><button data-set="m:flow f:dormant">휴면 해제 안내</button><button data-set="m:flow f:dormantdone">휴면 해제 완료</button><button data-set="m:login s:normal">로그인으로</button>
+  </div>
 </div></div>
 
 <main class="wrap"><div class="col">
   <h1 id="h-login" tabindex="-1">말씀ON에 오신 걸 환영해요</h1>
   <p class="muted small" style="margin-top:8px">이 사이트는 말씀ON 시청자 사이트예요. 같은 계정으로 목회자·운영사 사이트에도 로그인하지만 사이트마다 따로 로그인해요.</p>
 
-  <div class="notice" data-show="nx=on" style="margin-top:16px"><strong>로그인하면 보던 화면으로 돌아가요</strong><p class="muted small">돌아갈 화면: <span id="nx-t">메인</span></p></div>
+  <div class="notice" data-show="nx=on m=login|signup" style="margin-top:16px"><strong>로그인하면 보던 화면으로 돌아가요</strong><p class="muted small">돌아갈 화면: <span id="nx-t">메인</span></p></div>
 
-  <div class="tabs" role="tablist" aria-label="로그인 또는 가입" style="margin-top:16px">
+  <div class="tabs" role="tablist" aria-label="로그인 또는 가입" style="margin-top:16px" data-show="m=login|signup">
     <button role="tab" data-set="m:login" aria-selected="true">로그인</button>
     <button role="tab" data-set="m:signup" aria-selected="false">가입하기</button>
   </div>
@@ -53,7 +56,7 @@
       <div class="field"><label class="label" for="pw1">비밀번호</label><div class="pw"><input class="input" id="pw1" type="password" autocomplete="current-password" value="password1"><button class="btn" type="button" data-toggle aria-pressed="false" data-on="숨기기" data-off="보기">보기</button></div></div>
       <button class="btn primary" type="submit" data-show="s=normal|fail|net">로그인</button>
       <button class="btn primary" type="submit" disabled aria-busy="true" data-show="s=loading">로그인하는 중</button>
-      <p class="small" style="text-align:center"><a aria-disabled="true" href="#">비밀번호를 잊었어요</a> <span class="slot">화면 미작성</span></p>
+      <p class="small" style="text-align:center"><a href="login.html?m=flow&f=resetmail">비밀번호를 잊었어요</a> · <a href="login.html?m=flow&f=dormant">휴면 계정이라면</a></p>
     </form>
   </div>
 
@@ -80,6 +83,47 @@
       <button class="btn primary" type="submit" data-show="s=normal|missing|dupemail|dupnick|shortpw|baddate|under14">가입하기</button>
       <button class="btn primary" type="submit" disabled aria-busy="true" data-show="s=loading">가입하는 중</button>
     </form>
+  </div>
+  <!-- 계정 흐름: 인증 메일·재설정·휴면 해제. 메일 문구·유효시간·쿨다운은 .slot. 같은 화면이 기본 메시지만 바꾼다. -->
+  <div data-show="m=flow" style="margin-top:24px">
+    <div data-show="f=resend|cool">
+      <h2 id="h-rs" tabindex="-1">이메일을 확인해 주세요</h2>
+      <p style="margin-top:8px">sample@example.com 으로 인증 메일을 보냈어요. 메일의 링크를 누르면 충전·후원·채팅 쓰기를 쓸 수 있어요. 인증 전에도 로그인과 시청은 돼요.</p>
+      <p class="small muted" style="margin-top:8px">메일이 안 보이면 스팸함을 확인해 주세요. 링크 유효시간: <span class="slot">유효시간</span></p>
+      <p style="margin-top:16px"><button class="btn primary" type="button" data-show="f=resend" data-set="f:cool">인증 메일 다시 보내기</button><button class="btn primary" type="button" disabled aria-describedby="cd" data-show="f=cool">다시 보내기 (대기 중)</button></p>
+      <p class="help" id="cd" role="status" data-show="f=cool">방금 보냈어요. <span class="slot">재발송 대기 시간</span> 뒤에 다시 보낼 수 있어요.</p>
+      <p class="small" style="margin-top:12px"><a href="main.html">나중에 하기</a></p>
+    </div>
+    <div data-show="f=verifyok" role="status"><h2 id="h-vo" tabindex="-1"><span class="tag ok">인증 완료</span> 이메일을 확인했어요</h2><p style="margin-top:8px">이제 충전·후원·채팅을 쓸 수 있어요.</p><p style="margin-top:16px"><a class="btn primary" href="main.html">시작하기</a></p></div>
+    <div data-show="f=verifyexp"><div class="notice danger" role="alert"><strong>인증 링크가 만료됐어요</strong><p class="muted small">링크 유효시간 <span class="slot">유효시간</span>이 지났어요. 새 링크를 받아 주세요.</p></div><p style="margin-top:16px"><button class="btn primary" type="button" data-set="f:cool">인증 메일 다시 받기</button></p></div>
+
+    <div data-show="f=resetmail|mailsent">
+      <h2 id="h-rm" tabindex="-1">비밀번호 재설정</h2>
+      <form onsubmit="return false" style="display:grid;gap:16px;margin-top:12px">
+        <div class="field"><label class="label" for="rem">가입한 이메일</label><input class="input" id="rem" type="email" autocomplete="email" inputmode="email" aria-describedby="rem-h"><p class="help" id="rem-h">가입한 이메일이 있으면 재설정 링크를 보내요. 있는지 여부는 알려 드리지 않아요.</p></div>
+        <button class="btn primary" type="submit" data-set="f:mailsent" data-show="f=resetmail">재설정 메일 받기</button>
+        <button class="btn primary" type="button" disabled data-show="f=mailsent">메일을 보냈어요</button>
+      </form>
+      <p class="notice" role="status" data-show="f=mailsent" style="margin-top:12px"><strong>메일을 보냈어요</strong><span class="small muted">링크 유효시간 <span class="slot">유효시간</span> · 링크는 한 번만 쓸 수 있어요 · 다시 받으려면 <span class="slot">재발송 대기 시간</span> 뒤에 요청해 주세요.</span></p>
+    </div>
+    <div data-show="f=resetnew">
+      <h2 id="h-rn" tabindex="-1">새 비밀번호 정하기</h2>
+      <form onsubmit="return false" style="display:grid;gap:16px;margin-top:12px">
+        <div class="field"><label class="label" for="np1">새 비밀번호</label><input class="input" id="np1" type="password" autocomplete="new-password" aria-describedby="np-h"><p class="help" id="np-h">8자 이상 <span class="slot">비밀번호 규칙</span></p></div>
+        <div class="field"><label class="label" for="np2">새 비밀번호 확인</label><input class="input" id="np2" type="password" autocomplete="new-password"></div>
+        <button class="btn primary" type="submit" data-set="f:resetdone">비밀번호 바꾸기</button>
+      </form>
+    </div>
+    <div data-show="f=resetexp"><div class="notice danger" role="alert"><strong>재설정 링크가 만료됐어요</strong><p class="muted small">유효시간 <span class="slot">유효시간</span>이 지났어요.</p></div><p style="margin-top:16px"><button class="btn primary" type="button" data-set="f:resetmail">재설정 메일 다시 받기</button></p></div>
+    <div data-show="f=resetused"><div class="notice danger" role="alert"><strong>이미 사용한 링크예요</strong><p class="muted small">재설정 링크는 한 번만 쓸 수 있어요. 본인이 한 게 아니라면 새로 요청하고 <a href="inquiry.html">문의</a>해 주세요.</p></div><p style="margin-top:16px"><button class="btn primary" type="button" data-set="f:resetmail">재설정 메일 다시 받기</button></p></div>
+    <div data-show="f=resetdone" role="status"><h2 id="h-rd" tabindex="-1"><span class="tag ok">완료</span> 비밀번호를 바꿨어요</h2><p style="margin-top:8px">다른 기기에서는 다시 로그인해야 해요 <span class="slot">기존 로그인 종료 정책</span></p><p style="margin-top:16px"><button class="btn primary" type="button" data-set="m:login s:normal">로그인하기</button></p></div>
+
+    <div data-show="f=dormant">
+      <div class="notice" role="status"><strong>오래 이용하지 않아 휴면 상태예요</strong><p class="muted small">마지막 이용 후 <span class="slot">휴면 기준 기간</span>이 지나 휴면 계정이 됐어요. 해제하면 그대로 다시 쓸 수 있어요 <span class="slot">보관 기간·법무 확인</span></p></div>
+      <p style="margin-top:16px"><button class="btn primary" type="button" data-set="f:dormantdone">휴면 해제하기</button></p>
+      <p class="help">해제하려면 가입한 이메일로 확인해요. 해제 링크 유효시간: <span class="slot">유효시간</span></p>
+    </div>
+    <div data-show="f=dormantdone" role="status"><h2 id="h-dd" tabindex="-1"><span class="tag ok">완료</span> 휴면을 해제했어요</h2><p style="margin-top:8px">다시 만나서 반가워요. 로그인해 주세요.</p><p style="margin-top:16px"><button class="btn primary" type="button" data-set="m:login s:normal">로그인하기</button></p></div>
   </div>
 </div></main>
 <script src="mock.js"></script>

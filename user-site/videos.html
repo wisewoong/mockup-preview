@@ -16,7 +16,7 @@
   .card .thumb .badges { left: 8px; top: 8px; }
 </style>
 </head>
-<body data-default="v:list s:normal cat:all d:ok c:normal">
+<body data-default="v:list s:normal cat:all d:ok c:normal rs:member">
 <!-- 썸네일은 Unsplash 무료 사진(img/), 실제 방송 화면 아님. mock: 제목, 방송국, 조회 수, 방송일, 댓글 작성자와 내용은 샘플 값이다. -->
 <header id="site-header" data-active="videos"></header>
 
@@ -26,7 +26,8 @@
     <button data-set="s:normal">정상</button><button data-set="s:empty">전체 0건</button><button data-set="s:loading">로딩</button><button data-set="s:error">오류</button><button data-set="s:moreerr">더 보기 실패</button>
     <button data-set="cat:예배">카테고리 선택(0건)</button><button data-set="cat:all">필터 해제</button></div>
   <div class="group" data-show="v=detail"><b>영상 상태</b>
-    <button data-set="d:ok">재생 가능</button><button data-set="d:processing">처리 중</button><button data-set="d:login">로그인 필요(공유 링크 진입)</button><button data-set="d:locked">비공개·BLOCKED</button><button data-set="d:playerr">재생 오류</button><button data-set="d:loading">로딩</button><button data-set="d:nodonate">후원 불가(방송국 제한)</button></div>
+    <button data-set="d:ok">재생 가능</button><button data-set="d:processing">처리 중</button><button data-set="d:login">로그인 필요(공유 링크 진입)</button><button data-set="d:locked">비공개·BLOCKED</button><button data-set="d:suspended">방송국 운영 중지</button><button data-set="d:closed">방송국 폐쇄</button><button data-set="d:playerr">재생 오류</button><button data-set="d:loading">로딩</button><button data-set="d:nodonate">후원 불가(방송국 제한)</button></div>
+  <div class="group" data-show="v=detail"><b>이어보기</b><button data-set="rs:member">회원(서버 저장)</button><button data-set="rs:guest">비회원(기기 저장)</button><button data-set="rs:off">없음</button></div>
   <div class="group" data-show="v=detail"><b>댓글 상태</b>
     <button data-set="c:normal">정상</button><button data-set="c:empty">0건</button><button data-set="c:guest">비로그인</button><button data-set="c:hidden">숨김</button><button data-set="c:filtered">금칙어 걸림</button><button data-set="c:failed">등록 실패</button><button data-set="c:restricted">작성 제한</button><button data-set="c:loading">로딩</button><button data-set="c:loadfail">불러오기 실패</button></div>
   <p class="muted" data-show="v=detail">링크 공개 VOD는 링크로 들어온 사용자도 재생할 수 있고 목록과 검색에는 나오지 않아요. 헤더 메뉴 구성은 제안이에요.</p>
@@ -64,9 +65,19 @@
 <section class="col" data-show="v=detail">
   <!-- 영상 영역은 사진이 아니라 평평한 면 -->
   <div class="pstage" data-show="d=ok|nodonate" role="region" aria-label="다시보기 영상"><img src="img/bible.jpg" alt="다시보기 화면 예시"><div class="pbar"><button class="btn" data-toggle aria-pressed="false" data-icon="play" data-label="재생" data-loff="재생" data-lon="일시정지">재생</button><button class="btn" data-toggle aria-pressed="false" data-icon="mute" data-label="소리 끄기" data-loff="소리 끄기" data-lon="소리 켜기">소리 끄기</button></div><button type="button" class="fsbtn" data-fs aria-label="전체화면으로 보기" title="전체화면"><svg class="i-enter" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="i-exit" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+  
+  <div data-show="d=ok|nodonate" style="margin-top:8px">
+    <div class="row" style="gap:16px"><div class="field" style="display:flex;align-items:center;gap:8px"><label class="label" for="q" style="margin:0">화질</label><select class="input" id="q" style="width:auto"><option>자동</option><option disabled>수동 선택 목록(공급자 확인 후)</option></select></div>
+    <div class="field" style="display:flex;align-items:center;gap:8px"><label class="label" for="sp" style="margin:0">재생 속도</label><select class="input" id="sp" style="width:auto"><option>보통</option><option disabled>속도 목록</option></select> <span class="slot">속도 선택지</span></div></div>
+    <p class="help" role="status" data-show="rs=member">이어보기: 지난번에 본 곳(<span class="slot">저장 위치</span>)부터 이어서 볼 수 있어요. 내 계정에 저장돼요 · 보관·삭제 <span class="slot">위치 저장·삭제 규칙 [Q72]</span> <button class="btn" type="button">처음부터 보기</button></p>
+    <p class="help" role="status" data-show="rs=guest">이어보기: 이 기기에만 저장돼요. 로그인하면 다른 기기에서도 이어 볼 수 있어요 <span class="slot">저장 규칙 [Q72]</span></p>
+    <p class="help" role="status" data-show="rs=off">이어보기 기록이 없어 처음부터 재생해요.</p>
+  </div>
   <div class="vstage" data-show="d=processing" role="status"><div><p><strong>다시보기를 준비하는 중이에요</strong></p><p>잠시 후 다시 확인해 주세요.</p><button class="btn" data-icon="retry" data-keep>다시 확인하기</button></div></div>
   <div class="vstage" data-show="d=login"><div><p><strong>로그인하면 볼 수 있어요</strong></p><p>로그인 후 이 다시보기로 돌아와요.</p><a class="btn" href="login.html?next=videos.html">로그인</a></div></div>
   <div class="vstage" data-show="d=locked" role="status"><div><p><strong>볼 수 없는 다시보기예요.</strong></p><a class="btn" href="videos.html">다시보기 목록으로</a></div></div>
+  <div class="vstage" data-show="d=suspended" role="status"><div><p><strong>운영이 중지된 방송국의 다시보기예요</strong></p><p>운영자 조치로 이 방송국의 영상을 볼 수 없어요. 비공개 영상과는 달라요. <span class="slot">안내 문구·해제 시점 [Q8·Q10]</span></p><a class="btn" href="videos.html">다시보기 목록으로</a></div></div>
+  <div class="vstage" data-show="d=closed" role="status"><div><p><strong>폐쇄된 방송국의 다시보기예요</strong></p><p>이 방송국은 더 이상 운영되지 않아요. <span class="slot">안내 문구 [Q8]</span></p><a class="btn" href="videos.html">다시보기 목록으로</a></div></div>
   <div class="vstage" data-show="d=playerr" role="alert"><div><p><strong>영상을 불러오지 못했어요</strong></p><button class="btn" data-icon="retry" data-keep>다시 시도</button></div></div>
   <div class="vstage" data-show="d=loading" role="status"><p>불러오는 중</p></div>
 

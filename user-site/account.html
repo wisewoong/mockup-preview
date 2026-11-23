@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>계정 관리 - 말씀ON</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+  .col { max-width: 680px; margin: 0 auto; padding: 24px 0 64px; }
+  .col form { display: grid; gap: 16px; margin-top: 12px; }
+  .sec { margin-top: 28px; }
+  .sec h2 { font-size: 1.05rem; }
+  .pw { display: flex; gap: 8px; }
+  .pw .input { flex: 1; min-width: 0; }
+  .st { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-height: var(--tap); }
+</style>
+</head>
+<body data-default="s:normal">
+<!-- 계정 관리(AC-14·15·16). 닉네임 변경 간격·이메일 재발송 쿨다운 등 값은 .slot(Q39). 생년월일은 여기서 고치지 않고 문의(inquiry.html?k=birth)로 안내한다. 휴대폰은 1차 가입 필수가 아니라 확인 상태만 보여 준다(샘플). -->
+<header id="site-header" data-active="my"></header>
+
+<div class="mockbar"><div class="wrap">
+  <div class="group"><b>상태</b>
+    <button data-set="s:normal">정상</button><button data-set="s:saveerr">저장 실패</button><button data-set="s:nickdup">닉네임 중복</button><button data-set="s:nicklimit">변경 간격 제한</button><button data-set="s:loading">로딩</button><button data-set="s:loaderr">로드 실패</button>
+  </div>
+  <div class="group"><b>이메일</b><button data-set="e:ok">확인됨</button><button data-set="e:no">미확인</button></div>
+</div></div>
+
+<main class="wrap"><div class="col">
+  <h1 id="h-acc" tabindex="-1">계정 관리</h1>
+  <p class="small muted" style="margin-top:8px"><a href="my.html">MY로 돌아가기</a></p>
+
+  <div data-show="s=loading" role="status" aria-busy="true" style="margin-top:16px"><p class="muted">불러오는 중</p><div class="skeleton" style="height:56px;margin-top:12px"></div><div class="skeleton" style="height:56px;margin-top:12px"></div></div>
+  <div class="notice danger" role="alert" data-show="s=loaderr" style="margin-top:16px"><strong>계정 정보를 불러오지 못했어요</strong><p style="margin-top:8px"><button class="btn" data-icon="retry" data-keep>다시 시도</button></p></div>
+
+  <div data-show="s=normal|saveerr|nickdup|nicklimit">
+    <div class="notice danger" role="alert" data-show="s=saveerr" style="margin-top:16px"><strong>저장하지 못했어요</strong><p class="muted small">입력한 내용은 그대로 있어요. 잠시 뒤 다시 시도해 주세요.</p></div>
+
+    <section class="sec" aria-labelledby="h-nick">
+      <h2 id="h-nick">닉네임</h2>
+      <form onsubmit="return false" id="f-nick">
+        <div class="field"><label class="label" for="nk">닉네임</label><input class="input" id="nk" type="text" autocomplete="nickname" value="샘플닉네임" data-inv="nickdup nicklimit" data-err="e-nk">
+          <p class="help" id="nk-h">채팅과 댓글에 이 이름이 보여요. 한 번 바꾸면 <span class="slot">변경 간격 [Q39]</span> 동안 다시 바꿀 수 없어요. 이미 쓰는 닉네임은 쓸 수 없어요.</p>
+          <p class="err" id="e-nk" role="alert" data-show="s=nickdup">이미 쓰고 있는 닉네임이에요. 다른 이름을 입력해 주세요.</p>
+          <p class="err" id="e-nk2" role="alert" data-show="s=nicklimit">최근에 닉네임을 바꿨어요. <span class="slot">다음 변경 가능일</span> 이후에 바꿀 수 있어요.</p></div>
+        <div><button class="btn primary" type="submit">닉네임 저장</button></div>
+      </form>
+    </section>
+
+    <section class="sec" aria-labelledby="h-mail">
+      <h2 id="h-mail">이메일·휴대폰</h2>
+      <div class="st"><span class="muted">이메일</span> <strong>sample@example.com</strong>
+        <span class="tag ok" data-show="e=ok">확인됨</span><span class="tag wait" data-show="e=no">확인 전</span></div>
+      <div data-show="e=no"><p class="small muted">이메일을 확인하기 전에는 충전·후원·채팅 쓰기를 할 수 없어요.</p>
+        <p style="margin-top:4px"><a class="btn" style="margin-left:-12px" href="login.html?m=flow&f=resend">인증 메일 다시 받기</a> <span class="slot">재발송 대기 시간</span></p></div>
+      <div class="st"><span class="muted">휴대폰</span> <span class="tag off">등록 안 함</span> <span class="slot">휴대폰 확인 방식 [본인확인 미결정]</span></div>
+    </section>
+
+    <section class="sec" aria-labelledby="h-pw">
+      <h2 id="h-pw">비밀번호 변경</h2>
+      <form onsubmit="return false">
+        <div class="field"><label class="label" for="pw0">현재 비밀번호</label><input class="input" id="pw0" type="password" autocomplete="current-password"></div>
+        <div class="field"><label class="label" for="pw1">새 비밀번호</label><div class="pw"><input class="input" id="pw1" type="password" autocomplete="new-password" aria-describedby="pw1-h"><button class="btn" type="button" data-toggle aria-pressed="false" data-on="숨기기" data-off="보기">보기</button></div><p class="help" id="pw1-h">8자 이상 <span class="slot">비밀번호 규칙</span></p></div>
+        <div class="field"><label class="label" for="pw2">새 비밀번호 확인</label><input class="input" id="pw2" type="password" autocomplete="new-password"></div>
+        <div><button class="btn" type="submit">비밀번호 변경</button></div>
+        <p class="help">잊어버렸다면 <a href="login.html?m=flow&f=resetmail">비밀번호 재설정</a>을 이용하세요.</p>
+      </form>
+    </section>
+
+    <section class="sec" aria-labelledby="h-bd">
+      <h2 id="h-bd">생년월일</h2>
+      <p class="muted" style="margin-top:8px">생년월일은 여기서 고칠 수 없어요. 잘못 입력했다면 문의로 알려 주세요. <a href="inquiry.html?k=birth">생년월일 정정 문의</a></p>
+    </section>
+  </div>
+</div></main>
+<script src="mock.js"></script>
+<script>
+// 목업: 비밀번호 보기 토글, 오류 상태에서 닉네임 입력에 aria-invalid·describedby, 첫 오류 포커스
+function inv(focus) {
+  var s = document.body.dataset.s, i = document.getElementById('nk');
+  var on = s === 'nickdup' || s === 'nicklimit';
+  if (on) { i.setAttribute('aria-invalid', 'true'); i.setAttribute('aria-describedby', s === 'nickdup' ? 'e-nk' : 'e-nk2'); if (focus) i.focus(); }
+  else { i.removeAttribute('aria-invalid'); i.setAttribute('aria-describedby', 'nk-h'); }
+}
+document.addEventListener('click', function (e) {
+  var t = e.target.closest('.pw [data-toggle]');
+  if (t) t.parentNode.querySelector('input').type = t.getAttribute('aria-pressed') === 'true' ? 'text' : 'password';
+  if (e.target.closest('[data-set]')) inv(true);
+});
+inv(false);
+</script>
+</body>
+</html>

@@ -41,6 +41,7 @@ window.mockUnread = function (b) { return ['normal', 'markfail', 'morefail', 'ne
 <main class="wrap"><div class="col">
   <div class="row between">
     <h1 id="h-noti" tabindex="-1">알림</h1>
+    <a class="btn" href="notification-settings.html">알림 설정</a>
     <button class="btn" type="button" data-set="s:allread" data-show="s=normal|markfail|morefail|newarrive">모두 읽음</button>
     <button class="btn" type="button" disabled aria-disabled="true" data-show="s=allread|empty|loading|error">모두 읽음</button>
   </div>
@@ -92,11 +93,15 @@ window.mockUnread = function (b) { return ['normal', 'markfail', 'morefail', 'ne
         </a></li>
         <li><a class="item nrow" href="reports.html">
           <img class="av" src="img/prayer-hands.jpg" alt="">
-          <span class="nb"><span class="sr un">안 읽음, </span><span class="t">신고 처리 결과가 나왔어요</span><span class="muted small bd"><span class="slot">결과 3종 중 하나 [05 Q51 문구]</span></span><time class="muted small" datetime="2026-11-08T14:00">6일 전</time></span>
+          <span class="nb"><span class="sr un">안 읽음, </span><span class="t">신고 처리 결과가 나왔어요</span><span class="muted small bd">결과: 정상 처리 <span class="slot">결과 문구 [Q51]</span></span><time class="muted small" datetime="2026-11-08T14:00">6일 전</time></span>
         </a></li>
         <li><a class="item nrow" href="reports.html">
           <img class="av" src="img/prayer-hands.jpg" alt="">
-          <span class="nb"><span class="sr un">안 읽음, </span><span class="t">신고 접수가 일시 제한됐어요</span><span class="muted small bd"><span class="slot">허위 신고 반복 제한 안내: 사유·기간 [05 Q53]</span></span><time class="muted small" datetime="2026-11-08T13:00">6일 전</time></span>
+          <span class="nb"><span class="sr un">안 읽음, </span><span class="t">신고 처리 결과가 나왔어요</span><span class="muted small bd">결과: 허위 의심 <span class="slot">결과 문구 [Q51·Q53]</span></span><time class="muted small" datetime="2026-11-08T14:30">6일 전</time></span>
+        </a></li>
+        <li><a class="item nrow" href="reports.html">
+          <img class="av" src="img/prayer-hands.jpg" alt="">
+          <span class="nb"><span class="sr un">안 읽음, </span><span class="t">신고 접수가 일시 제한됐어요</span><span class="muted small bd">결과: 제한 안내 · 사유와 기간은 <span class="slot">제한 사유·기간 [Q53]</span></span><time class="muted small" datetime="2026-11-08T13:00">6일 전</time></span>
         </a></li>
         <li><a class="item nrow" href="charge.html">
           <img class="av" src="img/mission.jpg" alt="">

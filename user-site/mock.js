@@ -171,8 +171,7 @@
       el.hidden = !ok;
     });
     document.querySelectorAll('[data-set]').forEach(function (btn) {
-      var p = btn.dataset.set.split(':');
-      var on = String(b.dataset[p[0]] === p[1]);
+      var on = String(btn.dataset.set.split(' ').every(function (c) { var p = c.split(':'); return b.dataset[p[0]] === p[1]; }));
       btn.setAttribute(btn.getAttribute('role') === 'tab' ? 'aria-selected' : 'aria-pressed', on);
     });
   }
@@ -182,7 +181,7 @@
   q.forEach(function (v, k) { if (k !== 'theme') b.dataset[k] = v; });
   document.addEventListener('click', function (e) {
     var t = e.target.closest('[data-set]');
-    if (t) { var p = t.dataset.set.split(':'); b.dataset[p[0]] = p[1]; render(); }
+    if (t) { t.dataset.set.split(' ').forEach(function (c) { var p = c.split(':'); b.dataset[p[0]] = p[1]; }); render(); }
     var f = e.target.closest('[data-toggle]');
     if (f) { var on = f.getAttribute('aria-pressed') !== 'true'; f.setAttribute('aria-pressed', on); var o = f.dataset.on, off = f.dataset.off; if (o) { if (!f.dataset.icon) f.textContent = on ? o : off; else if (f.hasAttribute('data-keep')) f.lastChild.textContent = on ? o : off; } if (window.mockLabel) window.mockLabel(f); }
   });

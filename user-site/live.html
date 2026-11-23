@@ -57,7 +57,7 @@
   .tabs-m { display: none; }
   .donate { min-width: 160px; }
   .head .donate-wrap { margin-top: 12px; }
-  body[data-state="noaccess"] .live-grid > :not(.stage) { display: none; }
+  body[data-state="noaccess"] .live-grid > :not(.stage), body[data-state="suspended"] .live-grid > :not(.stage), body[data-state="closed"] .live-grid > :not(.stage) { display: none; }
   .tabs-m button { flex: 1; }
   @media (max-width: 767px) {
     .live-grid { grid-template-columns: 1fr; padding: 0 0 96px; }
@@ -108,6 +108,8 @@
     <button data-set="state:restricted">약관 미동의(제한)</button>
     <button data-set="state:ended">종료됨</button>
     <button data-set="state:noaccess">권한 없음</button>
+    <button data-set="state:suspended">방송국 운영 중지(SUSPENDED)</button>
+    <button data-set="state:closed">방송국 폐쇄(CLOSED)</button>
   </div>
   <div class="group"><b>후원 메시지</b>
     <button data-set="dm:normal">보임</button><button data-set="dm:hidden">숨김 처리됨</button>
@@ -133,9 +135,13 @@
     <img data-show="variant=general" src="img/bible.jpg" alt="방송 화면 예시"><img data-show="variant=worship" src="img/sanctuary.jpg" alt="방송 화면 예시"><div class="pbar" data-show="stage=ok"><button class="btn" data-toggle aria-pressed="false" data-icon="play" data-label="재생" data-loff="재생" data-lon="일시정지">재생</button><button class="btn" data-toggle aria-pressed="false" data-icon="mute" data-label="소리 끄기" data-loff="소리 끄기" data-lon="소리 켜기">소리 끄기</button></div><button type="button" class="fsbtn chatbtn" data-chat-toggle aria-pressed="true" aria-label="채팅 닫기" title="채팅 닫기"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg></button><button type="button" class="fsbtn" data-fs aria-label="전체화면으로 보기" title="전체화면"><svg class="i-enter" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="i-exit" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <div class="over" data-show="stage=interrupted" role="status"><div><p><strong>송출이 잠시 끊겼어요</strong></p><p class="muted">방송이 이어지면 자동으로 다시 재생돼요.</p></div></div>
     <div class="over" data-show="stage=ended"><div><p><strong>방송이 끝났어요</strong></p><p class="muted">다시보기가 공개되면 방송국에서 볼 수 있어요.</p><a class="btn" href="channel.html">방송국으로 이동</a></div></div>
+    <div class="over" data-show="stage=suspended" role="status"><div><p><strong>운영이 중지된 방송국이에요</strong></p><p class="muted">운영자 조치로 방송국의 모든 방송과 다시보기를 볼 수 없어요. 해제 시점은 <span class="slot">안내 문구 [Q8·Q10]</span>. 비공개 방송과는 달라요.</p><a class="btn" href="main.html">메인으로 이동</a></div></div>
+    <div class="over" data-show="stage=closed" role="status"><div><p><strong>폐쇄된 방송국이에요</strong></p><p class="muted">이 방송국은 더 이상 운영되지 않아요. <span class="slot">안내 문구 [Q8]</span></p><a class="btn" href="main.html">메인으로 이동</a></div></div>
     <div class="over" data-show="stage=noaccess"><div><p><strong>볼 수 없는 방송이에요</strong></p><p class="muted">링크가 바뀌었거나 공개되지 않은 방송일 수 있어요.</p><a class="btn" href="main.html">메인으로 이동</a></div></div>
     
   </div>
+  <div class="row" data-show="stage=ok" style="margin-top:8px;gap:12px"><div class="field" style="display:flex;align-items:center;gap:8px"><label class="label" for="q" style="margin:0">화질</label><select class="input" id="q" style="width:auto" aria-describedby="q-h"><option>자동</option><option disabled>수동 선택 목록(공급자 확인 후)</option></select></div><p class="help" id="q-h" style="margin:0">자동은 네트워크에 맞춰 바뀌어요. <span class="slot">수동 화질 목록 [공급자 확인 전]</span></p></div>
+
 
 
   <!-- 제목, 방송국, 구독 -->
@@ -202,7 +208,7 @@
         <p class="sr" role="status" aria-live="polite" id="don-live"></p>
         <div data-show="variant=general state=nodon"><p class="muted">아직 후원 메시지가 없어요.</p></div>
         <div data-show="variant=worship"><div class="notice"><span class="slot">S3 후원 메시지 노출 방식</span></div></div>
-        <div data-show="variant=general state=normal|chatopen|pastorclosed|sending|sendfail|guest|chatlost|chatblocked|unverified|ttsfault|interrupted|limited|ended|noaccess">
+        <div data-show="variant=general state=normal|chatopen|pastorclosed|sending|sendfail|guest|chatlost|chatblocked|unverified|ttsfault|interrupted|limited|ended|noaccess|suspended|closed">
           <div data-show="dm=normal">
           <div class="bubble has-more"><p><span class="tag don" data-icon="heart" data-keep>후원</span><span class="who">아침이슬</span><button type="button" class="msg-more" data-icon="more" data-label="아침이슬 후원 메시지 더보기" aria-haspopup="dialog" data-msg-menu data-kind="don" data-nick="아침이슬" data-text="목사님 말씀 덕분에 힘이 났습니다."></button></p><p>목사님 말씀 덕분에 힘이 났습니다.</p></div>
           </div>
@@ -286,14 +292,14 @@
   });
   window.mockDerive = function (b) {
     var s = b.dataset.state, w = b.dataset.variant === 'worship', m;
-    if (s === 'noaccess') m = 'noaccess'; else if (s === 'ended') m = 'ended'; else if (s === 'chatlost') m = 'lost';
+    if (s === 'noaccess' || s === 'suspended' || s === 'closed') m = 'noaccess'; else if (s === 'ended') m = 'ended'; else if (s === 'chatlost') m = 'lost';
     else if (w) m = s === 'chatopen' ? 'slow' : 'closedworship';
     else if (s === 'restricted') m = 'restricted'; else if (s === 'chatblocked') m = 'blocked'; else if (s === 'unverified') m = 'unverified'; else if (s === 'pastorclosed') m = 'closedpastor'; else if (s === 'guest') m = 'guest'; else m = 'open';
     b.dataset.chat = m;
     b.dataset.own = (s === 'sending' || s === 'sendfail') ? s : 'sent';
-    b.dataset.tts = (w || s === 'ended' || s === 'noaccess') ? 'off' : (s === 'ttsfault' ? 'fault' : 'on');
-    b.dataset.stage = (s === 'interrupted' || s === 'ended' || s === 'noaccess') ? s : 'ok';
-    b.dataset.don = (s === 'ended' || s === 'unverified' || s === 'restricted' || (s === 'limited' && b.dataset.lp === 'no')) ? 'off' : (s === 'noaccess' ? 'none' : 'on');
+    b.dataset.tts = (w || s === 'ended' || s === 'noaccess' || s === 'suspended' || s === 'closed') ? 'off' : (s === 'ttsfault' ? 'fault' : 'on');
+    b.dataset.stage = (s === 'interrupted' || s === 'ended' || s === 'noaccess' || s === 'suspended' || s === 'closed') ? s : 'ok';
+    b.dataset.don = (s === 'ended' || s === 'unverified' || s === 'restricted' || (s === 'limited' && b.dataset.lp === 'no')) ? 'off' : ((s === 'noaccess' || s === 'suspended' || s === 'closed') ? 'none' : 'on');
   };
 </script>
 <script src="mock.js"></script>

@@ -40,12 +40,13 @@
   <span class="small muted" data-show="sig=recon">잠시 기다려 주세요. 연결되면 방송 중으로 돌아가요.</span>
 </div>
 <div class="notice danger" role="alert" data-show="s=limited"><strong>방송국이 제한 중이에요</strong><p>운영자가 방송을 제한 항목에 넣은 경우 시작할 수 없어요. <a href="sanctions.html">제재 안내</a>에서 확인해 주세요.</p></div>
-<div class="notice danger" role="alert" data-show="s=suspended"><strong>방송국이 정지되었어요</strong><p>정지 중에는 방송을 시작할 수 없어요. 사유와 이의제기 방법은 알림에서 볼 수 있어요.</p></div>
+<div class="notice danger" role="alert" data-show="s=suspended"><strong>방송국이 정지되었어요</strong><p>정지 중에는 방송을 시작할 수 없어요. 사유와 이의제기 방법은 알림에서 볼 수 있어요. <a href="notifications.html">알림에서 보기 ›</a></p></div>
 <div class="notice danger" role="alert" data-show="s=closed"><strong>방송국이 폐쇄되었어요</strong><p>폐쇄된 방송국에서는 방송을 시작할 수 없어요.</p></div>
 <div class="two">
   <form class="stack" id="setf" onsubmit="return false" aria-label="방송 설정">
     <p class="help" data-show="sig=starting|on|cut|recon">방송 중에는 설정을 바꿀 수 없어요. 방송 모드만 일반→예배로 바꿀 수 있어요.</p>
     <h2>방송 설정</h2>
+    <p class="help">미리 예약해 둔 방송이 있나요? <a href="schedule.html">예약된 방송에서 시작</a></p>
     <label class="field"><span class="label">제목 (필수)</span><input class="input" id="ttl" placeholder="방송 제목" aria-describedby="why"><span class="err" role="alert" data-show="s=titlerej">제목에 계좌번호·연락처·외부 결제 링크처럼 보이는 내용이 있어 시작하지 못했어요. 고쳐서 다시 시도해 주세요.</span></label>
     <label class="field"><span class="label">카테고리 (필수)</span><select class="input" id="cat"><option>설교</option><option>예배</option><option>강해</option><option>찬양</option></select><span class="help">마지막으로 쓴 값이에요</span></label>
     <label class="field"><span class="label">공개 범위</span><select class="input"><option>전체 공개</option><option>링크 공개</option><option>비공개</option></select></label>

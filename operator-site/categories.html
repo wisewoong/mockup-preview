@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>카테고리 관리 - 말씀ON 운영사</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="operator-shell.css">
+</head>
+<body data-default="role:super s:normal">
+<!-- CT-01. 삭제 없음: 사용 중단만(기존 방송·VOD는 그대로). 카테고리 이름·시작 목록은 사용자 결정 전이라 슬롯. -->
+<header id="site-header" data-active="categories"></header>
+<div class="mockbar"><div class="wrap">
+  <div data-rolebar></div>
+  <div class="group"><b>화면 상태</b><button data-set="s:normal">정상</button><button data-set="s:empty">0건</button><button data-set="s:loading">로딩</button><button data-set="s:loaderr">불러오기 실패</button><button data-set="s:saveerr">저장 실패</button></div>
+</div></div>
+
+<div class="wrap op">
+  <nav id="op-nav" class="op-nav" aria-label="운영사 메뉴"></nav>
+  <main class="op-main stack">
+    <h1>카테고리 관리</h1>
+    <p class="muted small">방송·VOD를 나누는 분류예요. 삭제할 수 없고, 쓰지 않을 카테고리는 사용 중단해요. 시작 목록 <span class="slot">11종 이름 확정 전</span></p>
+
+    <section data-show="s=loading" role="status" aria-busy="true"><p class="muted">불러오는 중</p><div class="skeleton" style="height:200px"></div></section>
+    <div class="notice danger" role="alert" data-show="s=loaderr"><strong>카테고리를 불러오지 못했어요</strong><p style="margin-top:8px"><button class="btn" type="button" data-set="s:normal">다시 시도</button></p></div>
+
+    <div class="stack" data-show="s=normal|empty|saveerr">
+      <div class="notice" data-show="role=op"><strong>최고 관리자만 변경할 수 있어요</strong><p class="small">목록은 볼 수 있어요.</p></div>
+      <div class="notice danger" role="alert" data-show="s=saveerr"><strong>저장하지 못했어요</strong><p>입력한 내용은 그대로 두었어요. 잠시 뒤 다시 시도해 주세요.</p></div>
+      <p class="notice" role="status" id="msg" tabindex="-1" hidden></p>
+      <p><button class="btn primary" type="button" id="add-b" data-open="add-dlg" data-role="super" aria-describedby="ro-why">카테고리 추가</button> <span class="help" id="ro-why" data-show="role=op">최고 관리자만 변경할 수 있어요</span></p>
+      <div class="empty" data-show="s=empty"><p><strong>카테고리가 없어요</strong></p><p>방송을 올리려면 카테고리가 하나 이상 필요해요. 위에서 추가해 주세요.</p></div>
+      <div class="tbl-wrap cards" data-show="s=normal|saveerr"><table><caption class="sr">카테고리 목록. 위에서부터 사용자 화면 순서예요</caption>
+        <thead><tr><th scope="col">순서</th><th scope="col">이름</th><th scope="col">상태</th><th scope="col">연결된 방송·VOD</th><th scope="col"><span class="sr">작업</span></th></tr></thead>
+        <tbody id="rows"></tbody></table></div>
+      <p class="muted small" data-show="s=normal|saveerr">순서는 사용자 화면의 카테고리 선택 목록에 그대로 반영돼요. 사용 중단한 카테고리는 새 방송을 만들 때 고를 수 없고, 이미 있는 방송·VOD는 그대로 남아요.</p>
+    </div>
+  </main>
+</div>
+
+<dialog id="add-dlg" aria-labelledby="add-t"><h2 id="add-t">카테고리를 추가할까요?</h2>
+  <form class="stack" onsubmit="return false" style="margin-top:12px">
+    <label class="field"><span class="label">이름 <span class="muted">필수</span></span><input class="input" id="a-name" aria-describedby="a-e"><span class="err" id="a-e" hidden>이름을 입력해 주세요. 이미 있는 이름은 쓸 수 없어요.</span></label>
+    <p class="muted small">맨 아래에 추가돼요. 변경자와 시각이 기록돼요.</p>
+    <div class="row" style="justify-content:flex-end"><button class="btn" type="button" data-close autofocus>취소</button><button class="btn primary" type="button" id="a-go">추가</button></div>
+  </form></dialog>
+
+<dialog id="ren-dlg" aria-labelledby="ren-t"><h2 id="ren-t">이름을 바꿀까요?</h2>
+  <p class="muted small" style="margin-top:4px">현재 이름: <span id="r-old"></span></p>
+  <form class="stack" onsubmit="return false" style="margin-top:12px">
+    <label class="field"><span class="label">새 이름 <span class="muted">필수</span></span><input class="input" id="r-name" aria-describedby="r-e"><span class="err" id="r-e" hidden>새 이름을 입력해 주세요. 이미 있는 이름은 쓸 수 없어요.</span></label>
+    <p class="muted small">연결된 방송·VOD에 바뀐 이름이 바로 보여요. 변경자와 시각이 기록돼요.</p>
+    <div class="row" style="justify-content:flex-end"><button class="btn" type="button" data-close autofocus>취소</button><button class="btn primary" type="button" id="r-go">이름 변경</button></div>
+  </form></dialog>
+
+<dialog id="stop-dlg" aria-labelledby="stop-t"><h2 id="stop-t"></h2>
+  <p class="muted small" style="margin-top:4px">삭제가 아니에요. 언제든 다시 사용할 수 있어요.</p>
+  <dl class="kv" style="margin-top:12px"><dt>진행 중 라이브</dt><dd>샘플 N건</dd><dt>예약 방송</dt><dd>샘플 N건</dd><dt>공개 VOD</dt><dd>샘플 N건</dd></dl>
+  <p style="margin-top:12px">기존 방송·VOD는 이 카테고리로 그대로 남아요. 새 방송과 VOD를 올릴 때만 고를 수 없어요.</p>
+  <p class="muted small">목회자 <span class="slot">알림 여부 미정</span> · 변경자와 시각이 기록돼요.</p>
+  <div class="row" style="margin-top:20px;justify-content:flex-end"><button class="btn" type="button" data-close autofocus>취소</button><button class="btn danger" type="button" id="s-go">사용 중단</button></div></dialog>
+
+<script src="operator-shell.js"></script>
+<script>
+(function () {
+  var b = document.body, $ = function (i) { return document.getElementById(i); };
+  var C = [['예배', 1], ['강해', 1], ['샘플 카테고리 3', 1], ['샘플 카테고리 4', 1], ['샘플 카테고리 5', 1], ['샘플 카테고리 6', 0]], sel = -1;
+  function say(t) { var m = $('msg'); m.textContent = t; m.hidden = false; m.focus(); }
+  function draw() {
+    var sup = b.dataset.role === 'super';
+    $('rows').innerHTML = C.map(function (c, i) {
+      var n = c[0], mn = sup ? '<span class="more"><button class="btn ib" type="button" aria-label="' + n + ' 더보기" aria-haspopup="menu" aria-expanded="false" data-i="' + i + '">⋯</button><div class="mn" role="menu" hidden>' +
+        '<button type="button" role="menuitem" data-a="ren" data-i="' + i + '">이름 변경</button>' +
+        (i ? '<button type="button" role="menuitem" data-a="up" data-i="' + i + '">위로</button>' : '') + (i < C.length - 1 ? '<button type="button" role="menuitem" data-a="dn" data-i="' + i + '">아래로</button>' : '') +
+        (c[1] ? '<button type="button" role="menuitem" class="red" data-a="stop" data-i="' + i + '">사용 중단</button>' : '<button type="button" role="menuitem" data-a="use" data-i="' + i + '">다시 사용</button>') + '</div></span>'
+        : '<button class="btn ib" type="button" disabled aria-label="' + n + ' 더보기, 최고 관리자만 변경할 수 있어요">⋯</button>';
+      return '<tr><td data-label="순서">' + (i + 1) + '</td><th scope="row">' + n + '</th><td data-label="상태">' + (c[1] ? '<span class="tag ok">사용 중</span>' : '<span class="tag off">사용 중단</span>') + '</td><td data-label="연결된 방송·VOD">샘플 N건</td><td>' + mn + '</td></tr>';
+    }).join('');
+    $('add-b').disabled = !sup;
+  }
+  window.mockAfter = draw;
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-a]'); if (!t) return;
+    var i = +t.dataset.i, a = t.dataset.a, o = $('rows').querySelector('button[data-i="' + i + '"]');
+    if (a === 'up' || a === 'dn') { var j = a === 'up' ? i - 1 : i + 1, x = C[i]; C[i] = C[j]; C[j] = x; draw(); say('순서를 바꿨어요: ' + x[0] + ' → ' + (j + 1) + '번째'); return; }
+    if (a === 'use') { C[i][1] = 1; draw(); say(C[i][0] + ' 카테고리를 다시 사용해요'); return; }
+    sel = i; var d;
+    if (a === 'ren') { d = $('ren-dlg'); $('r-old').textContent = C[i][0]; $('r-name').value = ''; $('r-e').hidden = true; }
+    else { d = $('stop-dlg'); $('stop-t').textContent = '“' + C[i][0] + '” 카테고리를 사용 중단할까요?'; }
+    d._opener = o; d.showModal();
+  });
+  function dup(n) { return C.some(function (c) { return c[0] === n; }); }
+  $('a-go').addEventListener('click', function () {
+    var n = $('a-name').value.trim(), bad = !n || dup(n); $('a-e').hidden = !bad; $('a-name').setAttribute('aria-invalid', String(bad));
+    if (bad) { $('a-name').focus(); return; }
+    C.push([n, 1]); $('a-name').value = ''; $('add-dlg').close(); draw(); say('“' + n + '” 카테고리를 추가했어요');
+  });
+  $('r-go').addEventListener('click', function () {
+    var n = $('r-name').value.trim(), bad = !n || dup(n); $('r-e').hidden = !bad; $('r-name').setAttribute('aria-invalid', String(bad));
+    if (bad) { $('r-name').focus(); return; }
+    C[sel][0] = n; $('ren-dlg').close(); draw(); say('이름을 “' + n + '”으로 바꿨어요');
+  });
+  $('s-go').addEventListener('click', function () { C[sel][1] = 0; $('stop-dlg').close(); draw(); say(C[sel][0] + ' 카테고리를 사용 중단했어요. 기존 방송·VOD는 그대로예요'); });
+  window.mockRender();
+})();
+</script>
+</body>
+</html>
