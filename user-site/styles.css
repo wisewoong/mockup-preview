@@ -612,3 +612,15 @@ dialog.sheet { box-sizing: border-box; width: 100%; max-width: none; margin: aut
 
 .tap-link { display: inline-flex; align-items: center; }
 @media (max-width: 767px) { .tap-link { min-height: 44px; min-width: 44px; } }
+
+/* 줄바꿈(br)·강조가 든 이동 링크는 가로 flex 항목으로 쪼개지므로 인라인 흐름을 유지하고 높이만 var(--tap)로 맞춘다 */
+@media (max-width: 767px) {
+  a.name:has(> br), li > a:has(> br), a.go:has(> br) { display: inline-block; min-height: 0; }
+  a.name:has(> br)::before, li > a:has(> br)::before, a.go:has(> br)::before { content: ""; display: inline-block; height: var(--tap); vertical-align: middle; }
+  /* label 터치 영역 */
+  label.label, .swrow label { display: flex; align-items: center; min-height: var(--tap); }
+  ul.pl li > .tag { align-self: center; }
+}
+
+/* 줄 맨 앞 고스트 버튼: 글자가 본문 왼쪽 선에 맞도록 안쪽 여백만큼 당긴다(알약 호버 면은 화면 안에 남는다) */
+.btn.flush { padding-left: 12px; padding-right: 12px; margin-left: -12px; }

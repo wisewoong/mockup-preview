@@ -11,7 +11,7 @@
   .prof .pa { width: 56px; height: 56px; margin: 0; vertical-align: 0; }
   .prof { flex-wrap: wrap; }
   .prof .grow { flex: 1 1 160px; min-width: 0; }
-  @media (max-width: 767px) { .prof .acct { flex: 0 0 100%; } }
+  @media (max-width: 767px) { .prof .acct { flex: 0 0 100%; justify-content: flex-start; padding: 0 12px; margin-left: -12px; } }
   .bal { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; padding: 18px 20px; background: var(--s1); border-radius: 14px; margin-top: 16px; }
   .bal strong { font-size: 1.5rem; color: var(--warn); }
   ul.menu { list-style: none; margin: 8px 0 0; padding: 4px 20px; background: var(--s1); border-radius: 14px; }
@@ -65,7 +65,7 @@
     </ul>
 
     <h2 style="margin-top:28px">계정</h2>
-    <p style="margin-top:8px"><a class="btn" style="margin-left:-12px" href="main.html?auth=guest">로그아웃</a></p>
+    <p style="margin-top:8px"><a class="btn flush" href="main.html?auth=guest">로그아웃</a></p>
     <p class="err" role="alert" data-show="s=logoutfail">로그아웃하지 못했어요 <button class="btn" type="button" data-icon="retry" data-keep>다시 시도</button></p>
     <h2 style="margin-top:28px">도움말·약관</h2>
     <ul class="menu">

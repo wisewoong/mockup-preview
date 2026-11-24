@@ -9,7 +9,7 @@
   .col { max-width: 680px; margin: 0 auto; padding: 24px 0 64px; }
   .when { font-size: 1.4rem; font-weight: 700; color: var(--strong); line-height: 1.4; }
   .ch-line { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-  .ch-line a { text-decoration: none; }
+  .ch-line a { text-decoration: none; gap: 8px; }
   .ch-line a:hover strong { text-decoration: underline; }
   .pstage .badges { z-index: 1; }
 </style>
@@ -47,11 +47,11 @@
 
     <div class="ch-line">
       <a href="channel.html"><img class="pa lg" src="../portraits/men/65.jpg" alt=""><strong>샘물교회 이정훈 목사</strong> <span class="vbadge" aria-label="인증 목회자, 운영사 확인" title="운영사가 교단 인증서를 확인했어요. [B1 문구 법무 확인 전]"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5 13 3.5v4c0 3-2.1 5.4-5 6.5-2.9-1.1-5-3.5-5-6.5v-4z"/><path d="M5.6 8.1l1.7 1.7 3.2-3.4"/></svg>인증 목회자</span></a>
-      <button class="btn" data-toggle aria-pressed="false" data-on="구독 중 ✓" data-off="구독">구독</button>
+      <button class="btn flush" data-toggle aria-pressed="false" data-on="구독 중 ✓" data-off="구독">구독</button>
     </div>
 
     <div>
-      <button class="btn ik" id="fav" data-toggle aria-pressed="false" data-icon="bookmark" data-keep data-on="즐겨찾기 해제" data-off="즐겨찾기">즐겨찾기</button>
+      <button class="btn ik flush" id="fav" data-toggle aria-pressed="false" data-icon="bookmark" data-keep data-on="즐겨찾기 해제" data-off="즐겨찾기">즐겨찾기</button>
       <label class="check" style="margin-top:8px"><input type="checkbox" id="alarm" disabled><span>시작 전 알림 받기</span></label>
       <p class="help" id="alarm-h"></p>
       <p class="err" role="alert" data-show="s=alarmfail">알림 설정을 저장하지 못했어요 <button class="btn" type="button" style="min-height:44px;margin-left:8px">다시 시도</button></p>
@@ -62,7 +62,7 @@
       <p>요한복음 3장을 함께 읽고 나누는 저녁 성경공부예요.</p>
       <p style="margin-top:8px"><span class="tag">성경공부</span> <span class="slot">방송 모드</span></p>
     </div>
-    <div><button class="btn ik" data-icon="share" data-keep data-share="저녁 성경공부 요한복음 3장 · 샘물교회 이정훈 목사">공유</button></div>
+    <div><button class="btn ik flush" data-icon="share" data-keep data-share="저녁 성경공부 요한복음 3장 · 샘물교회 이정훈 목사">공유</button></div>
   </div>
 
   <div data-show="s=loading" role="status" aria-busy="true"><p class="muted">불러오는 중</p><div class="skeleton thumb" style="margin-top:12px"></div><div class="skeleton line"></div><div class="skeleton line" style="width:70%"></div><div class="skeleton line" style="width:50%"></div></div>

@@ -18,7 +18,7 @@
 <div class="mockbar"><div class="wrap">
   <div data-rolebar></div>
   <div class="group"><b>화면 상태</b><button data-set="s:normal">정상</button><button data-set="s:loading">로딩</button><button data-set="s:loaderr">불러오기 실패</button><button data-set="s:notfound">회원 없음</button></div>
-  <div class="group"><b>계정 상태</b><button data-set="m:normal">정상</button><button data-set="m:limited">기능 제한 중</button><button data-set="m:suspended">정지 중</button><button data-set="m:left">탈퇴</button></div>
+  <div class="group"><b>계정 상태</b><button data-set="m:normal">정상</button><button data-set="m:limited">기능 제한 중</button><button data-set="m:suspended">정지 중</button><button data-set="m:dormant">휴면</button><button data-set="m:left">탈퇴</button></div>
   <div class="group"><b>소속</b><button data-set="st:none">없음</button><button data-set="st:owner">소유자</button><button data-set="st:staff">관리자</button> <span class="help">탈퇴 상태에서는 소속을 보이지 않아요.</span></div>
   <div class="group"><b>제재 이력</b><button data-set="h:some">있음</button><button data-set="h:none">0건</button><button data-set="h:appeal">이의제기 접수</button></div>
   <div class="group"><b>저장 결과</b><button data-set="d:ok">성공</button><button data-set="d:saveerr">저장 실패</button><button data-set="d:conflict">다른 운영자 조치</button> <span class="help">확인 대화상자에서 [기록]을 누르면 보여요.</span></div>
@@ -36,14 +36,15 @@
     <div class="stack" data-show="s=normal">
       <h1><span class="nick">샘플 닉네임 가</span> <span class="muted small" style="font-weight:400">회원 번호 샘플 <span class="mno">0001</span></span></h1>
       <p class="row">
-        <span class="tag ok" data-show="m=normal">정상</span><span class="tag wait" data-show="m=limited">기능 제한</span><span class="tag bad" data-show="m=suspended">정지</span><span class="tag off" data-show="m=left">탈퇴</span>
+        <span class="tag ok" data-show="m=normal">정상</span><span class="tag wait" data-show="m=limited">기능 제한</span><span class="tag bad" data-show="m=suspended">정지</span><span class="tag off" data-show="m=dormant">휴면</span><span class="tag off" data-show="m=left">탈퇴</span>
         <span class="tag" data-show="st=none|staff">회원</span><span class="tag" data-show="st=owner">목회자</span>
         <span class="tag host" data-show="st=owner m=normal|limited|suspended">소유자</span><span class="tag adm" data-show="st=staff m=normal|limited|suspended">관리자</span>
       </p>
-      <p class="only-m" data-show="m=normal|limited|suspended"><a class="linkbtn" href="#frm">조치하기 ↓</a></p>
+      <p class="only-m" data-show="m=normal|limited|suspended|dormant"><a class="linkbtn" href="#frm">조치하기 ↓</a></p>
 
       <div class="notice" data-show="m=limited"><strong>기능 제한 중이에요</strong><p>채팅·댓글 쓰기 · 종료 샘플 시각</p></div>
       <div class="notice" data-show="m=suspended"><strong>계정 정지 중이에요</strong><p>종료 샘플 시각</p></div>
+      <div class="notice" data-show="m=dormant"><strong>휴면 계정이에요</strong><p>휴면 해제 전에는 로그인할 수 없어요. 기준 <span class="slot">휴면 기간(정책)</span></p></div>
       <div class="notice" data-show="m=left"><strong>탈퇴한 회원이에요. 이력만 볼 수 있어요.</strong><p><span class="slot">탈퇴 정보 보존기간·휴면 기준</span></p></div>
       <p id="msg" tabindex="-1" class="notice" role="status" hidden></p>
 
@@ -54,7 +55,7 @@
               <dt>닉네임</dt><dd class="nick">샘플 닉네임 가</dd>
               <dt>역할</dt><dd><span data-show="st=none|staff">회원</span><span data-show="st=owner">목회자</span></dd>
               <dt>가입 연령 구간</dt><dd><span class="slot">연령 구간 라벨</span></dd>
-              <dt>계정 상태</dt><dd><span data-show="m=normal">정상</span><span data-show="m=limited">기능 제한</span><span data-show="m=suspended">정지</span><span data-show="m=left">탈퇴</span> <span class="slot">계정 상태 종류 미정</span></dd>
+              <dt>계정 상태</dt><dd><span data-show="m=normal">정상</span><span data-show="m=limited">기능 제한</span><span data-show="m=suspended">정지</span><span data-show="m=dormant">휴면</span><span data-show="m=left">탈퇴</span> <span class="slot">계정 상태 종류 미정</span></dd>
             </dl></section>
 
           <section aria-labelledby="h-st"><h2 id="h-st">방송국 소속</h2>
@@ -101,12 +102,20 @@
             <p><a href="station-detail.html?g=active">방송국 제한·정지·폐쇄는 방송국 상세에서 해요 ›</a></p></section>
         </div>
 
-        <form class="panel stack rd-form" id="frm" onsubmit="return false" aria-labelledby="h-f" novalidate data-show="m=normal|limited|suspended">
+        <form class="panel stack rd-form" id="frm" onsubmit="return false" aria-labelledby="h-f" novalidate data-show="m=normal|limited|suspended|dormant">
           <h2 id="h-f">조치</h2>
+          <p class="help">신고 건수만으로 자동 조치하지 않아요. 운영자가 확인한 근거로만 기록해요. 각 조치는 영향을 본 뒤 한 번 더 확인해요.</p>
           <p class="help" data-show="m=suspended role=op">지금 고를 수 있는 조치는 정정 기록 추가뿐이에요. 정지 해제는 최고 관리자만 할 수 있어요.</p>
           <fieldset class="radios" id="f-act" aria-describedby="f-act-e"><legend>조치 선택 <span class="muted">필수</span></legend>
-            <label data-show="m=normal|limited"><input type="radio" name="act" value="기능 제한" data-term> 기능 제한 (채팅·댓글 쓰기)</label>
-            <label data-show="m=normal|limited"><input type="radio" name="act" value="기간 정지" data-term> 기간 정지</label>
+            <label data-show="m=normal|limited"><input type="radio" name="act" value="기능 제한" data-term data-lim> 기능 제한 (항목 선택)</label>
+            <div data-show="m=normal|limited">
+              <label><input type="radio" name="act" value="기간 정지" data-term data-super aria-describedby="why-sus"> 기간 정지</label>
+              <p class="help" id="why-sus"><span data-show="role=op">최고 관리자만 할 수 있어요</span></p>
+            </div>
+            <label data-show="m=normal|limited|suspended"><input type="radio" name="act" value="닉네임 강제 변경" data-nick> 닉네임 강제 변경</label>
+            <label data-show="m=normal|limited|suspended"><input type="radio" name="act" value="닉네임 초기화" data-nick> 닉네임 초기화</label>
+            <label data-show="m=normal|limited"><input type="radio" name="act" value="휴면 전환" data-dor> 휴면 전환</label>
+            <label data-show="m=dormant"><input type="radio" name="act" value="휴면 해제" data-dor> 휴면 해제</label>
             <div data-show="m=normal|limited">
               <label><input type="radio" name="act" value="무기한 정지" data-super aria-describedby="why-inf"> 무기한 정지</label>
               <p class="help" id="why-inf"><span data-show="role=op">최고 관리자만 할 수 있어요</span><span data-show="role=super">자동 탐지만으로는 선택할 수 없어요. 검토를 마친 건만 해당돼요 <span class="slot">조건 미정</span></span></p>
@@ -124,7 +133,19 @@
             <select class="input" id="f-term" aria-describedby="f-term-e f-term-h"><option value="">골라 주세요</option><option>선택지 A (미정)</option><option>선택지 B (미정)</option><option>선택지 C (미정)</option></select>
             <span class="err" id="f-term-e" hidden>기간을 골라 주세요.</span><span class="help" id="f-term-h" style="display:block"><span class="slot">기간 선택지</span></span></label>
 
-          <label class="field"><span class="label">사유 <span class="muted">필수</span></span><textarea class="textarea" id="f-why" rows="4" aria-describedby="f-why-e f-why-h"></textarea><span class="err" id="f-why-e" hidden>사유를 입력해 주세요.</span><span class="help" id="f-why-h" style="display:block"><span class="slot">본인에게 통지되는 사유 범위</span> <span class="slot">미성년 회원 보호자 통지 여부 (법무)</span></span></label>
+          <fieldset class="radios xin" id="f-lim" aria-describedby="f-lim-e" hidden><legend>제한 항목 <span class="muted">필수, 1개 이상</span></legend>
+            <label class="check"><input type="checkbox" name="li" value="채팅 쓰기"> 채팅 쓰기</label>
+            <label class="check"><input type="checkbox" name="li" value="댓글 쓰기"> 댓글 쓰기</label>
+            <label class="check"><input type="checkbox" name="li" value="후원 보내기"> 후원 보내기</label>
+            <span class="help" style="flex-basis:100%">그 외 항목 <span class="slot">항목 미정</span> · 방송국 단위 제한은 방송국 상세에서 해요</span>
+            <span class="err" id="f-lim-e" style="flex-basis:100%" hidden>제한 항목을 1개 이상 골라 주세요.</span></fieldset>
+
+          <div class="stack" id="f-nick" hidden>
+            <p class="read-line">새 닉네임은 회원이 직접 정해요. 그때까지 임시 닉네임이 자동으로 붙어요 <span class="slot">임시 닉네임 규칙</span></p>
+            <p class="help">변경 전 닉네임은 이력에 남아요. 회원에게 알림이 가요 <span class="slot">알림 문구 미정</span> · 변경 간격·금칙어 <span class="slot">정책(질문 39)</span></p></div>
+          <p class="help" id="f-dor" hidden>휴면 기준·개인정보 분리 보관 <span class="slot">휴면 값·법무 확인</span></p>
+
+          <label class="field"><span class="label">사유 <span class="muted">필수</span></span><textarea class="textarea" id="f-why" rows="4" aria-describedby="f-why-e f-why-h"></textarea><span class="err" id="f-why-e" hidden>사유를 입력해 주세요.</span><span class="help" id="f-why-h" style="display:block"><span class="slot">사용자에게 보일 사유 범위</span> <span class="slot">미성년 회원 보호자 통지 여부 (법무)</span></span></label>
 
           <div class="field" id="f-ev"><span class="label">증거 <span class="muted">필수, 1개 이상</span></span>
             <p class="help" style="margin:0 0 8px">형식 <span class="slot">형식</span>, 최대 <span class="slot">개수</span>개, 한 개당 <span class="slot">크기</span></p>
@@ -154,12 +175,13 @@
 </div>
 
 <dialog id="m-dlg" aria-labelledby="m-t"><h2 id="m-t">이 조치를 기록할까요?</h2>
+  <div id="m-imp" hidden><p class="muted small" style="margin-top:8px">1단계: 영향 보기</p><ul class="plain" id="m-impl" style="margin-top:8px"></ul></div>
   <p style="margin-top:8px" id="m-sum"></p>
   <p class="muted small" style="margin-top:8px">담당자: 샘플 운영자 (자동 기록) · 시각도 함께 남아요.</p>
   <div class="notice danger" role="alert" id="m-err" style="margin-top:12px" hidden><strong>기록하지 못했어요</strong><p>입력한 내용은 그대로 두었어요.</p></div>
   <div class="notice danger" role="alert" id="m-conf" style="margin-top:12px" hidden><strong>다른 운영자가 방금 이 회원에게 조치했어요</strong><p style="margin-top:8px"><button class="btn" type="button" id="m-reload">새로 불러오기</button></p></div>
   <p class="help" id="m-why" hidden>최신 상태를 확인한 뒤 다시 저장해 주세요</p>
-  <div class="row" style="margin-top:20px;justify-content:flex-end"><button class="btn" type="button" data-close autofocus>취소</button><button class="btn danger" type="button" id="m-go" aria-describedby="m-why">기록</button></div>
+  <div class="row" style="margin-top:20px;justify-content:flex-end"><button class="btn" type="button" data-close autofocus>취소</button><button class="btn danger" type="button" id="m-go" aria-describedby="m-why">영향 확인 후 다음</button></div>
 </dialog>
 
 <dialog id="own-dlg" aria-labelledby="own-t"><h2 id="own-t">소유자 교체</h2>
@@ -174,9 +196,12 @@
 <script>
 (function () {
   var b = document.body, $ = function (i) { return document.getElementById(i); }, added = 0;
-  var NEXT = { '기능 제한': 'limited', '기간 정지': 'suspended', '무기한 정지': 'suspended', '기능 제한 해제': 'normal', '정지 해제': 'normal' };
+  var IMP = { '기능 제한': ['선택한 항목만 못 써요. 나머지 기능은 그대로예요', '회원에게 알림이 가요'], '기간 정지': ['로그인·모든 활동이 정지돼요', '기간이 끝나면 해제돼요 (기간 값 미정)', '회원에게 알림이 가요'], '무기한 정지': ['로그인·모든 활동이 정지돼요', '해제는 최고 관리자만 해요', '회원에게 알림이 가요'], '닉네임 강제 변경': ['현재 닉네임이 임시 닉네임으로 바뀌어요', '회원이 새 닉네임을 정할 때까지 임시 닉네임이 표시돼요', '이전 닉네임은 이력에 남아요', '회원에게 알림이 가요'], '닉네임 초기화': ['닉네임이 임시 닉네임으로 초기화돼요', '회원이 새 닉네임을 정해야 해요', '이전 닉네임은 이력에 남아요', '회원에게 알림이 가요'], '휴면 전환': ['로그인 전까지 휴면 상태가 돼요', '해제는 새 이력 행으로 남아요'], '휴면 해제': ['다시 로그인할 수 있어요', '새 이력 행으로 남아요'], '기능 제한 해제': ['제한이 풀려요 (새 이력 행)'], '정지 해제': ['정지가 풀려요 (새 이력 행)'], '정정 기록 추가': ['상태는 바뀌지 않아요. 이전 이력은 고치지 않아요'] };
+  var NEXT = { '휴면 전환': 'dormant', '휴면 해제': 'normal', '기능 제한': 'limited', '기간 정지': 'suspended', '무기한 정지': 'suspended', '기능 제한 해제': 'normal', '정지 해제': 'normal' };
   var nick = '샘플 닉네임 ' + (b.dataset.n || '가');
   function act() { return document.querySelector('input[name=act]:checked'); }
+  function sync() { var a = act(); $('f-lim').hidden = !(a && a.hasAttribute('data-lim')); $('f-nick').hidden = !(a && a.hasAttribute('data-nick')); $('f-dor').hidden = !(a && a.hasAttribute('data-dor')); }
+  function lims() { return [].map.call(document.querySelectorAll('input[name=li]:checked'), function (x) { return x.value; }); }
   function needTerm() { var a = act(); return !!a && a.hasAttribute('data-term'); }
   function evN() { return document.querySelectorAll('#f-files [data-ev=ok]').length; }
   function say(t) { $('f-live').textContent = t; }
@@ -186,12 +211,12 @@
     document.querySelectorAll('[data-super]').forEach(function (x) { x.disabled = !sup; var l = x.closest('label'); if (l) l.classList.toggle('off', !sup); });
     // 숨겨졌거나 막힌 조치는 선택을 푼다
     document.querySelectorAll('input[name=act]').forEach(function (x) { if (x.checked && (x.disabled || x.closest('[hidden]'))) x.checked = false; });
-    $('f-term-w').hidden = !needTerm();
+    $('f-term-w').hidden = !needTerm(); sync();
     $('h-none').hidden = b.dataset.h !== 'none' || added > 0;
     document.querySelectorAll('.nick').forEach(function (x) { x.textContent = nick; });
     if (b.dataset.no) document.querySelectorAll('.mno').forEach(function (x) { x.textContent = b.dataset.no; });
   };
-  $('f-act').addEventListener('change', function () { $('f-term-w').hidden = !needTerm(); });
+  $('f-act').addEventListener('change', function () { $('f-term-w').hidden = !needTerm(); sync(); });
 
   // 증거 첨부(샘플): 고른 파일은 바로 "첨부됨" 행으로
   function row(name) {
@@ -215,6 +240,7 @@
 
   $('save').addEventListener('click', function () {
     var bad = [['f-act', !act(), function () { return document.querySelector('#f-act label:not([hidden]) input:not(:disabled)'); }],
+      ['f-lim', !!act() && act().hasAttribute('data-lim') && !lims().length, function () { return document.querySelector('input[name=li]'); }],
       ['f-term', needTerm() && !$('f-term').value, function () { return $('f-term'); }],
       ['f-why', !$('f-why').value.trim(), function () { return $('f-why'); }],
       ['f-ev', !evN(), function () { return $('f-file'); }]], first = null;
@@ -225,16 +251,20 @@
       if (x[1] && !first) first = x[2]();
     });
     if (first) { first.focus(); return; }
-    var a = act().value, t = needTerm() ? ' · 기간 ' + $('f-term').value : '';
-    $('m-sum').textContent = '대상 ' + nick + ' · ' + a + t + ' · 증거 ' + evN() + '건';
+    var a = act().value, t = needTerm() ? ' · 기간 ' + $('f-term').value : '', l = act().hasAttribute('data-lim') ? ' · 항목 ' + lims().join(', ') : '';
+    $('m-sum').textContent = '대상 ' + nick + ' · ' + a + t + l + ' · 증거 ' + evN() + '건';
+    $('m-impl').innerHTML = ''; (IMP[a] || []).forEach(function (x) { var li = document.createElement('li'); li.textContent = x; $('m-impl').appendChild(li); });
+    step(1);
     $('m-err').hidden = $('m-conf').hidden = $('m-why').hidden = true; $('m-go').disabled = false;
     $('m-dlg')._opener = this; $('m-dlg').showModal();
   });
+  function step(n) { $('m-imp').hidden = n !== 1; $('m-sum').hidden = n === 1; $('m-t').textContent = n === 1 ? '영향을 확인해 주세요' : '이 조치를 기록할까요?'; $('m-go').textContent = n === 1 ? '영향 확인 후 다음' : '기록'; $('m-go').className = 'btn' + (n === 2 ? ' danger' : ''); }
   function done(text) { // 닫고 상태 줄로 포커스
     $('m-dlg').close(); window.mockRender();
     var m = $('msg'); m.hidden = false; m.textContent = text; m.focus();
   }
   $('m-go').addEventListener('click', function () {
+    if (!$('m-imp').hidden) { step(2); return; }
     if (b.dataset.d === 'saveerr') { $('m-err').hidden = false; return; } // 입력 유지, 닫지 않음
     if (b.dataset.d === 'conflict') { $('m-conf').hidden = false; $('m-why').hidden = false; this.disabled = true; $('m-reload').focus(); return; }
     var a = act().value, li = document.createElement('li');
@@ -242,7 +272,9 @@
     li.querySelector('strong').textContent = a === '정정 기록 추가' ? '정정 기록' : a;
     $('tl').prepend(li); added++;
     if (NEXT[a]) b.dataset.m = NEXT[a];
-    act().checked = false; $('f-why').value = ''; $('f-term').value = '';
+    var lt = act().hasAttribute('data-lim') ? ' · 항목 ' + lims().join(', ') : '';
+    if (lt) li.appendChild(document.createTextNode(lt.replace(' · ', ' · ')));
+    act().checked = false; $('f-why').value = ''; $('f-term').value = ''; document.querySelectorAll('input[name=li]').forEach(function (x) { x.checked = false; });
     done('조치를 기록했어요: ' + nick + ' · ' + a);
   });
   $('m-reload').addEventListener('click', function () { b.dataset.d = 'ok'; done('최신 상태를 불러왔어요. 입력한 내용은 그대로 두었어요.'); });

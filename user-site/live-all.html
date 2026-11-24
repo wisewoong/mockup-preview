@@ -9,6 +9,7 @@
   .upcoming { display: grid; gap: 0; padding: 0; margin: 0; }
   .upcoming li { list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 12px 0; border-top: 1px solid var(--line); }
   .upcoming a { text-decoration: none; }
+  @media (max-width: 767px) { .upcoming a { display: inline-flex; align-items: center; min-height: var(--tap); } }
   .upcoming a:hover strong { text-decoration: underline; }
   .fl { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 12px; }
   .fl > b { min-width: 48px; color: var(--strong); }

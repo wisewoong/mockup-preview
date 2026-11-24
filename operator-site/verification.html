@@ -18,9 +18,9 @@
 <header id="site-header" data-active="verification"></header>
 <div class="mockbar"><div class="wrap">
   <div data-rolebar></div>
-  <div class="group"><b>화면 상태</b><button data-set="s:normal">정상</button><button data-set="s:empty">0건</button><button data-set="s:loading">로딩</button><button data-set="s:loaderr">불러오기 실패</button><button data-set="s:noperm">열람 권한 없음</button><button data-set="s:noreason">사유 미입력</button><button data-set="s:saveerr">저장 실패</button><button data-set="s:locked">다른 운영자 처리 중</button><button data-set="s:gone">신청자가 취소함</button><button data-set="s:saved">저장됨</button></div>
-  <div class="group"><b>열어 본 건</b><button data-set="v:wait">검토 대기</button><button data-set="v:resub">재제출됨</button><button data-set="v:more">보완 요청 중</button><button data-set="v:ok">승인</button><button data-set="v:no">반려</button><button data-set="v:cancel">신청자 취소</button></div>
-  <div class="group"><b>대화상자</b><button data-set="dlg:closed">닫힘</button><button data-set="dlg:why">열람 사유</button><button data-set="dlg:confirm">저장 확인</button></div>
+  <div class="group"><b>화면 상태</b><button data-set="s:normal">정상</button><button data-set="s:empty">0건</button><button data-set="s:loading">로딩</button><button data-set="s:loaderr">불러오기 실패</button><button data-set="s:noperm">열람 권한 없음</button><button data-set="s:noreason">사유 미입력</button><button data-set="s:saveerr">저장 실패</button><button data-set="s:locked">다른 운영자 처리 중</button><button data-set="s:conflict">다른 운영자가 먼저 결정</button><button data-set="s:gone">신청자가 취소함</button><button data-set="s:saved">저장됨</button></div>
+  <div class="group"><b>열어 본 건</b><button data-set="v:wait">검토 대기</button><button data-set="v:resub">재제출됨</button><button data-set="v:more">보완 요청 중</button><button data-set="v:ok">승인</button><button data-set="v:no">반려</button><button data-set="v:cancel">신청자 취소</button><button data-set="v:revoke">취소 검토 중</button></div>
+  <div class="group"><b>대화상자</b><button data-set="dlg:closed">닫힘</button><button data-set="dlg:why">열람 사유</button><button data-set="dlg:confirm">저장 확인</button><button data-set="dlg:rv">취소 검토 결정 확인</button></div>
 </div></div>
 
 <div class="wrap op">
@@ -34,9 +34,9 @@
     <div class="notice danger" role="alert" data-show="s=loaderr"><strong>신청 목록을 불러오지 못했어요</strong><p style="margin-top:8px"><button class="btn" type="button" data-set="s:normal">다시 시도</button></p></div>
     <div class="empty" data-show="s=empty"><p><strong>심사할 신청이 없어요</strong></p></div>
 
-    <div class="stack" data-show="s=normal|noperm|noreason|saveerr|locked|gone|saved">
+    <div class="stack" data-show="s=normal|noperm|noreason|saveerr|locked|gone|saved|conflict">
       <div class="filters"><label class="row" style="gap:8px"><span>상태</span>
-        <select class="input" id="st"><option value="todo" selected>검토 대기·재제출됨</option><option value="">전체</option><option>검토 대기</option><option>재제출됨</option><option>보완 요청 중</option><option>승인</option><option>반려</option><option>신청자 취소</option><option>취소 검토 중</option></select></label></div>
+        <select class="input" id="st"><option value="todo" selected>검토 대기·재제출됨</option><option value="">전체</option><option>검토 대기</option><option>재제출됨</option><option>보완 요청 중</option><option>승인</option><option>반려</option><option>신청자 취소</option><option>취소 검토 중</option><option>인증 취소됨</option></select></label></div>
       <div class="empty" id="none" hidden><p><strong>조건에 맞는 신청이 없어요</strong></p><button class="btn" type="button" id="clear">필터 지우기</button></div>
       <div class="tbl-wrap cards v" id="list"><table><caption class="sr">심사 신청 목록 (샘플)</caption>
         <thead><tr><th scope="col">신청일</th><th scope="col">신청자 닉네임</th><th scope="col">상태</th><th scope="col">담당자</th><th scope="col"><span class="sr">검토</span></th></tr></thead>
@@ -46,11 +46,11 @@
           <tr data-st="보완 요청 중"><td class="c-meta">샘플 날짜</td><td class="c-title">샘플닉네임C</td><td class="c-tag"><span class="tag wait">보완 요청 중</span></td><td class="c-meta">샘플 운영자</td><td class="c-act"><a class="go" href="#detail" data-set="v:more" aria-label="샘플닉네임C 신청 검토">검토 ›</a></td></tr>
           <tr data-st="승인"><td class="c-meta">샘플 날짜</td><td class="c-title">샘플닉네임D</td><td class="c-tag"><span class="tag ok">승인</span></td><td class="c-meta">샘플 운영자2</td><td class="c-act"><a class="go" href="#detail" data-set="v:ok" aria-label="샘플닉네임D 신청 보기">보기 ›</a></td></tr>
           <tr data-st="반려"><td class="c-meta">샘플 날짜</td><td class="c-title">샘플닉네임E</td><td class="c-tag"><span class="tag bad">반려</span></td><td class="c-meta">샘플 운영자2</td><td class="c-act"><a class="go" href="#detail" data-set="v:no" aria-label="샘플닉네임E 신청 보기">보기 ›</a></td></tr>
-          <tr data-st="취소 검토 중"><td class="c-meta">샘플 날짜</td><td class="c-title">샘플닉네임G</td><td class="c-tag"><span class="tag wait">취소 검토 중</span></td><td class="c-meta">샘플 운영자</td><td class="c-act"><a class="go" href="#detail" data-set="v:ok" aria-label="샘플닉네임G 인증 취소 검토 보기">보기 ›</a></td></tr>
+          <tr data-st="취소 검토 중"><td class="c-meta">샘플 날짜</td><td class="c-title">샘플닉네임G</td><td class="c-tag"><span class="tag wait">취소 검토 중</span></td><td class="c-meta">샘플 운영자</td><td class="c-act"><a class="go" href="#rv" data-set="v:revoke" aria-label="샘플닉네임G 인증 취소 검토 보기">보기 ›</a></td></tr>
           <tr data-st="신청자 취소"><td class="c-meta">샘플 날짜</td><td class="c-title">샘플닉네임F</td><td class="c-tag"><span class="tag off">신청자 취소</span></td><td class="c-meta">— <span class="sr">담당자 없음</span></td><td class="c-act"><a class="go" href="#detail" data-set="v:cancel" aria-label="샘플닉네임F 신청 보기">보기 ›</a></td></tr>
         </tbody></table></div>
 
-      <section class="detail stack" id="detail" aria-labelledby="h-d"><h2 id="h-d">검토: <span id="who">샘플닉네임A</span> <span class="tag" id="v-tag"></span></h2>
+      <section class="detail stack" id="detail" aria-labelledby="h-d" data-show="v=wait|resub|more|ok|no|cancel"><h2 id="h-d">검토: <span id="who">샘플닉네임A</span> <span class="tag" id="v-tag"></span></h2>
         <p class="only-m" data-show="v=wait|resub|more"><a class="linkbtn" href="#frm">결정하기 ↓</a></p>
 
         <div class="notice" data-show="s=locked" role="status"><strong>다른 운영자가 처리 중이에요 (샘플 운영자2)</strong><p>지금은 읽기만 할 수 있어요. <span class="slot">잠금 해제 방식 미정</span></p></div>
@@ -123,6 +123,83 @@
           </ol></section>
         <p class="muted small">재신청 <span class="slot">재신청 가능 여부·횟수 미정</span> · 보완 요청 <span class="slot">횟수 한도 미정</span> · 서류 <span class="slot">서류 종류 미정</span></p>
       </section>
+
+      <section class="detail stack" id="rv" aria-labelledby="h-rv" data-show="v=revoke"><h2 id="h-rv">인증 취소 검토: <span class="rwho">샘플닉네임G</span> <span class="tag wait">취소 검토 중</span></h2>
+        <p class="only-m"><a class="linkbtn" href="#rfrm">결정하기 ↓</a></p>
+        <div class="notice" role="status"><strong>검토하는 동안 기존 인증 배지는 유지돼요</strong><p>자동으로 취소되지 않아요. 운영자의 결정이 있어야 바뀌어요. 검토 기한 <span class="slot">검토 기한(정책)</span></p></div>
+        <div class="notice" data-show="s=locked" role="status"><strong>다른 운영자가 처리 중이에요 (샘플 운영자2)</strong><p>지금은 읽기만 할 수 있어요. <span class="slot">잠금 해제 방식 미정</span></p></div>
+        <div class="notice danger" data-show="s=conflict" role="alert"><strong>다른 운영자가 이미 결정했어요</strong><p>결정을 저장할 수 없어요. 최신 상태를 확인해 주세요.</p><p style="margin-top:8px"><a class="btn" href="#list">목록으로</a></p></div>
+        <div class="notice" id="rv-saved" role="status" tabindex="-1" hidden></div>
+
+        <div class="rd">
+          <div class="stack">
+            <section aria-labelledby="h-rv1"><h3 id="h-rv1">검토 시작 사유</h3>
+              <dl class="kv">
+                <dt>사유 분류</dt><dd>인증 정보 변경 (재심사)</dd>
+                <dt>시작 시각</dt><dd>샘플 시각</dd>
+                <dt>시작한 사람</dt><dd>샘플 운영자</dd>
+                <dt>메모</dt><dd>샘플 메모</dd>
+              </dl>
+              <p class="muted small" style="margin-top:8px">다른 분류: 소유자 교체 · 방송국 폐쇄 · 허위 서류 의심 · 그 외 <span class="slot">그 외 사유 목록 미정</span></p></section>
+
+            <section aria-labelledby="h-rv2"><h3 id="h-rv2">기존 인증과 변경분</h3>
+              <div class="tbl-wrap" style="margin-top:8px"><table class="diff"><caption class="sr">기존 인증과 변경분 비교 (개인정보 가림)</caption>
+                <thead><tr><th scope="col">항목</th><th scope="col">기존 인증</th><th scope="col">변경분</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row" class="chg">교단명</th><td data-label="기존 인증">샘플 교*</td><td class="chg" data-label="변경분">샘플 교*(새 값)</td></tr>
+                  <tr><th scope="row" class="chg">인증서</th><td data-label="기존 인증">제출됨 · 샘플 시각</td><td class="chg" data-label="변경분">새 서류 · 샘플 시각</td></tr>
+                  <tr><th scope="row">소유자</th><td data-label="기존 인증">샘플닉네임G</td><td data-label="변경분">변경 없음</td></tr>
+                </tbody></table></div>
+              <p class="muted small">이름·번호 등은 가려서 보여요. 전체 서류는 열람 사유를 남기고 열어요.</p>
+              <div class="doc-box" style="margin-top:8px">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+                <p class="doc-msg" tabindex="-1"><strong>기존·변경 서류는 민감 서류예요. 열람하면 기록이 남아요</strong></p>
+                <button class="btn open-doc" type="button" data-open="why-dlg" aria-describedby="np3">서류 열기</button>
+                <p class="help" id="np3" data-show="s=noperm">서류 열람 권한이 없어요 <span class="slot">열람 권한 미정</span></p>
+              </div></section>
+
+            <section aria-labelledby="h-rv3"><h3 id="h-rv3">소유자 의견·이의제기</h3>
+              <dl class="kv"><dt>소유자 의견</dt><dd>샘플 의견 · 샘플 시각 <span class="muted small">소유자가 쓴 글이라 판단 근거로만 봐요</span></dd>
+              <dt>이의제기</dt><dd>접수 없음 <span class="muted small">접수되면 <a href="appeal-detail.html">이의제기 처리</a>에서 이어서 봐요. 결정 전에 먼저 확인해 주세요</span></dd></dl></section>
+
+            <section aria-labelledby="h-rv4"><h3 id="h-rv4">열람 기록</h3>
+              <div class="tbl-wrap" style="margin-top:8px"><table><caption class="sr">열람 기록</caption>
+                <thead><tr><th scope="col">시각</th><th scope="col">운영자</th><th scope="col">사유</th></tr></thead>
+                <tbody id="rvlog"><tr><td>샘플 시각</td><td>샘플 운영자B</td><td>인증 심사</td></tr></tbody></table></div></section>
+
+            <section aria-labelledby="h-rv5"><h3 id="h-rv5">이력</h3>
+              <ol class="tl" id="rvtl" style="margin-top:8px">
+                <li><strong>취소 검토 시작</strong> · 샘플 운영자 · 샘플 시각<br>사유: 인증 정보 변경</li>
+                <li><strong>승인</strong> · 샘플 운영자2 · 샘플 시각</li></ol></section>
+          </div>
+
+          <form class="panel stack rd-form" id="rfrm" onsubmit="return false" aria-labelledby="h-rf" novalidate>
+            <h3 id="h-rf">검토 결정</h3>
+            <div class="notice danger" data-show="s=saveerr" role="alert"><strong>저장하지 못했어요</strong><p>입력한 내용은 그대로 두었어요.</p></div>
+            <fieldset class="radios"><legend>결과 <span class="muted">필수</span></legend>
+              <label class="check"><input type="radio" name="rres" value="keep" checked> 인증 유지</label>
+              <label class="check"><input type="radio" name="rres" value="revoke" data-super aria-describedby="rv-sup"> 인증 취소</label></fieldset>
+            <p class="help" id="rv-sup"><span data-show="role=op">인증 취소 확정은 최고 관리자만 할 수 있어요. 일반 운영자는 읽기만 해요</span><span data-show="role=super">취소는 사유·증거를 남겨야 저장돼요</span></p>
+            <label class="field"><span class="label">사유 분류 <span class="muted">필수</span></span><select class="input" id="rcat" aria-describedby="rcat-e"><option value="">선택해 주세요</option><option>소유자 교체</option><option>방송국 폐쇄</option><option>인증 정보 변경</option><option>허위 서류 의심</option><option disabled>그 외 (미정)</option></select><span class="err" id="rcat-e" hidden>사유 분류를 골라 주세요</span></label>
+            <label class="field"><span class="label">사유 <span class="muted">필수</span></span><textarea class="textarea" id="rwhy" rows="4" aria-describedby="rwhy-e rwhy-h"></textarea><span class="err" id="rwhy-e" hidden>사유를 입력해 주세요</span><span class="help" id="rwhy-h" style="display:block">소유자에게 보이는 범위 <span class="slot">통지 사유 범위 미정</span></span></label>
+            <div class="field"><span class="label">증거 <span class="muted">필수, 1개 이상</span></span>
+              <label class="btn pick-file"><input class="sr" type="file" id="rfile" multiple aria-label="파일 선택, 증거 자료" aria-describedby="rev-e">파일 선택</label>
+              <span class="err" id="rev-e" style="display:block" hidden>증거를 1개 이상 첨부해 주세요</span>
+              <p class="help">형식 <span class="slot">형식</span>, 최대 <span class="slot">개수</span>개. 관련 없는 개인정보는 가려서 올려 주세요</p>
+              <ul class="plain files" id="rfiles" aria-label="첨부한 증거"><li><span>샘플 캡처 1.png <span class="muted small">샘플 크기</span> · 첨부됨</span><span class="f-acts"><button class="linkbtn" type="button" data-del aria-label="샘플 캡처 1.png 삭제">삭제</button></span></li></ul></div>
+            <section class="stack" id="rimp" aria-labelledby="h-imp" hidden><h4 id="h-imp">취소하면 이렇게 돼요</h4>
+              <ul class="plain">
+                <li>방송국 페이지·검색의 인증 배지가 사라져요</li>
+                <li>방송국 생성 자격과 방송은 그대로예요 (인증과 분리)</li>
+                <li>파트너 지정은 자동으로 풀리지 않고 검토 목록에 올라가요 <a href="partners.html">파트너 화면 ›</a></li>
+                <li>지난 정산은 다시 계산하지 않아요</li>
+                <li>소유자에게 알림이 가요 <span class="slot">알림 문구 미정</span></li></ul></section>
+            <p class="read-line">담당자 샘플 운영자 · 시각은 저장 시 자동 기록돼요</p>
+            <p class="help" id="roff" hidden></p>
+            <button class="btn primary block" type="button" id="rsave" aria-describedby="roff">결정 저장</button>
+          </form>
+        </div>
+      </section>
     </div>
   </main>
 </div>
@@ -140,6 +217,14 @@
   <p style="margin-top:12px">신청자에게 알림이 가요.</p>
   <p class="muted small" id="c-irrev">저장한 뒤에는 되돌리기 어려워요 <span class="slot">정정 절차 미정</span></p>
   <div class="row" style="margin-top:20px;justify-content:flex-end"><button class="btn" type="button" data-close autofocus>취소</button><button class="btn" type="button" id="c-go">저장</button></div>
+</dialog>
+
+<dialog id="rv-dlg" aria-labelledby="rv-t"><h2 id="rv-t"></h2>
+  <dl class="kv" style="margin-top:12px"><dt>대상</dt><dd class="rwho">샘플닉네임G</dd><dt>결과</dt><dd id="rv-res"></dd><dt>사유 분류</dt><dd id="rv-cat"></dd><dt>증거</dt><dd id="rv-ev"></dd></dl>
+  <p style="margin-top:12px" id="rv-note"></p>
+  <label class="field" id="rv-cf" style="margin-top:12px" hidden><span class="label">확인을 위해 <b>인증 취소</b> 라고 입력해 주세요</span><input class="input" id="rv-in" autocomplete="off"></label>
+  <div class="notice danger" role="alert" id="rv-err" style="margin-top:12px" hidden><strong>저장하지 못했어요</strong><p>입력한 내용은 그대로 두었어요.</p></div>
+  <div class="row" style="margin-top:20px;justify-content:flex-end"><button class="btn" type="button" data-close autofocus>취소</button><button class="btn" type="button" id="rv-go">저장</button></div>
 </dialog>
 
 <script src="operator-shell.js"></script>
@@ -183,22 +268,60 @@
     if (s === 'noreason') { document.querySelector('input[name=res][value=no]').checked = true; $('why').value = ''; lab(); check(); }
     $('frm').querySelectorAll('input,textarea,button').forEach(function (x) { x.disabled = !!why; });
     $('off-why').hidden = !why; $('off-why').textContent = why || '';
-    lab(); filter();
+    lab(); filter(); rvSync();
     var d = b.dataset.dlg !== 'closed' && $(b.dataset.dlg + '-dlg');
-    if (d && !d.open) { fill(); d.showModal(); }
+    if (d && !d.open) { if (b.dataset.dlg === 'rv') rvFill(); else fill(); d.showModal(); }
   };
   ['why', 'confirm'].forEach(function (k) {
     $(k + '-dlg').addEventListener('close', function () { if (b.dataset.dlg === k) { b.dataset.dlg = 'closed'; window.mockRender(); } });
   });
+
+  // ---- 인증 취소 검토(AC-27) ----
+  var rsel = function () { return document.querySelector('input[name=rres]:checked').value; };
+  var revN = function () { return document.querySelectorAll('#rfiles li').length; };
+  function rvSync() {
+    var rev = rsel() === 'revoke'; $('rimp').hidden = !rev;
+    var s = b.dataset.s, sup = b.dataset.role === 'super', why = s === 'locked' ? '읽기 전용이라 저장할 수 없어요' : s === 'conflict' ? '다른 운영자가 이미 결정해서 저장할 수 없어요' : b.dataset.rvdone ? '이미 결정을 저장했어요' : !sup ? '인증 취소 확정은 최고 관리자만 할 수 있어요. 일반 운영자는 읽기만 해요' : '';
+    $('rfrm').querySelectorAll('input,select,textarea,button').forEach(function (x) { x.disabled = !!why; });
+    $('roff').hidden = !why; $('roff').textContent = why;
+  }
+  function rvCheck() {
+    var rr = [['rcat', !$('rcat').value, 'rcat-e'], ['rwhy', !$('rwhy').value.trim(), 'rwhy-e'], ['rfile', !revN(), 'rev-e']], first = null;
+    rr.forEach(function (x) { $(x[2]).hidden = !x[1]; if (x[1]) { $(x[0]).setAttribute('aria-invalid', 'true'); if (!first) first = $(x[0]); } else $(x[0]).removeAttribute('aria-invalid'); });
+    return first;
+  }
+  function rvFill() {
+    var rev = rsel() === 'revoke';
+    $('rv-t').textContent = rev ? '인증을 취소할까요?' : '인증을 유지할까요?';
+    $('rv-res').textContent = rev ? '인증 취소' : '인증 유지'; $('rv-cat').textContent = $('rcat').value || '—'; $('rv-ev').textContent = revN() + '건';
+    $('rv-note').textContent = rev ? '인증 배지가 사라지고 소유자에게 알림이 가요. 저장하면 이력에 새 행으로 남고, 되돌릴 때도 새 행을 추가해요.' : '검토를 마치고 인증을 그대로 유지해요. 소유자에게 알림이 가요.';
+    $('rv-cf').hidden = !rev; $('rv-in').value = ''; $('rv-err').hidden = true;
+    $('rv-go').className = 'btn ' + (rev ? 'danger' : 'primary'); $('rv-go').disabled = rev;
+  }
+  $('rv-in').addEventListener('input', function () { $('rv-go').disabled = this.value.trim() !== '인증 취소'; });
+  $('rfrm').addEventListener('change', function (e) { if (e.target.name === 'rres') rvSync(); });
+  $('rfile').addEventListener('change', function () { var me = this; [].forEach.call(me.files, function (f) { var li = document.createElement('li'); li.innerHTML = '<span></span><span class="f-acts"><button class="linkbtn" type="button" data-del>삭제</button></span>'; li.firstChild.textContent = f.name + ' · 첨부됨'; li.querySelector('button').setAttribute('aria-label', f.name + ' 삭제'); $('rfiles').appendChild(li); }); me.value = ''; });
+  $('rfiles').addEventListener('click', function (e) { var d = e.target.closest('[data-del]'); if (!d) return; var li = d.closest('li'), nx = li.nextElementSibling || li.previousElementSibling; li.remove(); (nx ? nx.querySelector('[data-del]') : $('rfile')).focus(); });
+  $('rsave').addEventListener('click', function () { var bad = rvCheck(); if (bad) { bad.focus(); return; } rvFill(); $('rv-dlg').showModal(); });
+  $('rv-go').addEventListener('click', function () {
+    if (b.dataset.s === 'saveerr') { $('rv-err').hidden = false; return; }
+    var rev = rsel() === 'revoke', t = rev ? '인증 취소' : '인증 유지';
+    $('rv-dlg').close(); b.dataset.rvdone = '1';
+    var li = document.createElement('li'); li.innerHTML = '<strong></strong> · 샘플 운영자 · 방금<br>사유: <span></span> · 증거 ' + revN() + '건'; li.firstChild.textContent = '취소 검토 결과: ' + t; li.querySelector('span').textContent = $('rcat').value; $('rvtl').prepend(li);
+    if (row) { var tg = row.querySelector('.tag'); row.dataset.st = tg.textContent = rev ? '인증 취소됨' : '승인'; tg.className = 'tag ' + (rev ? 'off' : 'ok'); }
+    var n = $('rv-saved'); n.hidden = false; n.innerHTML = '<strong>결정을 저장했어요: ' + t + '</strong><p>소유자에게 알림을 보냈어요. 감사 로그에 기록했어요.</p>'; window.mockRender(); n.focus();
+  });
+  $('rv-dlg').addEventListener('close', function () { if (b.dataset.dlg === 'rv') { b.dataset.dlg = 'closed'; window.mockRender(); } });
   var row = null;
   // 행의 [검토]를 누르면 그 닉네임으로 상세를 연다(셸의 상태 전환보다 먼저 실행)
   document.addEventListener('click', function (e) {
     var a = e.target.closest('#list a[data-set]'); if (!a) return;
-    row = a.closest('tr'); $('who').textContent = a.closest('tr').querySelector('.c-title').textContent; if (b.dataset.s === 'saved') b.dataset.s = 'normal';
+    row = a.closest('tr'); $('who').textContent = a.closest('tr').querySelector('.c-title').textContent; document.querySelectorAll('.rwho').forEach(function (x) { x.textContent = $('who').textContent; }); if (b.dataset.s === 'saved') b.dataset.s = 'normal'; delete b.dataset.rvdone; $('rv-saved').hidden = true;
   }, true);
   $('st').addEventListener('change', filter);
   // 홈 대시보드 링크(?f=cancel)면 '취소 검토 중'으로 시작한다
   if (new URLSearchParams(location.search).get('f') === 'cancel') { $('st').value = '취소 검토 중'; filter(); }
+  if (new URLSearchParams(location.search).get('v') === 'revoke') { b.dataset.v = 'revoke'; window.mockRender(); }
   $('clear').addEventListener('click', function () { $('st').value = ''; filter(); $('st').focus(); });
   document.addEventListener('change', function (e) { if (e.target.name === 'res') { lab(); if (!$('why-e').hidden || !$('denom-e').hidden) check(); } });
   $('save').addEventListener('click', function () {
@@ -217,8 +340,8 @@
     $('r-e').hidden = true; d.close(); if (!btn) return;
     var msg = btn.closest('.doc-box').querySelector('.doc-msg');
     btn.hidden = true; msg.innerHTML = '<strong>샘플 인증서 이미지 (가상 서류)</strong>';
-    var tr = document.createElement('tr'); tr.innerHTML = '<td>방금</td><td>샘플 운영자</td><td></td>'; tr.lastChild.textContent = $('r-sel').value + ($('r-txt').value ? ' · ' + $('r-txt').value : '');
-    $('log').insertBefore(tr, $('log').firstChild);
+    var lg = btn.closest('#rv') ? $('rvlog') : $('log'), tr = document.createElement('tr'); tr.innerHTML = '<td>방금</td><td>샘플 운영자</td><td></td>'; tr.lastChild.textContent = $('r-sel').value + ($('r-txt').value ? ' · ' + $('r-txt').value : '');
+    lg.insertBefore(tr, lg.firstChild);
     $('r-sel').value = ''; $('r-txt').value = ''; // 서류마다 사유를 따로 받는다
     msg.focus(); // 서류 열기 버튼이 사라지므로 박스 안 안내문으로 포커스
   });

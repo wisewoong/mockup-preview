@@ -819,3 +819,22 @@ body[data-bar="off"] .mockbar { display: none; } /* 캡처용: ?bar=off */
 .pn .newb { font-size: .9rem; font-weight: 700; color: var(--strong); white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; }
 .pn .newb::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
 .pn .tag { margin-right: 0; }
+
+/* ===== 모바일 보정(헤더 폭 배분·하단 탭 표시·터치 영역·파일 선택). 기존 토큰만 ===== */
+.brand { white-space: nowrap; flex: none; }
+input[type="file"].input { padding: 6px 10px; }
+input[type="file"]::file-selector-button { margin-right: 12px; min-height: 32px; padding: 0 14px; border: 0; border-radius: 999px; background: var(--bg-sub); color: var(--info); font: inherit; font-weight: 600; cursor: pointer; }
+input[type="file"]::file-selector-button:hover { background: var(--s2); }
+.vthumb, .item > .preview { border: 1px solid var(--line); }
+@media (max-width: 767px) {
+  .topbar .brand { font-size: 1.05rem; }
+  .topbar .btn.who { flex: 1 1 0; min-width: 0; max-width: none; margin-right: 0; padding: 0 6px; justify-content: flex-start; }
+  .topbar .btn.who .tag { display: none; }
+  .topbar .htools { gap: 0; flex: none; }
+  .bottombar a[aria-current="page"] { box-shadow: none; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 8px; }
+  label.label, .field > label.label { display: flex; align-items: center; min-height: var(--tap); }
+  .small > a[href="payout-info.html"], .help > a[href="sanctions.html"] { display: inline-flex; align-items: center; min-height: var(--tap); min-width: var(--tap); }
+  .grants .check:has(> input[role="switch"]), label.check:has(input[role="switch"]) { min-height: var(--tap); }
+  .mc .mem-acts .more-w { margin-left: auto; } /* 모든 행의 ⋯를 오른쪽 끝에 맞춤 */
+  input[role="switch"]::before { content: ""; position: absolute; inset: -9px 0; } /* 보이는 크기는 그대로, 누르는 영역만 44px */
+}

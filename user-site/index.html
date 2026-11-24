@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>사용자 사이트 목업 - 말씀ON</title>
 <link rel="stylesheet" href="styles.css">
+<script>var t=new URLSearchParams(location.search).get("theme");if(t)document.documentElement.dataset.theme=t;</script>
 <style>
   .sw { display: inline-block; width: 28px; height: 28px; border: 1px solid var(--line); border-radius: var(--radius); vertical-align: middle; margin-right: 8px; }
   table { border-collapse: collapse; width: 100%; } th, td { text-align: left; padding: 8px 12px; border-top: 1px solid var(--line); vertical-align: top; }
@@ -29,7 +30,6 @@
       <li><a href="reco-settings.html">추천 설정</a>: 켜짐·꺼짐(동작), 저장 중·실패, 삭제 확인 대화상자, 삭제 중·완료·실패, 로딩, 로드 실패, 비로그인</li>
       <li><a href="withdraw.html">탈퇴</a>: 기본, 잔액 0, 처리 중 결제 있음, 탈퇴 진행 중, 완료, 실패, 로딩, 로드 실패, 비로그인, 확인 대화상자</li>
       <li><a href="inquiry.html">환불·결제 오류 문의</a>: 기본, 결제 미리 채움, 종류 미선택, 접수 중·완료, 중복, 실패, 로딩, 로드 실패, 비로그인, 내 문의 0건</li>
-      <li><a href="reports.html">내 신고</a>: 정상(상태 4종), 0건, 로딩, 로드 실패, 더 보기 실패, 비로그인</li>
       <li><a href="reports.html">내 신고</a>: 정상, 0건, 로딩, 로드 실패, 더 보기 실패, 비로그인 (신고 접수 대화상자는 live·videos·channel의 신고 버튼, 상태는 ?rp=ok|sending|done|dup|nokind|fail|gone|guest)</li>
       <li><a href="subscriptions.html">구독</a>: 목록, 구독 없음, 비로그인, 로딩, 오류, 해제 중, 해제 실패, 해제 확인 대화상자</li>
       <li><a href="search.html">검색</a>: 입력 전(최근 검색어 기기 저장), 빈 검색어, 로딩, 결과 탭 3종, 라이브만 0건, 전체 0건, 오류</li>

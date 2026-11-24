@@ -255,3 +255,10 @@ a.queue:hover { background: var(--s1); }
   .queue .go { display: none; }
   .queue > .btn { order: 5; flex: 1 0 100%; justify-content: flex-start; padding: 0; }
 }
+
+/* 모바일 터치 영역: .filters select(38px)가 styles.css 의 select.input 규칙을 이기므로 덮어쓴다.
+   a.small 은 표 칸 안 이동 링크(.small > a:only-child 에 안 걸림) */
+@media (max-width: 767px) {
+  .filters select.input, .filters select { min-height: var(--tap); }
+  a.small { display: inline-flex; align-items: center; min-height: var(--tap); min-width: var(--tap); }
+}

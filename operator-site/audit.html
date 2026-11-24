@@ -24,7 +24,7 @@
     <form class="filters" onsubmit="return false" aria-label="감사 로그 조회">
       <label class="field"><span class="label">시작일</span><input class="input" type="date" id="d1" aria-describedby="d-e"></label>
       <label class="field"><span class="label">종료일</span><input class="input" type="date" id="d2" aria-describedby="d-e"></label>
-      <label class="field"><span class="label">종류</span><select class="input" id="kind"><option>전체</option><option>정책</option><option>제재</option><option>심사</option><option>금칙어</option><option>문서</option><option>공지</option><option>정산</option><option>익명 식별 열람</option><option>신고 제한</option><option>후원 메시지 숨김·복원</option><option>보존</option></select></label>
+      <label class="field"><span class="label">종류</span><select class="input" id="kind"><option>전체</option><option>정책</option><option>제재</option><option>심사</option><option>인증 취소 검토</option><option>닉네임 강제 변경</option><option>금칙어</option><option>문서</option><option>공지</option><option>정산</option><option>익명 식별 열람</option><option>신고 제한</option><option>후원 메시지 숨김·복원</option><option>보존</option></select></label>
       <button class="btn" type="button" id="q">조회</button>
     </form>
     <p class="err" id="d-e" role="alert" hidden>종료일은 시작일 이후로 골라 주세요.</p>
@@ -43,6 +43,10 @@
         <tr><td data-label="요약"><strong>이용 제한 조치 (사유 기록됨)</strong> <span class="tag">제재</span></td><td data-label="시각">샘플 시각</td><td data-label="운영자">샘플 운영자</td><td data-label="대상">샘플 방송국</td><td><details><summary>전후 보기</summary><div class="tbl-wrap"><table class="diff"><caption class="sr">변경 전후</caption><thead><tr><th scope="col">항목</th><th scope="col">전</th><th scope="col">후</th></tr></thead>
           <tbody><tr><th scope="row" class="chg">방송국 상태</th><td>정상</td><td class="chg">제한</td></tr>
           <tr><th scope="row">공개 범위</th><td>공개</td><td>공개</td></tr></tbody></table></div></details></td></tr>
+        <tr><td data-label="요약"><strong>인증 취소 검토 결정 (사유·증거 기록됨)</strong> <span class="tag">인증 취소 검토</span></td><td data-label="시각">샘플 시각</td><td data-label="운영자">샘플 운영자</td><td data-label="대상">샘플 목회자</td><td><details><summary>전후 보기</summary><div class="tbl-wrap"><table class="diff"><caption class="sr">변경 전후</caption><thead><tr><th scope="col">항목</th><th scope="col">전</th><th scope="col">후</th></tr></thead>
+          <tbody><tr><th scope="row" class="chg">인증 상태</th><td>승인 (취소 검토 중)</td><td class="chg">인증 취소</td></tr></tbody></table></div></details></td></tr>
+        <tr><td data-label="요약"><strong>닉네임 강제 변경 (사유 기록됨)</strong> <span class="tag">닉네임 강제 변경</span></td><td data-label="시각">샘플 시각</td><td data-label="운영자">샘플 운영자</td><td data-label="대상">샘플 회원</td><td><details><summary>전후 보기</summary><div class="tbl-wrap"><table class="diff"><caption class="sr">변경 전후</caption><thead><tr><th scope="col">항목</th><th scope="col">전</th><th scope="col">후</th></tr></thead>
+          <tbody><tr><th scope="row" class="chg">닉네임</th><td>샘플 닉네임 가</td><td class="chg">임시 닉네임 (회원이 새로 정함)</td></tr></tbody></table></div></details></td></tr>
         <tr><td data-label="요약"><strong>인증 신청 승인</strong> <span class="tag">심사</span></td><td data-label="시각">샘플 시각</td><td data-label="운영자">샘플 운영자</td><td data-label="대상">샘플 목회자</td><td><details><summary>전후 보기</summary><div class="tbl-wrap"><table class="diff"><caption class="sr">변경 전후</caption><thead><tr><th scope="col">항목</th><th scope="col">전</th><th scope="col">후</th></tr></thead>
           <tbody><tr><th scope="row" class="chg">인증 상태</th><td>신청</td><td class="chg">승인</td></tr></tbody></table></div></details></td></tr>
         <tr><td data-label="요약"><strong>약관 새 버전 승인·예약</strong> <span class="tag">문서</span></td><td data-label="시각">샘플 시각</td><td data-label="운영자">샘플 운영자</td><td data-label="대상">이용약관</td><td><details><summary>전후 보기</summary><div class="tbl-wrap"><table class="diff"><caption class="sr">변경 전후</caption><thead><tr><th scope="col">항목</th><th scope="col">전</th><th scope="col">후</th></tr></thead>
