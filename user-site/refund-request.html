@@ -13,13 +13,14 @@
   ul.pl .n { font-weight: 700; color: var(--strong); }
 </style>
 </head>
-<body data-default="s:normal">
+<body data-default="s:normal r:0">
 <!-- 환불 신청(PY-08·19, 05 Q21). 구매분 단위로 미사용분을 선입선출로 계산해 미리보기를 보여 준다. 요건·기간·방식·금액은 .slot(법무 7-2·S2). 처리 중 결제가 있으면 신청 불가. 샘플 값만. -->
 <header id="site-header" data-active="my"></header>
 
 <div class="mockbar"><div class="wrap">
   <div class="group"><b>상태</b>
-    <button data-set="s:normal">정상</button><button data-set="s:pending">처리 중 결제 있음</button><button data-set="s:nobal">환불 가능분 없음</button><button data-set="s:missing">사유 누락</button><button data-set="s:submitting">신청 중</button><button data-set="s:done">접수 완료</button><button data-set="s:fail">신청 실패</button><button data-set="s:loading">로딩</button><button data-set="s:loaderr">로드 실패</button><button data-set="s:guest">비로그인</button>
+    <button data-set="s:normal">정상</button><button data-set="s:pending">처리 중 결제 있음</button><button data-set="s:nobal">환불 가능분 없음</button><button data-set="s:missing">사유 누락</button><button data-set="s:submitting">신청 중</button><button data-set="s:done">접수 완료</button><button data-set="s:fail">신청 실패</button><button data-set="s:loading">로딩</button><button data-set="s:loaderr">로드 실패</button><button data-set="s:guest">비로그인</button></div>
+  <div class="group"><b>재동의 거부</b><button data-set="r:0">아님</button><button data-set="r:1">제한 모드</button>
   </div>
 </div></div>
 
@@ -28,6 +29,7 @@
   <p class="small muted" style="margin-top:8px"><a class="tap-link" href="history.html">내 후원·결제 내역으로 돌아가기</a></p>
 
   <div data-show="s=normal|pending|nobal|missing|submitting|done|fail">
+    <div class="notice" role="status" data-show="r=1" style="margin-top:16px"><strong>약관 동의 전에도 환불을 신청할 수 있어요</strong><p class="small">환불을 신청한 뒤 탈퇴를 이어갈 수 있어요. 탈퇴 가능 시점은 <span class="slot">환불 완료 전후 [Q26 법무 확인 전]</span></p><p style="margin-top:8px"><a class="btn" href="withdraw.html?r=1">탈퇴 안내로 가기</a></p></div>
     <div class="notice" role="status" data-show="s=done" style="margin-top:16px"><strong>환불 신청을 접수했어요</strong><p class="muted small">결과는 알림으로 알려 드려요. 처리 기간: <span class="slot">처리 기간</span></p></div>
     <div class="notice danger" role="alert" data-show="s=fail" style="margin-top:16px"><strong>신청하지 못했어요</strong><p class="muted small">입력한 내용은 그대로 있어요. 잠시 뒤 다시 시도해 주세요.</p></div>
     <div class="notice" role="status" data-show="s=pending" style="margin-top:16px"><strong>처리 중인 결제가 있어 지금은 신청할 수 없어요</strong><p class="muted small">결제가 끝난 뒤 다시 신청해 주세요. <a href="history.html">결제 상태 보기</a></p></div>

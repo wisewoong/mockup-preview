@@ -6,7 +6,7 @@
     ['처리', [['reports', '신고·모더레이션'], ['appeals', '이의제기'], ['verification', '목회자 심사'], ['refunds', '환불·결제 오류'], ['inquiries', '문의 접수함'], ['vod-reprocess', 'VOD 재처리'], ['partners', '파트너 지정'], ['banned-words', '금칙어 관리']]],
     ['회원·방송국', [['members', '회원 관리'], ['stations', '방송국 관리'], ['categories', '카테고리 관리', 1]]],
     ['문서·공지', [['documents', '약관·정책 문서'], ['notices', '플랫폼 공지']]],
-    ['정산', [['settlements', '정산 목록'], ['settlement-batch', '정산 마감'], ['payout-reviews', '수령 정보 확인']]],
+    ['정산', [['settlements', '정산 목록'], ['settlement-batch', '정산 마감'], ['payouts', '정산 지급'], ['payout-reviews', '수령 정보 확인']]],
     ['위험 설정', [['products', '열매 충전 상품', 1], ['fees', '수수료율', 1], ['limits', '후원·TTS 한도', 1], ['policies', '정책 값 관리', 1]]],
     ['기록·권한', [['audit', '감사 로그·운영자 권한']]]
   ];
@@ -65,6 +65,11 @@
   function render() {
     document.querySelectorAll('.role').forEach(function (r) { r.textContent = ROLE[b.dataset.role] || b.dataset.role; r.classList.remove('adm', 'mgr'); r.classList.add(b.dataset.role === 'super' ? 'adm' : 'mgr'); });
     nav();
+    document.querySelectorAll('[data-show]').forEach(function (el) {
+      el.hidden = !el.dataset.show.split(' ').every(function (c) { var p = c.split('='); return p[1].split('|').indexOf(b.dataset[p[0]] || '') > -1; });
+    });
+    document.querySelectorAll('[data-set]').forEach(function (btn) { var p = btn.dataset.set.split(':'); btn.setAttribute('aria-pressed', String(b.dataset[p[0]] === p[1])); });
+    if (window.mockAfter) window.mockAfter(b);
     // 페이지를 옮겨도 내 역할·테마 유지
     document.querySelectorAll('a[href]').forEach(function (a) {
       var h = a.getAttribute('href');
@@ -73,11 +78,6 @@
       if (q.get('theme')) u.searchParams.set('theme', q.get('theme'));
       a.setAttribute('href', u.pathname.split('/').pop() + u.search + u.hash);
     });
-    document.querySelectorAll('[data-show]').forEach(function (el) {
-      el.hidden = !el.dataset.show.split(' ').every(function (c) { var p = c.split('='); return p[1].split('|').indexOf(b.dataset[p[0]] || '') > -1; });
-    });
-    document.querySelectorAll('[data-set]').forEach(function (btn) { var p = btn.dataset.set.split(':'); btn.setAttribute('aria-pressed', String(b.dataset[p[0]] === p[1])); });
-    if (window.mockAfter) window.mockAfter(b);
   }
   document.addEventListener('click', function (e) {
     var t = e.target.closest('[data-set]');

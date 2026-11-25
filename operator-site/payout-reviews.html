@@ -49,12 +49,13 @@
     <h3>제출 이력</h3>
     <ul class="plain"><li style="padding:8px 0;border-bottom:1px solid var(--line)">샘플 시각 · 제출 · <span class="slot">유형</span></li><li style="padding:8px 0;border-bottom:1px solid var(--line)">샘플 시각 · 반려 · 사유 <span class="slot">샘플 사유</span> · 샘플 운영자</li></ul>
     <div class="notice" id="det-note" hidden></div>
+    <p class="small" id="det-pay" hidden><a href="payout-detail.html?ps=ready&rcv=ok&try=1">이 방송국의 지급 건 ›</a></p>
     <p class="act-bar"><button class="btn primary" type="button" id="b-ok" data-open="ok-dlg">확인 처리</button><button class="btn bad" type="button" id="b-rej" data-open="rej-dlg">반려</button><button class="linkbtn" type="button" id="b-rev" data-open="rev-dlg" data-role="super" aria-describedby="rev-why">전체 열람</button></p>
     <p class="help" id="rev-why" data-show="role=op">전체 열람은 최고 관리자만 할 수 있어요</p>
     <div class="row" style="justify-content:flex-end"><button class="btn" type="button" data-close autofocus>닫기</button></div>
   </div></dialog>
 
-<dialog id="ok-dlg" aria-labelledby="ok-t"><h2 id="ok-t">수령 정보를 확인 처리할까요?</h2><p class="small" style="margin-top:8px">확인되면 보류가 없는 정산은 지급 대기가 돼요. 처리자와 시각이 기록돼요.</p>
+<dialog id="ok-dlg" aria-labelledby="ok-t"><h2 id="ok-t">수령 정보를 확인 처리할까요?</h2><p class="small" style="margin-top:8px">확인되면 보류가 없는 정산은 지급 대기가 돼요. <a href="payouts.html">정산 지급 ›</a> 처리자와 시각이 기록돼요.</p>
   <div class="row" style="margin-top:20px;justify-content:flex-end"><button class="btn" type="button" data-close autofocus>취소</button><button class="btn primary" type="button" data-go="ok">확인 처리</button></div></dialog>
 
 <dialog id="rej-dlg" aria-labelledby="rej-t"><h2 id="rej-t">반려할까요?</h2>
@@ -88,6 +89,7 @@
     document.querySelectorAll('#chips .chip').forEach(function (c) { c.setAttribute('aria-pressed', String(c.dataset.set === 'rf:' + d.rf)); });
     var v = RV[d.rv]; $('det-tag').innerHTML = '<span class="tag ' + v[0] + '">' + v[1] + '</span>';
     var n = $('det-note'); n.hidden = d.rv === 'wait'; n.innerHTML = d.rv === 'ok' ? '<strong>확인된 정보예요</strong>' : '<strong>반려했어요</strong><p class="small">사유는 목회자에게 보여요.</p>';
+    $('det-pay').hidden = d.rv !== 'ok';
     $('b-ok').hidden = $('b-rej').hidden = d.rv !== 'wait';
     $('b-rev').disabled = d.role !== 'super';
     if (d.dlg !== 'closed' && !document.querySelector('dialog[open]')) { var t = { detail: 'det', ok: 'ok', rej: 'rej', reveal: 'rev' }[d.dlg]; if (t) $(t + '-dlg').showModal(); }

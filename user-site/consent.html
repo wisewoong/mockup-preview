@@ -19,7 +19,7 @@
 </head>
 <body data-default="g:major site:user">
 <!-- 약관 재동의 게이트(중요 변경만 해당). 약관 본문·요약·시행일은 법무 확정 전이라 슬롯이다.
-     동의 전에는 시청·탈퇴·내 정보 보기만 가능하고 쓰기(충전·후원·채팅·댓글·방송·업로드·초대 수락)는 서버가 막는다(Q46). 거부 후 처리는 법무 L21 확인 전. -->
+     동의 전에는 시청·환불 신청·탈퇴·내 정보 보기만 가능하고 쓰기(충전·후원·채팅·댓글·방송·업로드·초대 수락)는 서버가 막는다(Q46). 거부 후 처리는 법무 L21 확인 전. -->
 <header id="site-header"></header>
 
 <div class="mockbar"><div class="wrap">
@@ -51,7 +51,7 @@
       <label class="check"><input type="checkbox" class="req"><span>개인정보 처리방침 새 버전에 동의해요 (필수) <span class="slot">버전 샘플</span></span></label>
     </fieldset>
 
-    <div class="notice" style="margin-top:16px"><strong>동의 전에는 일부만 쓸 수 있어요</strong><p class="small">동의 전에는 시청·탈퇴·내 정보 보기만 할 수 있어요. 충전·후원·채팅·댓글·방송·업로드·초대 수락은 막혀요. <span class="slot">Q46</span></p></div>
+    <div class="notice" style="margin-top:16px"><strong>동의 전에는 일부만 쓸 수 있어요</strong><p class="small">동의 전에는 시청·환불 신청·탈퇴·내 정보 보기만 할 수 있어요. 충전·후원·채팅·댓글·방송·업로드·초대 수락은 막혀요. <span class="slot">Q46</span></p></div>
 
     <div class="acts" style="margin-top:16px">
       <button class="btn primary block" type="button" id="go" disabled aria-describedby="why">동의하고 계속</button>
@@ -66,9 +66,11 @@
     <h1 id="h-c3" tabindex="-1">동의하지 않으셨어요</h1>
     <div class="notice" role="status" style="margin-top:16px"><strong>동의 없이는 계속 이용하기 어려워요</strong>
       <p class="small"><span class="slot">거부 후 처리 안내 [법무 L21 확인 전]</span></p>
-      <p class="small">지금은 시청·탈퇴·내 정보 보기만 할 수 있어요. 충전·후원·채팅·댓글은 막혀요.</p></div>
+      <p class="small">지금은 시청·환불 신청·탈퇴·내 정보 보기만 할 수 있어요. 충전·후원·채팅·댓글은 막혀요.</p>
+      <p class="small">남은 열매가 있으면 환불을 신청한 뒤 탈퇴할 수 있어요. 요건·기간은 <span class="slot">환불·탈퇴 절차 [Q26 법무 확인 전]</span></p></div>
     <ul class="acts" style="list-style:none;padding:0;margin:16px 0 0">
-      <li><a class="btn block" id="wd" href="withdraw.html">탈퇴 안내 보기</a></li>
+      <li><a class="btn block" id="rf" href="refund-request.html?r=1">잔액 환불 신청하기</a></li>
+      <li><a class="btn block" id="wd" href="withdraw.html?r=1">탈퇴 안내 보기</a></li>
       <li><a class="btn block" id="lo" href="main.html?auth=guest">로그아웃</a></li>
       <li><button class="btn block" type="button" data-set="g:major">생각이 바뀌었어요</button></li>
     </ul></div>
@@ -77,8 +79,9 @@
   <div data-show="g=restricted">
     <h1 id="h-c4" tabindex="-1">지금은 시청만 할 수 있어요</h1>
     <div class="notice" role="status" style="margin-top:16px"><strong>약관에 아직 동의하지 않았어요</strong>
-      <ul class="lim small" style="margin:8px 0 0;padding-left:20px"><li>할 수 있어요: 시청, 탈퇴, 내 정보 보기</li><li>막혀요: 충전·후원·채팅·댓글·방송·업로드·초대 수락</li></ul></div>
+      <ul class="lim small" style="margin:8px 0 0;padding-left:20px"><li>할 수 있어요: 시청, 환불 신청, 탈퇴, 내 정보 보기</li><li>막혀요: 충전·후원·채팅·댓글·방송·업로드·초대 수락</li></ul></div>
     <div class="acts" style="margin-top:16px"><button class="btn primary block" type="button" data-set="g:major">지금 동의하기</button>
+      <a class="btn block" href="refund-request.html?r=1">잔액 환불 신청하기</a><a class="btn block" href="withdraw.html?r=1">탈퇴 안내 보기</a>
       <p style="text-align:center"><a class="linkbtn" data-later href="main.html">시청 화면으로</a></p></div></div>
 
   <div data-show="g=loading" role="status" aria-busy="true"><h1>약관이 바뀌었어요</h1><p class="muted">불러오는 중</p><div class="skeleton" style="height:64px;margin-top:12px"></div><div class="skeleton" style="height:64px;margin-top:12px"></div></div>

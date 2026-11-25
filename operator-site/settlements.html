@@ -65,6 +65,7 @@
   var RV = { none: ['off', '미제출'], wait: ['wait', '확인 대기'], ok: ['ok', '확인됨'], rej: ['bad', '반려'] };
   // [진행, 보류, 수령 정보, 방송국, 상세 st]
   var ROWS = [['fail', 0, 'ok', '샘플 방송국 A'], ['closed', 1, 'ok', '샘플 방송국 B'], ['ready', 0, 'ok', '샘플 방송국 C'], ['closed', 0, 'wait', '샘플 방송국 D'], ['closed', 0, 'rej', '샘플 방송국 E'], ['wip', 0, 'none', '샘플 방송국 F'], ['paid', 0, 'ok', '샘플 방송국 G']];
+  var PAY = { ready: 1, paid: 1, fail: 1 }; // 지급 건이 있는 진행 상태
   function match(r) {
     var f = b.dataset.f, v = b.dataset.rv, q = $('q').value.trim();
     if (f === 'hold' ? !r[1] : f !== 'all' && r[0] !== f) return false;
@@ -81,7 +82,7 @@
         '<td data-label="보류">' + (r[1] ? '<span class="tag bad">정산 보류</span>' : '<span class="muted">없음</span>') + '</td>' +
         '<td data-label="수령 정보"><span class="tag ' + v[0] + '">' + v[1] + '</span></td>' +
         '<td data-label="지급 예정">' + (r[0] === 'wip' ? '<span class="muted">집계 후 표시돼요</span>' : '<span class="slot">금액</span>') + '</td>' +
-        '<td class="c-act"><a class="btn" href="' + href + '" aria-label="' + r[3] + ' 정산 상세">상세 ›</a></td></tr>';
+        '<td class="c-act"><a class="btn" href="' + href + '" aria-label="' + r[3] + ' 정산 상세">상세 ›</a>' + (PAY[r[0]] ? ' <a class="btn" href="payout-detail.html?ps=' + r[0] + '&hold=' + (r[1] ? 'on' : 'none') + '&rcv=' + r[2] + '&try=1" aria-label="' + r[3] + ' 지급 건 상세">지급 건 ›</a>' : '') + '</td></tr>';
     }).join('');
     $('none').hidden = !(b.dataset.s === 'normal' && !out.length);
     $('rv-sel').value = b.dataset.rv;
