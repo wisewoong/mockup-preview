@@ -177,7 +177,7 @@
       <p class="err" id="amt-err" data-show="ds=belowmin">최소 후원 금액보다 적어요. <span class="slot">[V4 최소 금액]</span> <span class="slot">S1 명칭</span> 이상 입력해 주세요.</p>
     </div>
 
-    <!-- TTS 안내: 금액과 메시지 사이. 예배 방송과 TTS 꺼짐은 후원 입력 중 문구를 표시하지 않는다(planner-1 결정). 예배 방송은 후원 완료 notice에만 "예배 중에는 음성으로 읽지 않아요."를 보인다(사용자 결정 B안). 예배 방송의 메시지 노출 방식은 S3 -->
+    <!-- TTS 안내: 금액과 메시지 사이. 예배 방송과 TTS 꺼짐은 후원 입력 중 문구를 표시하지 않는다(planner-1 결정). 예배 방송은 후원 완료 notice에만 "예배 중에는 음성으로 읽지 않아요."를 보인다(사용자 결정 B안). 예배 방송의 메시지 노출 방식은 미확정 -->
     <div class="notice" role="status" aria-live="polite" data-show="tts=below|above|fault"><strong>음성 안내</strong>
       <p data-show="tts=below"><span class="slot">[TTS 최소 후원액]</span> <span class="slot">S1 명칭</span> 이상 후원하면 메시지를 음성으로 읽어 드려요. 지금 금액은 글자로만 표시돼요.</p>
       <p data-show="tts=above">메시지를 음성으로 읽어 드려요.</p>
@@ -206,7 +206,7 @@
       <strong>후원을 보내지 못했어요</strong><p>잠시 후 다시 시도해 주세요. 같은 후원이 두 번 처리되지는 않아요.</p>
     </div>
 
-    <!-- 환불 불가 고지: 문구는 S2 확정 전 임시 -->
+    <!-- 환불 불가 고지: 문구는 확정 전 임시 -->
     <p class="small muted"><span class="slot">S2 환불 안내 문구</span> <a class="tap-link" href="refund-request.html">환불 신청</a></p>
 
     <button class="btn primary block" data-show="ds=normal|nobalance|filtered|error"><span class="slot">V4 금액</span>&nbsp;<span class="slot">S1 명칭</span>&nbsp;후원하기</button>

@@ -59,7 +59,7 @@
   var b = document.body, q = new URLSearchParams(location.search);
   var H = document.getElementById('site-header');
   var FILE = location.pathname.split('/').pop() || 'main.html';
-  // 햄버거 드로어(NAV-DESIGN 5절): 모바일은 왼쪽 서랍, 768+는 헤더 아래 오른쪽 패널. 같은 <dialog id="drawer">를 쓴다.
+  // 햄버거 드로어(설계 문서 참조): 모바일은 왼쪽 서랍, 768+는 헤더 아래 오른쪽 패널. 같은 <dialog id="drawer">를 쓴다.
   var DR = [['보관', [['즐겨찾기', 'star', 'favorites.html']]], ['도움', [['내 신고', 'flag', 'reports.html'], ['문의하기', 'mail', 'inquiry.html']]]];
   function buildDrawer() {
     var d = document.createElement('dialog'); d.id = 'drawer'; d.className = 'drawer'; d.setAttribute('aria-label', '전체 메뉴');
@@ -189,7 +189,7 @@
   window.mockRender = render;
 })();
 
-// 전체화면 보기(목업): 영상 영역을 Fullscreen API로 확대한다. 실제 앱·웹뷰 동작은 작업 9-2에서 기기별로 검증 필요(iOS는 요소 전체화면 미지원).
+// 전체화면 보기(목업): 영상 영역을 Fullscreen API로 확대한다. 실제 앱·웹뷰 동작은 앱 단계에서 기기별로 검증 필요(iOS는 요소 전체화면 미지원).
 document.addEventListener('click', function (e) {
   var b = e.target.closest('[data-fs]'); if (!b) return;
   var box = b.closest('[data-fs-box]') || b.closest('.stage, .pstage'); if (!box) return;
