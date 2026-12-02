@@ -54,8 +54,6 @@
   --nick-3:#B4530B;
   --nick-4:#C0392B;
   --nick-5:#4B6584;
-  --don-bg:#F7ECD0;
-  --don-line:#B9923A;
   --don-name:#7A5818;
   --live: #C4262B;
   --on-live: #FFFFFF;
@@ -114,8 +112,6 @@
     --nick-3:#FFA65C;
     --nick-4:#FF9180;
     --nick-5:#A9BCD6;
-    --don-bg:#272238;
-    --don-line:#8A7040;
     --don-name:#E9CD94;
     --live: #FF6B63;
     --on-live: #1A0805;
@@ -171,8 +167,6 @@
   --nick-3:#FFA65C;
   --nick-4:#FF9180;
   --nick-5:#A9BCD6;
-  --don-bg:#272238;
-  --don-line:#8A7040;
   --don-name:#E9CD94;
   --live: #FF6B63;
   --on-live: #1A0805;
@@ -500,7 +494,9 @@ table.mem tr.sub td { border-top: 0; padding-top: 0; }
 .lc-msg .tag { margin: 0 4px 0 0; font-size: .75rem; vertical-align: 1px; } .lc-msg .tag.me { color: var(--muted); font-weight: 400; } .lc-msg .lc-body { margin-right: 6px; }
 .lc-row.dim .lc-msg > :not(.mark) { opacity: .55; } /* 관리 정보 라벨은 흐리게 하지 않는다 */
 .lc-row .btn.mm { width: var(--tap); min-height: var(--tap); color: var(--text); font-size: 1.4rem; }
-.lc-row.don .nm { color: var(--don-name); }
+.lc-row.don .nm { color: var(--strong); }
+li.lc-row.don { background: var(--s2); border-radius: 12px; padding: 8px 4px 8px 12px; margin: 6px 0; }
+.tag.dn { background: none; border: 0; padding: 0; color: var(--warn); font-weight: 600; }
 /* PC 채팅 목록은 자체 스크롤(새 채팅 띠가 목록 바닥 기준으로 뜬다) */
 #chat-list { max-height: min(60vh, 560px); overflow-y: auto; overscroll-behavior: contain; }
 /* 새 채팅 띠(사용자 시청 화면 .newbar와 같은 모양). 높이 0 감싸개라 레이아웃을 밀지 않는다. 개수는 1개부터, 99+까지 */
@@ -814,8 +810,7 @@ body[data-bar="off"] .mockbar { display: none; } /* 캡처용: ?bar=off */
   .mv-wrap { position: relative; }
   .mv-scroll { overflow-y: auto; overscroll-behavior: contain; height: calc(var(--lcf, 400px) - env(safe-area-inset-bottom)); min-height: 240px; padding: 4px 4px env(safe-area-inset-bottom); margin: 0 -4px; } /* --lcf: 화면 높이에서 위쪽 요소·하단 탭을 뺀 값(JS가 계산) */
   .mv-list { list-style: none; margin: 0; padding: 0; }
-  .mv-list li.don { background: var(--don-bg); border: 1px solid var(--don-line); border-radius: var(--radius); padding: 8px 4px 8px 12px; margin: 6px 0; }
-  .tag.dn { background: none; border: 1px solid var(--don-line); color: var(--don-name); }
+  .mv-list li.don { background: var(--s2); border-radius: 12px; padding: 8px 4px 8px 12px; margin: 6px 0; }
   .mv-list .btn.ck { width: auto; min-width: var(--tap); }
   .mv-list .btn.ck { padding: 0 14px; color: var(--info); font-weight: 700; }
   .mv-list .ck-done { min-height: var(--tap); padding: 0 14px; display: inline-flex; align-items: center; font-weight: 700; color: var(--strong); }

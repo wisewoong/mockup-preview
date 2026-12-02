@@ -43,15 +43,27 @@
   .panel .body { padding: 12px 16px; overflow: auto; }
   #p-don { flex: none; max-height: 280px; } #p-don .body { background: transparent; }
   #p-chat { flex: 1; } #p-chat .list { flex: 1; min-height: 160px; }
-  .bubble { background: var(--chat-bubble); border: 0; border-radius: 12px; padding: 10px 14px; color: var(--strong); box-shadow: inset 3px 0 0 var(--chat-gold); }
+  .bubble { background: var(--s2); border: 0; border-radius: 12px; padding: 10px 14px; color: var(--strong); }
   .bubble.has-more { position: relative; padding-right: 32px; }
   .bubble .msg-more { top: -4px; right: -8px; }
-  .bubble .tag.me { color: var(--role-me); background: transparent; padding: 0; margin-left: 6px; font-size: .75rem; }
-  .bubble.hid { box-shadow: none; background: var(--s2); color: var(--muted); }
   .bubble + .bubble { margin-top: 8px; }
-  .bubble .who { font-weight: 700; color: var(--don-name); } .bubble p + p { margin-top: 2px; }
-  .tag.don { color: var(--don-name); background: transparent; padding: 0; font-weight: 600; }
+  .bubble .bh { display: flex; align-items: center; gap: 6px; min-width: 0; font-size: .75rem; }
+  .bubble .who { font-weight: 700; font-size: .9375rem; color: var(--strong); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .bubble .tag.me { color: var(--accent-ink); background: transparent; padding: 0; margin: 0; font-size: .75rem; flex: none; }
+  .bubble .when { margin-left: auto; flex: none; color: var(--muted); font-size: .75rem; }
+  .bubble.has-more .when { margin-right: 24px; }
+  .bubble .bt { margin-top: 2px; font-size: .9375rem; line-height: 1.5; color: var(--strong); overflow-wrap: anywhere; }
+  .bubble.mine { background: var(--accent-bg); }
+  .bubble.fresh { animation: don-new 1.2s ease-out; }
+  @keyframes don-new { from { background: var(--accent-bg); } to { background: var(--s2); } }
+  @media (prefers-reduced-motion: reduce) { .bubble.fresh { animation: none; } }
+  .bubble.speaking { box-shadow: inset 0 0 0 1px var(--accent-ink); }
+  .bubble.speaking .when { color: var(--accent-ink); }
+  .bubble.hid { background: transparent; border: 1px solid var(--line); color: var(--muted); }
+  .bubble.hid p { color: var(--muted); font-size: .9375rem; }
+  .tag.don { color: var(--warn); background: transparent; padding: 0; font-weight: 600; font-size: .75rem; flex: none; }
   .tag.don svg { width: 12px; height: 12px; margin-right: 3px; vertical-align: -1px; }
+  .empty-don { text-align: center; color: var(--muted); padding: 16px 0; } .empty-don p + p { font-size: .8125rem; margin-top: 4px; }
   /* 채팅 한 줄형(SOOP 참고): 닉네임(굵게) 뒤에 본문이 이어지고, 길면 다음 줄로 넘어간다(들여쓰기 없음) */
   .msg { padding: 0; font-size: .9375rem; line-height: 1.5; color: var(--strong); font-weight: 400; } .msg + .msg { margin-top: 8px; }
   .msg .who { display: inline; margin: 0 8px 0 0; color: var(--muted); font-size: inherit; font-weight: 700; line-height: inherit; }
@@ -181,7 +193,7 @@
   .live-grid.is-fs .stage { grid-column: 1; grid-row: 1; width: 100%; height: 100%; aspect-ratio: auto; border-radius: 0; background: #000; }
   .live-grid.is-fs .side { display: flex; grid-column: 2; grid-row: 1; position: static; height: 100%; max-height: none; min-height: 0; margin: 0; padding: 0; background: var(--s1); }
   /* 전체화면 채팅(패널·영상 위 글자)은 테마와 상관없이 어둡다: styles.css 다크 토큰 값을 그대로 다시 선언(새 값 없음, 대비는 contrast.mjs 다크 기준) */
-  .live-grid.is-fs .side { color-scheme: dark; color: var(--text); --bg:#0D1014; --s1:#161A20; --s2:#1F242B; --bg-sub:#1F242B; --line:#2C323A; --edge:#6A6E78; --strong:#F4F5F7; --text:#DFE1E6; --muted:#A0A4AD; --accent:#2EE6E0; --accent-bg:#09393F; --accent-2:#4CB8FF; --accent-bg-2:#0E2D50; --accent-ink:#2EE6E0; --accent-hi:#2EE6E0; --accent-hi-2:#5AB0FF; --grad-accent:linear-gradient(135deg,#2EE6E0,#4CB8FF); --grad-accent-bg:linear-gradient(135deg,#09393F,#0E2D50); --grad-vivid:linear-gradient(135deg,#2EE6E0,#5AB0FF); --pri-a:#2EE6E0; --pri-b:#5AB0FF; --pri-a-h:#5CEFEA; --pri-b-h:#7CC2FF; --grad-pri:linear-gradient(135deg,#2EE6E0,#5AB0FF); --grad-pri-h:linear-gradient(135deg,#5CEFEA,#7CC2FF); --glow:rgba(46,230,224,.14); --blue:#2EE6E0; --blue-t:#09393F; --info:#2EE6E0; --info-bg:#08363A; --on-accent:#0E0F12; --pri-bg:#2EE6E0; --pri-fg:#0E0F12; --ok:#5FD39E; --danger:#FF8A80; --danger-bg:#352524; --on-danger:#1A0A0A; --warn:#E8B64C; --warn-bg:#322B1D; --role-admin:#C4A7F5; --role-mgr:#8DB8FF; --role-me:#F49AC6; --chat-gold:#DCBE86; --chat-gold-on:#241A06; --don-name:#E9CD94; --chat-bubble:#2B2618; --nick-0:#6FD98A; --nick-1:#5CD0EA; --nick-2:#C2D65A; --nick-3:#FFA65C; --nick-4:#FF9180; --nick-5:#A9BCD6; }
+  .live-grid.is-fs .side { color-scheme: dark; color: var(--text); --bg:#0D1014; --s1:#161A20; --s2:#1F242B; --bg-sub:#1F242B; --line:#2C323A; --edge:#6A6E78; --strong:#F4F5F7; --text:#DFE1E6; --muted:#A0A4AD; --accent:#2EE6E0; --accent-bg:#09393F; --accent-2:#4CB8FF; --accent-bg-2:#0E2D50; --accent-ink:#2EE6E0; --accent-hi:#2EE6E0; --accent-hi-2:#5AB0FF; --grad-accent:linear-gradient(135deg,#2EE6E0,#4CB8FF); --grad-accent-bg:linear-gradient(135deg,#09393F,#0E2D50); --grad-vivid:linear-gradient(135deg,#2EE6E0,#5AB0FF); --pri-a:#2EE6E0; --pri-b:#5AB0FF; --pri-a-h:#5CEFEA; --pri-b-h:#7CC2FF; --grad-pri:linear-gradient(135deg,#2EE6E0,#5AB0FF); --grad-pri-h:linear-gradient(135deg,#5CEFEA,#7CC2FF); --glow:rgba(46,230,224,.14); --blue:#2EE6E0; --blue-t:#09393F; --info:#2EE6E0; --info-bg:#08363A; --on-accent:#0E0F12; --pri-bg:#2EE6E0; --pri-fg:#0E0F12; --ok:#5FD39E; --danger:#FF8A80; --danger-bg:#352524; --on-danger:#1A0A0A; --warn:#E8B64C; --warn-bg:#322B1D; --role-admin:#C4A7F5; --role-mgr:#8DB8FF; --role-me:#F49AC6; --chat-gold:#DCBE86; --chat-gold-on:#241A06; --don-name:#E9CD94; --nick-0:#6FD98A; --nick-1:#5CD0EA; --nick-2:#C2D65A; --nick-3:#FFA65C; --nick-4:#FF9180; --nick-5:#A9BCD6; }
   .live-grid.is-fs #p-don { display: none; }
   .live-grid.is-fs #p-chat { display: flex; flex: 1; min-height: 0; margin: 0; border: 0; border-radius: 0; }
   .live-grid.is-fs #p-chat .list { min-height: 0; max-height: none; overscroll-behavior: contain; }
@@ -389,17 +401,17 @@
       <!-- 스크린리더: 새 후원 메시지는 아래 숨은 live 영역에만 알린다(⋯ 버튼이 들어간 말풍선 영역 전체를 live로 두지 않음). 목업은 정적이라 내용 없음 -->
       <div class="body">
         <p class="sr" role="status" aria-live="polite" id="don-live"></p>
-        <div data-show="variant=general state=nodon"><p class="muted">아직 후원 메시지가 없어요.</p></div>
+        <div data-show="variant=general state=nodon"><div class="empty-don"><p>아직 후원 메시지가 없어요.</p><p>후원이 들어오면 여기에 나와요.</p></div></div>
         <div data-show="variant=worship"><div class="notice"><span class="slot">S3 후원 메시지 노출 방식</span></div></div>
         <div data-show="variant=general state=normal|chatopen|pastorclosed|sending|sendfail|guest|chatlost|chatblocked|unverified|ttsfault|interrupted|limited|ended|noaccess|suspended|closed">
           <div data-show="dm=normal">
-          <div class="bubble has-more"><p><span class="tag don" data-icon="heart" data-keep>후원</span><span class="who">아침이슬</span><button type="button" class="msg-more" data-icon="more" data-label="아침이슬 후원 메시지 더보기" aria-haspopup="dialog" data-msg-menu data-kind="don" data-nick="아침이슬" data-text="목사님 말씀 덕분에 힘이 났습니다."></button></p><p>목사님 말씀 덕분에 힘이 났습니다.</p></div>
+          <div class="bubble has-more"><p class="bh"><span class="tag don" data-icon="heart" data-keep>후원</span><span class="who">아침이슬</span><span class="when">방금</span><button type="button" class="msg-more" data-icon="more" data-label="아침이슬 후원 메시지 더보기" aria-haspopup="dialog" data-msg-menu data-kind="don" data-nick="아침이슬" data-text="목사님 말씀 덕분에 힘이 났습니다."></button></p><p class="bt">목사님 말씀 덕분에 힘이 났습니다.</p></div>
           </div>
           <div class="bubble hid" data-show="dm=hidden"><p>숨겨진 후원 메시지예요</p></div>
-          <div class="bubble has-more"><p><span class="tag don" data-icon="heart" data-keep>후원</span><span class="who">익명</span><button type="button" class="msg-more" data-icon="more" data-label="익명 후원 메시지 더보기" aria-haspopup="dialog" data-msg-menu data-kind="don" data-nick="익명" data-text="오늘도 감사합니다."></button></p><p>오늘도 감사합니다.</p></div>
-          <div class="bubble has-more"><p><span class="tag don" data-icon="heart" data-keep>후원</span><span class="who">든든한반석</span><button type="button" class="msg-more" data-icon="more" data-label="든든한반석 후원 메시지 더보기" aria-haspopup="dialog" data-msg-menu data-kind="don" data-nick="든든한반석" data-text="수요 모임 기도 부탁드립니다."></button></p><p>수요 모임 기도 부탁드립니다.</p></div>
-          <div class="bubble" data-show="me=viewer state=normal|chatopen|sending|sendfail|ttsfault|limited|ended"><p><span class="tag don" data-icon="heart" data-keep>후원</span><span class="who">새벽별</span><span class="tag me">나</span></p><p>주일에 뵙겠습니다.</p></div>
-          <div class="bubble" data-show="me=viewer state=normal|chatopen|sending|sendfail|ttsfault|limited|ended"><p><span class="tag don" data-icon="heart" data-keep>후원</span><span class="who">익명</span><span class="tag me">익명 · 나</span></p><p>늘 응원합니다.</p></div>
+          <div class="bubble has-more"><p class="bh"><span class="tag don" data-icon="heart" data-keep>후원</span><span class="who">익명</span><span class="when">1분 전</span><button type="button" class="msg-more" data-icon="more" data-label="익명 후원 메시지 더보기" aria-haspopup="dialog" data-msg-menu data-kind="don" data-nick="익명" data-text="오늘도 감사합니다."></button></p><p class="bt">오늘도 감사합니다.</p></div>
+          <div class="bubble has-more"><p class="bh"><span class="tag don" data-icon="heart" data-keep>후원</span><span class="who">든든한반석</span><span class="when">3분 전</span><button type="button" class="msg-more" data-icon="more" data-label="든든한반석 후원 메시지 더보기" aria-haspopup="dialog" data-msg-menu data-kind="don" data-nick="든든한반석" data-text="수요 모임 기도 부탁드립니다."></button></p><p class="bt">수요 모임 기도 부탁드립니다.</p></div>
+          <div data-show="me=viewer state=normal|chatopen|sending|sendfail|ttsfault|limited|ended" class="bubble mine"><p class="bh"><span class="tag don" data-icon="heart" data-keep>후원</span><span class="who">새벽별</span><span class="tag me">나</span><span class="when">5분 전</span></p><p class="bt">주일에 뵙겠습니다.</p></div>
+          <div data-show="me=viewer state=normal|chatopen|sending|sendfail|ttsfault|limited|ended" class="bubble mine"><p class="bh"><span class="tag don" data-icon="heart" data-keep>후원</span><span class="who">익명</span><span class="tag me">익명 · 나</span><span class="when">8분 전</span></p><p class="bt">늘 응원합니다.</p></div>
         </div>
       </div>
     </section>
