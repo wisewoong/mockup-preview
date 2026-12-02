@@ -145,7 +145,7 @@
     if (mode === 'error') return '<div class="fail" role="alert"><p class="small">방송국 목록을 불러오지 못했어요</p><button class="btn flush" type="button" data-rail-retry>다시 시도</button></div>';
     var s = ST[mode];
     return '<div class="rail-head"><h2 id="rail-h">' + s[0] + '</h2><a href="' + s[1] + '" aria-label="' + s[0] + ' 전체보기">전체보기</a></div><ul aria-labelledby="rail-h">' + s[2].map(function (x) {
-      return '<li><a class="st" href="channel.html"><img src="https://randomuser.me/api/portraits/' + x[2] + '.jpg" alt="" loading="lazy"><span class="n"><b>' + x[0] + '</b><small>' + x[1] + '</small></span>' +
+      return '<li><a class="st" href="channel.html"><img src="../portraits/' + x[2] + '.jpg" alt="" loading="lazy"><span class="n"><b>' + x[0] + '</b><small>' + x[1] + '</small></span>' +
         (x[3] ? '<span class="lv"><span class="badge">LIVE</span><small><span class="sr">시청 </span>' + x[3].toLocaleString('ko-KR') + '명</small></span>' : '') + '</a></li>';
     }).join('') + '</ul>';
   }

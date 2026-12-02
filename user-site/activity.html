@@ -108,7 +108,7 @@ function drawVisits() {
   document.getElementById('l-visit').innerHTML = vis.map(function (v) {
     var x = '<button class="btn ib" data-del data-vid="' + v.id + '" data-icon="x" data-label="' + (v.gone ? '볼 수 없는 방송국' : v.n) + ' 기록에서 지우기">지우기</button>';
     if (v.gone) return '<li class="item gone"><div class="t"><strong>지금은 볼 수 없는 방송국이에요</strong><div class="m">마지막 방문 ' + v.d + '</div></div>' + x + '</li>';
-    return '<li class="item"><img class="av" src="https://randomuser.me/api/portraits/' + v.a + '.jpg" alt=""><div class="t"><a href="channel.html"><strong>' + v.n + ' ' + v.p + '</strong></a><div class="m">' +
+    return '<li class="item"><img class="av" src="../portraits/' + v.a + '.jpg" alt=""><div class="t"><a href="channel.html"><strong>' + v.n + ' ' + v.p + '</strong></a><div class="m">' +
       (v.c ? '<span class="vbadge" aria-label="인증 목회자, 운영사 확인">' + SH + '인증 목회자</span>' : '') +
       (v.live ? '<span class="badge"><i class="dot" aria-hidden="true"></i><span aria-hidden="true">LIVE</span><span class="sr">라이브</span></span>' : '') +
       (v.sub ? '<span class="badge plain">구독 중</span>' : '') + '</div><div class="m">마지막 방문 ' + v.d + '</div></div>' + x + '</li>';
