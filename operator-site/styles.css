@@ -37,9 +37,9 @@
   --danger:#B3261E;
   --danger-bg:#F8EBEB;
   --on-danger:#FFFFFF;
-  --cert:var(--strong);
-  --cert-bg:var(--s2);
-  --cert-line:var(--line);
+  --cert:var(--accent-ink);
+  --cert-bg:var(--accent-bg);
+  --cert-line:transparent;
   --info:#00777F;
   --info-bg:#E0F7F8;
   --wip:#1D4ED8;
