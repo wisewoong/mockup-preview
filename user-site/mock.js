@@ -145,7 +145,7 @@
     if (mode === 'error') return '<div class="fail" role="alert"><p class="small">방송국 목록을 불러오지 못했어요</p><button class="btn flush" type="button" data-rail-retry>다시 시도</button></div>';
     var s = ST[mode];
     return '<div class="rail-head"><h2 id="rail-h">' + s[0] + '</h2><a href="' + s[1] + '" aria-label="' + s[0] + ' 전체보기">전체보기</a></div><ul aria-labelledby="rail-h">' + s[2].map(function (x) {
-      return '<li><a class="st" href="channel.html"><img src="../portraits/' + x[2] + '.jpg" alt="" loading="lazy"><span class="n"><b>' + x[0] + '</b><small>' + x[1] + '</small></span>' +
+      return '<li><a class="st" href="channel.html"><img src="https://randomuser.me/api/portraits/' + x[2] + '.jpg" alt="" loading="lazy"><span class="n"><b>' + x[0] + '</b><small>' + x[1] + '</small></span>' +
         (x[3] ? '<span class="lv"><span class="badge">LIVE</span><small><span class="sr">시청 </span>' + x[3].toLocaleString('ko-KR') + '명</small></span>' : '') + '</a></li>';
     }).join('') + '</ul>';
   }
@@ -344,7 +344,7 @@
       wake();
     });
     g.addEventListener('keydown', wake); g.addEventListener('focusin', wake);
-    new MutationObserver(function () { if (!g.classList.contains('is-fs')) { clearTimeout(idleT); idleT = 0; g.classList.remove('idle'); } else if (!idleT) wake(); }).observe(g, { attributes: true, attributeFilter: ['class'] });
+    new MutationObserver(function () { if (!g.classList.contains('is-fs')) { clearTimeout(idleT); idleT = 0; if (g.classList.contains('idle')) g.classList.remove('idle'); /* remove 는 없어도 변경으로 쳐져 관찰자가 무한 반복한다 */ } else if (!idleT) wake(); }).observe(g, { attributes: true, attributeFilter: ['class'] });
   }
   // 새 메시지 띠(목업): 누르면 맨 아래로(움직임 줄이기 설정이면 즉시), 띠를 숨기고 포커스는 목록으로. 알림(#nb-say)은 띠가 나타날 때 한 번, 숨으면 비운다
   var nb = document.querySelector('[data-newbar]'), say = document.getElementById('nb-say');
