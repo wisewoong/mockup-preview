@@ -814,3 +814,26 @@ main.wrap { max-width: none; }
   body.rail-mini .rail .fail { position: relative; padding: 0; text-align: center; }
   body.rail-mini .rail .fail .btn { min-width: 0; padding: 0; margin: 0; font-size: .75rem; }
 }
+
+/* 알림 팝오버(헤더 종, 2026-12-02): 더보기 드로어와 같은 dialog. 768+는 헤더 아래 오른쪽 패널, 모바일은 위에서 내려오는 전폭 시트 */
+dialog.nfpop { position: fixed; margin: 0; padding: 0; overflow: auto; background: var(--bg); color: var(--text); border: 1px solid var(--line); inset: 0 0 auto 0; width: 100%; max-width: none; max-height: 80dvh; border-radius: 0 0 14px 14px; }
+.nfpop .nf-top { display: flex; justify-content: space-between; align-items: center; padding: 4px 8px 4px 16px; border-bottom: 1px solid var(--line); }
+.nfpop h2 { font-size: 1rem; margin: 0; }
+.nfpop ul { list-style: none; margin: 0; padding: 0; }
+.nfpop li > a { position: relative; display: block; min-height: var(--tap); padding: 12px 16px 12px 32px; color: var(--text); text-decoration: none; }
+.nfpop li > a:hover { background: var(--bg-sub); }
+.nfpop li > a + a, .nfpop li + li { border-top: 1px solid var(--line); }
+.nfpop .t { display: block; color: var(--strong); }
+.nfpop .unread .t { font-weight: 700; }
+.nfpop .unread::before { content: ""; position: absolute; left: 14px; top: 20px; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+.nfpop .muted { display: block; }
+.nfpop .nf-f { display: flex; justify-content: space-between; padding: 4px 8px; border-top: 1px solid var(--line); }
+.nfpop .nf-empty { padding: 24px 16px; margin: 0; }
+@media (min-width: 768px) {
+  dialog.nfpop { inset: 65px max(24px, calc((100vw - 1440px) / 2 + 24px)) auto auto; width: 360px; max-height: calc(100dvh - 80px); border-radius: var(--radius); }
+  dialog.nfpop::backdrop { background: transparent; }
+  .nfpop .nf-top { padding: 12px 16px; }
+  .nfpop .nf-top .btn { display: none; }
+}
+body:has(dialog.nfpop[open]) { overflow: hidden; }
+.nfpop .nf-f .btn { background: none; border-color: transparent; color: var(--text); }

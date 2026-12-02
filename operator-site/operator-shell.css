@@ -277,3 +277,25 @@ a.queue:hover { background: var(--s2); }
   .topbar .wrap, .wrap.op { max-width: none; }
   .op-main { max-width: 1600px; }
 }
+
+/* ===== 색 운용 3안(2026-12-02): 구역 제목 막대·상태 면 알약·요약 숫자 포인트·홈 대표 면 ===== */
+/* 구역 제목(h2) 앞 막대 4px — 페이지 제목(h1)·내비 묶음 제목(.op-nav h2)은 제외 */
+.op-main h2::before, dialog h2::before { content: ""; display: inline-block; width: 4px; height: 1em; border-radius: 2px; margin-right: 8px; vertical-align: -.125em; background: var(--grad-vivid); }
+.op-main .sr h2::before { content: none; }
+/* 상태 태그: 점 + 글자 + 옅은 면 알약(색만으로 전달하지 않음, 글자 유지) */
+.tag.wait, .tag.wip, .tag.ok, .tag.off, .tag.bad { padding: 2px 10px; border-radius: 999px; font-size: .8125rem; }
+.tag.wait { background: var(--warn-bg); }
+.tag.wip { background: var(--wip-bg); }
+.tag.ok { background: var(--bg-sub); }
+.tag.off { background: var(--bg-sub); }
+.tag.bad { background: var(--danger-bg); }
+/* 쓸 수 있는 링크·요약 숫자는 포인트색 */
+.q-n, .stat .v, .cur .v { color: var(--accent); }
+.go, .queue .go { color: var(--accent); }
+.go:hover { color: var(--accent-ink); }
+/* 홈 대표 면: 작업 대기열 구역 한 곳만 옅은 포인트 면 */
+#sec-q { background: var(--grad-accent-bg); border-radius: var(--r); padding: 16px 20px; }
+#sec-q .queue:hover, #sec-q a.queue:hover { background: transparent; }
+#sec-q .chips { border-bottom-color: transparent; }
+#sec-q .muted, #sec-q .q-n small { color: var(--text); }
+#sec-q .q-n, #sec-q .go, #sec-q .queue .go { color: var(--accent-ink); }

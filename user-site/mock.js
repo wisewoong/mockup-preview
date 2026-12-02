@@ -89,6 +89,25 @@
     drOpener = btn.id; drawerPaint(); setExp(false); btn.setAttribute('aria-expanded', 'true'); drawer.showModal();
     if (mq.matches) { var f = drawer.querySelector('a[href]:not([hidden])'); if (f) f.focus(); } else drawer.querySelector('[data-dr-close]').focus();
   }
+  // 알림 팝오버(헤더 종): 더보기 드로어와 같은 dialog 방식. 768+는 헤더 아래 오른쪽 패널, 모바일은 위에서 내려오는 전폭 시트. 앱은 App.vue 의 #nfpop
+  var NF = [['unread', '새벽빛교회가 라이브를 시작했어요', '수요 찬양의 밤', '5분 전', 'live.html?variant=general'], ['unread', '곧 시작해요', '청년부 모임 나눔 · 오늘 저녁 8시', '1시간 전', 'live.html?variant=general'], ['unread', '새 다시보기가 올라왔어요', '로마서 8장 강해 12회', '어제', 'videos.html?v=detail'], ['', '은혜교회 공지', '이번 주일 예배는 오전 11시에 시작해요', '어제', 'channel.html?tab=notice&id=n1'], ['', '말씀ON 운영 공지가 올라왔어요', '', '2일 전', 'help.html?t=notice']];
+  var nf = null, nfOpener = null;
+  function openNf(btn) {
+    if (!nf) {
+      nf = document.createElement('dialog'); nf.id = 'nfpop'; nf.className = 'nfpop'; nf.setAttribute('aria-labelledby', 'nf-h');
+      nf.innerHTML = '<div class="nf-top"><h2 id="nf-h">알림</h2><button class="btn ib" type="button" data-icon="x" data-label="알림 닫기" data-nf-close>닫기</button></div><ul>' + NF.map(function (r) {
+        return '<li><a href="' + r[4] + '"' + (r[0] ? ' class="unread"' : '') + '>' + (r[0] ? '<span class="sr">안 읽음, </span>' : '') + '<span class="t">' + r[1] + '</span>' + (r[2] ? '<span class="muted small">' + r[2] + '</span>' : '') + '<time class="muted small">' + r[3] + '</time></a></li>';
+      }).join('') + '</ul><div class="nf-f"><button class="btn" type="button" data-nf-read>모두 읽음</button><a class="btn" href="notifications.html">모두 보기</a></div>';
+      document.body.appendChild(nf); if (window.mockIcons) window.mockIcons(nf);
+      nf.querySelector('[data-nf-close]').classList.add('ib');
+      nf.addEventListener('click', function (e) {
+        if (e.target === nf || e.target.closest('[data-nf-close]')) return nf.close();
+        if (e.target.closest('[data-nf-read]')) { nf.querySelectorAll('.unread').forEach(function (a) { a.classList.remove('unread'); var s = a.querySelector('.sr'); if (s) s.remove(); }); var c = document.querySelector('.bellbtn .cnt'); if (c) c.textContent = ''; }
+      });
+      nf.addEventListener('close', function () { if (nfOpener) { nfOpener.setAttribute('aria-expanded', 'false'); nfOpener.focus(); } });
+    }
+    nfOpener = btn; btn.setAttribute('aria-expanded', 'true'); nf.showModal(); nf.querySelector(mq.matches ? 'a[href]' : '[data-nf-close]').focus();
+  }
   function wireDrawer() {
     drawer.addEventListener('click', function (e) {
       if (e.target === drawer || e.target.closest('[data-dr-close]')) return drawer.close();
@@ -191,7 +210,7 @@
       '<a class="brand" href="main.html">말씀ON</a>' +
       '<nav class="nav" aria-label="주 메뉴"><a href="main.html"' + c('live') + '>' + live + '</a><a href="videos.html"' + c('videos') + '>다시보기</a><a href="subscriptions.html"' + c('subs') + '>구독</a><a href="upcoming.html"' + c('up') + '>방송 예정</a></nav>' +
       '<form class="hsearch" role="search" action="search.html"><label class="sr" for="hq">검색</label><span class="hs-box"><button class="hs-go" type="submit" data-icon="search" data-label="검색"></button><input class="input" id="hq" type="search" name="q" autocomplete="off" placeholder="방송·목회자 검색"></span></form>' +
-      '<div class="htools"><a class="btn ib hbtn hide-d srch" href="search.html" data-icon="search" data-label="검색">검색</a><a class="btn ib hbtn bellbtn" href="notifications.html" data-icon="bell" data-label="알림">알림</a>' +
+      '<div class="htools"><a class="btn ib hbtn hide-d srch" href="search.html" data-icon="search" data-label="검색">검색</a><button class="btn ib hbtn bellbtn" type="button" data-icon="bell" data-label="알림" aria-haspopup="dialog" aria-expanded="false" aria-controls="nfpop">알림</button>' +
       '<a class="btn hbtn actbtn" href="activity.html" data-icon="clock" data-label="내 활동" data-keep' + c('act') + '><span class="lbl">내 활동</span></a>' +
       '<a class="btn loginbtn" href="login.html" hidden>로그인</a>' +
       '<a class="btn hbtn hide-m me" href="my.html" data-icon="user" data-label="MY" data-keep' + c('my') + '><span class="lbl">MY</span></a>' +
@@ -206,7 +225,7 @@
     paintMini();
     rt.addEventListener('click', function () { mini = !mini; if (!auto) try { localStorage.setItem(RK, mini ? 'mini' : 'full'); } catch (e) {} paintMini(); });
     H.querySelectorAll('[data-keep]:not(.me)').forEach(function (e) { e.setAttribute('aria-label', e.dataset.label); });
-    H.addEventListener('click', function (e) { var t = e.target.closest('[aria-controls="drawer"]'); if (t) openDrawer(t); });
+    H.addEventListener('click', function (e) { var t = e.target.closest('[aria-controls="drawer"]'); if (t) openDrawer(t); t = e.target.closest('.bellbtn'); if (t) openNf(t); });
     if (!document.body.hasAttribute('data-notabs')) {
       var T = document.createElement('nav'); T.className = 'bottombar'; T.setAttribute('aria-label', '하단 메뉴');
       var home = a === 'live' || a === 'videos' ? ' aria-current="page"' : '';
@@ -255,6 +274,7 @@
   });
   render();
   window.mockRender = render;
+  if (q.get('nf') === 'open') { var bb = document.querySelector('.bellbtn'); if (bb && !bb.hidden) openNf(bb); } // 캡처용: 알림 팝오버를 연 채로 시작
 })();
 
 // 전체화면 보기(목업). 시청 화면(.live-grid)은 클래스 .is-fs 로 화면을 채우고 네이티브 전체화면은 있으면 얹는다(아이폰 Safari는 요소 전체화면 미지원).
