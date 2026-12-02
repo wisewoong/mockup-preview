@@ -6,7 +6,7 @@
 <title>라이브 시작 - 말씀ON 목회자</title>
 <link rel="stylesheet" href="styles.css">
 </head>
-<body data-default="role:owner s:normal sig:before mode:normal dm:dash send:browser k:none cont:0">
+<body data-default="role:owner s:normal sig:before mode:normal dm:dash send:browser k:none cont:0 op:none">
 <!-- 라이브 시작(PC). 사용자 결정 전: 관리자 부분 부여(시작만·키만·TTS만), 송출 중 화면·PC 나란히 보기(다음 묶음). 예배 중 후원 메시지 처리는 임시 설정(방송별 선택) -->
 <header id="site-header" data-active="live"></header>
 
@@ -20,10 +20,14 @@
   </div>
   <div class="group"><b>방송 모드</b><button data-set="mode:normal">일반</button><button data-set="mode:worship">예배</button><b>예배 중 후원 메시지</b><button data-set="dm:dash">대시보드에서만</button><button data-set="dm:chat">채팅에 표시</button><b>송출</b><button data-set="send:browser">브라우저</button><button data-set="send:obs">OBS</button></div>
   <div class="group"><b>스트림 키</b><button data-set="k:none">기본</button><button data-set="k:ok">재발급 성공</button><button data-set="k:fail">재발급 실패</button><button data-set="k:copied">복사 완료</button></div>
+  <div class="group"><b>운영 조치</b><button data-set="op:none">없음</button><button data-set="op:blinded">가려짐</button><button data-set="op:forced">강제 종료</button></div>
   <p class="muted">사용자 결정 전: 관리자 부분 부여(시작만·키만·TTS만), 송출 중 화면·PC 나란히 보기(다음 묶음). 예배 중 후원 메시지 처리는 임시 설정(방송별 선택). 송출 상태는 실제 서버 확인 대신 목업 버튼으로 바꿔요.</p>
 </div></div>
 
 <main class="wrap"><div class="col">
+<!-- 운영 조치 알림: 소유자·관리자·매니저 모두에게. 자동으로 사라지지 않는다. 내부 메모·담당자는 내려오지 않는다 -->
+<div class="notice danger" role="status" data-show="op=blinded"><strong>운영 조치로 시청자에게 영상이 가려졌어요</strong><p>송출은 계속되고 있어요. 시청자는 영상과 채팅을 볼 수 없어요.</p><dl><dt>사유</dt><dd>외부 후원 유도</dd><dt>설명</dt><dd>샘플 설명: 화면에 계좌번호 안내가 노출됐어요.</dd><dt>조치 시각</dt><dd><span class="slot">일시</span></dd></dl><p><a href="sanctions.html?kind=blind-live" data-show="role=owner|adm0|admall">제재 안내 ›</a> <span aria-disabled="true">이의제기 접수는 아직 할 수 없어요</span></p></div>
+<div class="notice danger" role="status" data-show="op=forced"><strong>운영 조치로 방송이 종료됐어요</strong><p>이 방송은 다시 송출할 수 없어요. 녹화본이 있으면 비공개로 남아요. 새 방송은 준비할 수 있어요.</p><dl><dt>사유</dt><dd>외부 후원 유도</dd><dt>설명</dt><dd>샘플 설명: 화면에 계좌번호 안내가 노출됐어요.</dd><dt>조치 시각</dt><dd><span class="slot">일시</span></dd></dl><p><a href="sanctions.html?kind=force" data-show="role=owner|adm0|admall">제재 안내 ›</a> <span aria-disabled="true">이의제기 접수는 아직 할 수 없어요</span></p></div>
 <section data-show="role=mgr"><div class="empty"><p><strong>이 화면은 관리자 이상만 쓸 수 있어요</strong></p><p><a class="btn" href="dashboard.html">대시보드로</a></p></div></section>
 
 <section class="notice" role="alert" data-show="role=adm0"><strong>권한이 없어요</strong><p class="small">라이브 시작과 스트림 키는 소유자가 권한을 주면 쓸 수 있어요.</p><p style="margin-top:8px"><a class="btn lnk" href="dashboard.html">대시보드로 가기</a></p></section>

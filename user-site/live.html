@@ -15,14 +15,29 @@
   .stage .over p + p, .stage .over p + .btn { margin-top: 8px; }
   .stage .cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 6px 12px; background: var(--bg); color: var(--muted); font-size: .85rem; }
   .head { padding-top: 16px; }
-  .head h1 { margin-bottom: 8px; }
-  .chrow { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+  .lh { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 6px 16px; align-items: start; }
+  .lh-av { grid-row: span 2; padding: 4px; }
+  .lh-av img { display: block; width: 48px; height: 48px; border-radius: 50%; object-fit: cover; background: var(--s2); }
+  body[data-stage="ok"] .lh-av img, body[data-stage="interrupted"] .lh-av img { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--live); }
+  .lh-who { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; font-size: .875rem; }
+  .lh h1 { font-size: 1.25rem; font-weight: 700; line-height: 1.4; }
+  .lh-stat { text-align: right; color: var(--muted); font-size: .875rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .lh-stat span span, .lh-stat span strong { display: block; }
+  .lh-stat span span { color: var(--strong); font-weight: 700; }
+  .lh-stat .lh-time { display: inline-block; padding: 0 8px; border-radius: 6px; background: var(--live); color: var(--on-live); }
+  .lh-tags { grid-column: 2 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+  .lh-tags .sub { margin-left: auto; }
+  .qrow { margin-top: 4px; gap: 4px 12px; font-size: .8125rem; }
+  .qrow .help { font-size: .8125rem; }
+  .qrow .label { font-size: .8125rem; }
+  .qrow select.input { font-size: .8125rem; }
+  @media (min-width: 768px) { .qrow select.input { min-height: 32px; padding-top: 0; padding-bottom: 0; } .live-grid:not(.is-fs) { grid-template-rows: auto auto auto 1fr; } }
   .ctrl { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
   .ctrl .grow { flex: 1; min-width: 200px; }
   .info { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--line); }
   .info dl { display: grid; grid-template-columns: 96px 1fr; gap: 6px 12px; margin: 12px 0; }
   .info dt { color: var(--muted); } .info dd { margin: 0; }
-  .side { display: flex; flex-direction: column; gap: 16px; position: sticky; top: 80px; max-height: calc(100dvh - 96px); grid-row: 1 / span 3; grid-column: 2; }
+  .side { display: flex; flex-direction: column; gap: 16px; position: sticky; top: 80px; max-height: calc(100dvh - 96px); grid-row: 1 / span 4; grid-column: 2; }
   .panel { border: 1px solid var(--line); border-radius: var(--radius); display: flex; flex-direction: column; min-height: 0; }
   .panel > h2 { font-size: 1rem; padding: 10px 16px; border-bottom: 1px solid var(--line); }
   .panel .body { padding: 12px 16px; overflow: auto; }
@@ -37,30 +52,63 @@
   .bubble .who { font-weight: 700; color: var(--don-name); } .bubble p + p { margin-top: 2px; }
   .tag.don { color: var(--don-name); background: transparent; padding: 0; font-weight: 600; }
   .tag.don svg { width: 12px; height: 12px; margin-right: 3px; vertical-align: -1px; }
-  .msg { padding: 0; font-size: 1rem; line-height: 1.5; color: var(--strong); font-weight: 400; } .msg + .msg { margin-top: 12px; }
-  .msg .who { display: block; margin-bottom: 2px; color: var(--muted); font-size: .85rem; font-weight: 700; line-height: 1.4; }
+  /* 채팅 한 줄형(SOOP 참고): 닉네임(굵게) 뒤에 본문이 이어지고, 길면 다음 줄로 넘어간다(들여쓰기 없음) */
+  .msg { padding: 0; font-size: .9375rem; line-height: 1.5; color: var(--strong); font-weight: 400; } .msg + .msg { margin-top: 8px; }
+  .msg .who { display: inline; margin: 0 8px 0 0; color: var(--muted); font-size: inherit; font-weight: 700; line-height: inherit; }
+  /* 닉네임 색: 같은 사람은 늘 같은 색(senderKey 해시 % 6, data-nc). 역할 색 규칙이 뒤에 와서 이긴다 */
+  :is(.msg, .newbar)[data-nc="0"] .who { color: var(--nick-0); }   :is(.msg, .newbar)[data-nc="1"] .who { color: var(--nick-1); }   :is(.msg, .newbar)[data-nc="2"] .who { color: var(--nick-2); }
+  :is(.msg, .newbar)[data-nc="3"] .who { color: var(--nick-3); }   :is(.msg, .newbar)[data-nc="4"] .who { color: var(--nick-4); }   :is(.msg, .newbar)[data-nc="5"] .who { color: var(--nick-5); }
   /* 역할 색: me를 먼저 두어 host/admin/mgr이 함께 붙으면 역할 색이 이긴다 */
-  .msg.me .who { color: var(--role-me); } .msg.host .who { color: var(--chat-gold); }
-  .msg.admin .who { color: var(--role-admin); } .msg.mgr .who { color: var(--role-mgr); }
-  .msg .tag { font-size: .75rem; margin: 0 0 0 6px; background: transparent; } .msg .who .muted { margin-left: 6px; font-weight: 400; }
+  :is(.msg, .newbar).me .who { color: var(--role-me); } :is(.msg, .newbar).host .who { color: var(--chat-gold); }
+  :is(.msg, .newbar).admin .who { color: var(--role-admin); } :is(.msg, .newbar).mgr .who { color: var(--role-mgr); }
+  .msg .tag { font-size: .75rem; margin: 0 0 0 4px; vertical-align: 1px; background: transparent; } .msg .who .muted { margin-left: 4px; font-weight: 400; font-size: .8125rem; }
   .msg .tag.host { background: var(--chat-gold); color: var(--chat-gold-on); border-color: var(--chat-gold); }
   .msg .tag.admin, .msg .tag.mgr, .msg .tag.me { padding: 0; }
   .msg .tag.admin { color: var(--role-admin); }
   .msg .tag.mgr { color: var(--role-mgr); }
-  .msg .tag.me { color: var(--role-me); }
+  .msg .tag.me { color: var(--muted); font-weight: 400; font-size: .75rem; } /* "나"는 작고 옅게(닉네임 색 --role-me로 찾는다) */
   .sys { margin: 8px 0; }
-  #p-chat .msg:not(.me) { position: relative; padding-right: 32px; }
-  .msg-more { position: absolute; top: -12px; right: -12px; width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--muted); cursor: pointer; }
+  /* ⋯ 신고: 평소 투명(display:none 아님, Tab 순서·이름 유지), 호버·포커스에 보이고 터치 기기는 늘 옅게 */
+  #p-chat .msg .msg-more { opacity: 0; } #p-chat .msg:is(:hover, :focus-within) .msg-more { opacity: 1; }
+  @media (hover: none) { #p-chat .msg .msg-more { opacity: .7; } }
+  .msg .err { display: flex; align-items: center; gap: 8px; margin-top: 4px; color: var(--danger); font-size: .875rem; }
+  /* 목록은 위에서부터 채운다(줄이 적어도 위가 비지 않게). 바닥 자동 스크롤은 유지. 영상 위 글자만 아래에서부터 */
+  #p-chat .list[role="log"] { display: flex; flex-direction: column; }
+  /* 채팅 카드(SOOP 일반 시청 화면 참고): 머리줄 "채팅" + 닫기(×). 일반 화면에서는 채팅을 숨기지 않으므로 ×는 전체화면 패널에만(사용자 지시 2026-11-30). 목록 여백 12px 16px */
+  #p-chat > .chat-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 56px; padding: 6px 8px 6px 16px; border-bottom: 1px solid var(--line); } #p-chat > .chat-head h2 { padding: 0; border: 0; font-size: 1.0625rem; font-weight: 700; }
+  #p-chat .list { padding: 12px 16px; }
+  .chat-x { width: 44px; height: 44px; flex: none; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--text); cursor: pointer; } .chat-x:hover { background: var(--s2); }
+  .live-grid:not(.is-fs) .chat-x { display: none; }
+  /* 입력칸: 둥근 회색 상자 하나(입력 + 보내기). 포커스 링은 상자에. 라벨은 화면에서만 숨기고(placeholder가 보임) 안내(#chat-h)는 일반 화면에서 보인다 */
+  .composer .r { display: flex; align-items: center; gap: 4px; min-height: 48px; padding: 2px 2px 2px 14px; border-radius: 12px; background: var(--s2); }
+  .composer .r .input { flex: 1; min-height: 44px; padding: 0; border: 0; background: transparent; outline: none; } .composer .r .input::placeholder { color: var(--muted); } .composer .r .input:disabled { color: var(--muted); }
+  .composer .r:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .composer .r .btn { flex: none; width: auto; min-width: 44px; min-height: 44px; gap: 4px; padding: 0 10px; border: 0; background: none; color: var(--accent); } /* 보내기: 상자 안 오른쪽, 일반 화면은 아이콘+글자 */
+  .live-grid.is-fs .composer .snd-t { position: absolute; width: 1px; height: 1px; padding: 0; border: 0; overflow: hidden; clip: rect(0 0 0 0); } .live-grid.is-fs .composer .r .btn { padding: 0; }
+  .composer .label { position: absolute; width: 1px; height: 1px; padding: 0; border: 0; overflow: hidden; clip: rect(0 0 0 0); margin: 0; }
+  .r.guest p { flex: 1; margin: 0; font-size: .9375rem; color: var(--muted); } .r.guest .btn { font-weight: 700; }
+  /* 새 메시지 띠: 목록 바닥 위에 뜬다(높이 0 감싸개라 레이아웃을 밀지 않음). 영상 위 글자에는 없다 */
+  .newbar-w { position: relative; height: 0; }
+  .newbar { position: absolute; left: 12px; right: 12px; bottom: 8px; z-index: 1; display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 10px 0 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--s1); color: var(--text); font: inherit; font-size: .875rem; text-align: left; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,.12); }
+  .newbar[hidden] { display: none; } .newbar:hover { background: var(--s2); } .newbar:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .nb-pre { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .nb-pre .who { margin-right: 6px; font-weight: 700; color: var(--muted); }
+  .nb-n { flex: none; font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; } .newbar svg { flex: none; width: 20px; height: 20px; }
+  .live-grid.is-fs.chat-over .newbar-w { display: none; }
+  #p-chat .msg:not(.me) { position: relative; padding-right: 28px; }
+  .msg-more { position: absolute; top: -10px; right: -10px; width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--muted); cursor: pointer; }
   .msg-more svg { width: 16px; height: 16px; } .msg-more:hover { background: var(--s2); }
   .composer { padding: 12px 16px; border-top: 1px solid var(--line); }
   .composer .r { display: flex; gap: 8px; } .composer .r .input { flex: 1; }
   .tabs-m { display: none; }
   .donate { min-width: 160px; }
   .head .donate-wrap { margin-top: 12px; }
-  body[data-state="noaccess"] .live-grid > :not(.stage), body[data-state="suspended"] .live-grid > :not(.stage), body[data-state="closed"] .live-grid > :not(.stage) { display: none; }
+  body[data-state="noaccess"] .live-grid > :not(.stage), body[data-state="suspended"] .live-grid > :not(.stage), body[data-state="closed"] .live-grid > :not(.stage), body[data-state="blinded"] .live-grid > :not(.stage), body[data-state="forced"] .live-grid > :not(.stage) { display: none; }
   .tabs-m button { flex: 1; }
   @media (max-width: 767px) {
     .live-grid { grid-template-columns: 1fr; padding: 0 0 96px; }
+    .lh { gap: 6px 12px; }
+    .lh-stat { grid-column: 2 / -1; text-align: left; }
+    .lh-stat span span, .lh-stat span strong { display: inline; margin-right: 12px; }
     .wrap.live-wrap { padding: 0; }
     .stage { border-radius: 0; }
     .head, .info, .tabs-m, .panel, .live-grid > .row { margin-left: 16px; margin-right: 16px; }
@@ -78,9 +126,137 @@
   .tabs-m button { min-height: var(--tap); padding: 0 12px; background: none; border: 0; font: inherit; color: var(--muted); cursor: pointer; }
   .tabs-m button[aria-pressed="true"] { color: var(--text); font-weight: 700; box-shadow: inset 0 -3px 0 var(--accent); }
   .tabs-m { border-bottom: 1px solid var(--line); }
-</style>
+  /* ===== 모바일 시청(ux-color 지시 1/2·2/2). 순서가 우선순위다: 세로 → 가로 → 전체화면(.is-fs). :where(body)는 우선순위를 앱(user-live.css)과 맞춘다 ===== */
+  @media (max-width: 767px) and (orientation: portrait) {
+    /* 영상 고정 + 아래 채팅이 남은 높이 전부. --tbh(상단 바)·--vvh(보이는 높이)는 mock.js */
+    :where(body):is([data-stage="ok"], [data-stage="interrupted"], [data-stage="ended"]) .live-grid { position: fixed; left: 0; right: 0; top: var(--tbh, 57px); height: calc(var(--vvh, 100dvh) - var(--tbh, 57px)); z-index: 4; display: flex; flex-direction: column; align-items: stretch; padding: 0; background: var(--bg); }
+    :where(body):is([data-stage="ok"], [data-stage="interrupted"], [data-stage="ended"]) .live-grid > * { margin: 0; flex: none; }
+    :where(body):is([data-stage="ok"], [data-stage="interrupted"], [data-stage="ended"]) .live-grid .stage { order: 1; width: 100%; }
+    :where(body):is([data-stage="ok"], [data-stage="interrupted"], [data-stage="ended"]) .live-grid .head { order: 2; }
+    :where(body):is([data-stage="ok"], [data-stage="interrupted"], [data-stage="ended"]) .live-grid .tabs-m { order: 3; }
+    :where(body):is([data-stage="ok"], [data-stage="interrupted"], [data-stage="ended"]) .live-grid :is(#p-chat, #p-don) { order: 4; flex: 1; min-height: 0; max-height: none; margin: 0; border: 0; border-radius: 0; }
+    :where(body):is([data-stage="ok"], [data-stage="interrupted"], [data-stage="ended"]) .live-grid :is(#p-chat, #p-don) .body { flex: 1; min-height: 0; max-height: none; overscroll-behavior: contain; }
+    :where(body):is([data-stage="ok"], [data-stage="interrupted"], [data-stage="ended"]) .live-grid :is(.panel > h2, #p-chat > .chat-head) { position: absolute; width: 1px; height: 1px; padding: 0; border: 0; overflow: hidden; clip: rect(0 0 0 0); }
+    .live-grid .chat-x { display: none; }
+    /* 채팅·후원 탭: 방송 정보 줄 압축(방송국·제목 한 줄, 구독 버튼만) */
+    :where(body):is([data-stage="ok"], [data-stage="interrupted"], [data-stage="ended"]):not([data-tab="info"]) .live-grid .head { padding: 8px 12px; }
+    :where(body):is([data-stage="ok"], [data-stage="interrupted"], [data-stage="ended"]):not([data-tab="info"]) .live-grid .lh { gap: 0 12px; }
+    :where(body):is([data-stage="ok"], [data-stage="interrupted"], [data-stage="ended"]):not([data-tab="info"]) .live-grid .lh-av img { width: 36px; height: 36px; }
+    :where(body):is([data-stage="ok"], [data-stage="interrupted"], [data-stage="ended"]):not([data-tab="info"]) .live-grid .lh-txt { min-width: 0; }
+    :where(body):is([data-stage="ok"], [data-stage="interrupted"], [data-stage="ended"]):not([data-tab="info"]) .live-grid :is(.lh-who, .lh h1) { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    :where(body):is([data-stage="ok"], [data-stage="interrupted"], [data-stage="ended"]):not([data-tab="info"]) .live-grid .lh h1 { font-size: .95rem; }
+    :where(body):is([data-stage="ok"], [data-stage="interrupted"], [data-stage="ended"]):not([data-tab="info"]) .live-grid .lh-stat { grid-column: 2; white-space: nowrap; overflow: hidden; }
+    :where(body):is([data-stage="ok"], [data-stage="interrupted"], [data-stage="ended"]):not([data-tab="info"]) .live-grid .lh-tags { grid-column: 3; grid-row: 1 / span 2; align-self: center; }
+    :where(body):is([data-stage="ok"], [data-stage="interrupted"], [data-stage="ended"]):not([data-tab="info"]) .live-grid .lh-tags > :not(.btn):not(.own) { display: none; }
+    :where(body):is([data-stage="ok"], [data-stage="interrupted"], [data-stage="ended"]):not([data-tab="info"]) .live-grid :is(.ctrl, .donate-wrap, .qrow, .info) { display: none; }
+    /* 정보 탭: 영상은 위에 붙고 아래가 스크롤 */
+    :where(body):is([data-stage="ok"], [data-stage="interrupted"], [data-stage="ended"])[data-tab="info"] .live-grid { overflow-y: auto; }
+    :where(body):is([data-stage="ok"], [data-stage="interrupted"], [data-stage="ended"])[data-tab="info"] .live-grid .stage { position: sticky; top: 0; z-index: 3; }
+    :where(body):is([data-stage="ok"], [data-stage="interrupted"], [data-stage="ended"])[data-tab="info"] .live-grid .tabs-m { order: 2; }
+    :where(body):is([data-stage="ok"], [data-stage="interrupted"], [data-stage="ended"])[data-tab="info"] .live-grid .head { order: 3; padding: 12px 16px 0; }
+    :where(body):is([data-stage="ok"], [data-stage="interrupted"], [data-stage="ended"])[data-tab="info"] .live-grid .info { order: 4; margin: 24px 16px 0; }
+    :where(body):is([data-stage="ok"], [data-stage="interrupted"], [data-stage="ended"])[data-tab="info"] .live-grid .qrow { order: 5; padding: 12px 16px 24px; }
+    /* 하단 고정을 푼다(입력창과 겹침). 후원이 열리면 입력창 옆 버튼이 필요하다 */
+    :where(body):is([data-stage="ok"], [data-stage="interrupted"], [data-stage="ended"]) .live-grid .donate-wrap { position: static; padding: 0; border: 0; }
+    /* 키보드가 올라온 동안: 영상 + 목록 + 입력만 */
+    :where(body):is([data-stage="ok"], [data-stage="interrupted"], [data-stage="ended"]) .live-grid.kb:not(.is-fs) { top: var(--vvt, 0px); height: var(--vvh, 100dvh); z-index: 20; }
+    :where(body):is([data-stage="ok"], [data-stage="interrupted"], [data-stage="ended"]) .live-grid.kb:not(.is-fs) :is(.head, .tabs-m) { display: none; }
+  }
+  /* 가로 폰: 전체화면이 아니어도 영상 + 옆 채팅(제목·구독·정보 탭은 세로에서 본다) */
+  @media (orientation: landscape) and (max-height: 500px) {
+    :where(body):is([data-stage="ok"], [data-stage="interrupted"], [data-stage="ended"]) .live-grid:not(.is-fs) { position: fixed; left: 0; right: 0; top: var(--tbh, 57px); height: calc(var(--vvh, 100dvh) - var(--tbh, 57px)); z-index: 4; display: grid; align-items: stretch; gap: 0; margin: 0; padding: 0; grid-template-columns: minmax(0, 1fr) clamp(240px, 36%, 360px); grid-template-rows: minmax(0, 1fr); background: var(--bg); }
+    :where(body):is([data-stage="ok"], [data-stage="interrupted"], [data-stage="ended"]) .live-grid:not(.is-fs) > :not(.stage):not(.side) { display: none; }
+    :where(body):is([data-stage="ok"], [data-stage="interrupted"], [data-stage="ended"]) .live-grid:not(.is-fs) .stage { grid-column: 1; grid-row: 1; width: 100%; height: 100%; aspect-ratio: auto; border-radius: 0; }
+    :where(body):is([data-stage="ok"], [data-stage="interrupted"], [data-stage="ended"]) .live-grid:not(.is-fs) .side { display: flex; grid-column: 2; grid-row: 1; position: static; height: 100%; max-height: none; min-height: 0; margin: 0; padding: 0; background: var(--bg); }
+    :where(body):is([data-stage="ok"], [data-stage="interrupted"], [data-stage="ended"]) .live-grid:not(.is-fs) #p-don { display: none; }
+    :where(body):is([data-stage="ok"], [data-stage="interrupted"], [data-stage="ended"]) .live-grid:not(.is-fs) #p-chat { display: flex; flex: 1; min-height: 0; margin: 0; border: 0; border-radius: 0; }
+    :where(body):is([data-stage="ok"], [data-stage="interrupted"], [data-stage="ended"]) .live-grid:not(.is-fs) #p-chat .list { min-height: 0; max-height: none; overscroll-behavior: contain; }
+    :where(body):is([data-stage="ok"], [data-stage="interrupted"], [data-stage="ended"]) .live-grid.kb:not(.is-fs) { top: var(--vvt, 0px); height: var(--vvh, 100dvh); z-index: 20; }
+  }
+  /* 재생 영상이 없는 상태에는 전체화면·채팅 접기 버튼을 숨긴다. 전체화면 중에는 나가는 버튼을 남긴다 */
+  body:not([data-stage="ok"]):not([data-stage="interrupted"]) .live-grid:not(.is-fs) .fsbtn { display: none; }
+  /* 전체화면: 모양은 .is-fs 하나(네이티브 전체화면이 있든 없든 같다) */
+  .live-grid.is-fs { position: fixed; left: 0; right: 0; top: var(--vvt, 0px); height: var(--vvh, 100dvh); z-index: 100; display: grid; gap: 0; margin: 0; box-sizing: border-box; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); align-items: stretch; background: #000; overflow: hidden; grid-template-columns: minmax(0, 1fr) clamp(320px, 26%, 440px); grid-template-rows: minmax(0, 1fr); }
+  .live-grid.is-fs > :not(.stage):not(.side) { display: none; }
+  .live-grid.is-fs .stage { grid-column: 1; grid-row: 1; width: 100%; height: 100%; aspect-ratio: auto; border-radius: 0; background: #000; }
+  .live-grid.is-fs .side { display: flex; grid-column: 2; grid-row: 1; position: static; height: 100%; max-height: none; min-height: 0; margin: 0; padding: 0; background: var(--s1); }
+  /* 전체화면 채팅(패널·영상 위 글자)은 테마와 상관없이 어둡다: styles.css 다크 토큰 값을 그대로 다시 선언(새 값 없음, 대비는 contrast.mjs 다크 기준) */
+  .live-grid.is-fs .side { color-scheme: dark; color: var(--text); --bg:#0D1014; --s1:#161A20; --s2:#1F242B; --bg-sub:#1F242B; --line:#2C323A; --edge:#6A6E78; --strong:#F4F5F7; --text:#DFE1E6; --muted:#A0A4AD; --accent:#2EE6E0; --accent-bg:#09393F; --accent-2:#4CB8FF; --accent-bg-2:#0E2D50; --accent-ink:#2EE6E0; --accent-hi:#2EE6E0; --accent-hi-2:#5AB0FF; --grad-accent:linear-gradient(135deg,#2EE6E0,#4CB8FF); --grad-accent-bg:linear-gradient(135deg,#09393F,#0E2D50); --grad-vivid:linear-gradient(135deg,#2EE6E0,#5AB0FF); --pri-a:#2EE6E0; --pri-b:#5AB0FF; --pri-a-h:#5CEFEA; --pri-b-h:#7CC2FF; --grad-pri:linear-gradient(135deg,#2EE6E0,#5AB0FF); --grad-pri-h:linear-gradient(135deg,#5CEFEA,#7CC2FF); --glow:rgba(46,230,224,.14); --blue:#2EE6E0; --blue-t:#09393F; --info:#2EE6E0; --info-bg:#08363A; --on-accent:#0E0F12; --pri-bg:#2EE6E0; --pri-fg:#0E0F12; --ok:#5FD39E; --danger:#FF8A80; --danger-bg:#352524; --on-danger:#1A0A0A; --warn:#E8B64C; --warn-bg:#322B1D; --role-admin:#C4A7F5; --role-mgr:#8DB8FF; --role-me:#F49AC6; --chat-gold:#DCBE86; --chat-gold-on:#241A06; --don-name:#E9CD94; --chat-bubble:#2B2618; --nick-0:#6FD98A; --nick-1:#5CD0EA; --nick-2:#C2D65A; --nick-3:#FFA65C; --nick-4:#FF9180; --nick-5:#A9BCD6; }
+  .live-grid.is-fs #p-don { display: none; }
+  .live-grid.is-fs #p-chat { display: flex; flex: 1; min-height: 0; margin: 0; border: 0; border-radius: 0; }
+  .live-grid.is-fs #p-chat .list { min-height: 0; max-height: none; overscroll-behavior: contain; }
+  .live-grid.is-fs.chat-off { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
+  .live-grid.is-fs.chat-off .side { display: none; }
+  @media (orientation: portrait) and (max-width: 767px) {
+    .live-grid.is-fs { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+    .live-grid.is-fs .stage { height: auto; aspect-ratio: 16 / 9; }
+    .live-grid.is-fs .side { grid-column: 1; grid-row: 2; }
+    .live-grid.is-fs.chat-off { grid-template-rows: minmax(0, 1fr); }
+    .live-grid.is-fs.chat-off .stage { height: 100%; aspect-ratio: auto; }
+  }
+  @media (orientation: landscape) and (max-height: 500px) { .live-grid.is-fs { grid-template-columns: minmax(0, 1fr) clamp(240px, 34%, 300px); } }
+  /* 입력창 압축: 라벨·개인정보 안내는 화면에서만 숨긴다(연결 유지). 세로·가로 폰·전체화면 */
+  .live-grid.is-fs #p-chat > .chat-head { padding: 8px 8px 8px 16px; border-bottom: 0; } .live-grid.is-fs #p-chat > .chat-head h2 { font-size: 1.0625rem; font-weight: 700; color: var(--strong); }
+  .live-grid.is-fs #p-chat .list { padding: 4px 16px 8px; } .live-grid.is-fs #p-chat .list > .chat-wait { margin: auto 0; text-align: center; }
+  .live-grid.is-fs :is(.composer .label, #chat-h) { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip: rect(0 0 0 0); }
+  @media (max-width: 767px) and (orientation: portrait), (orientation: landscape) and (max-height: 500px) {
+    :where(body):is([data-stage="ok"], [data-stage="interrupted"], [data-stage="ended"]) .live-grid .composer { padding: 8px 12px; }
+    :where(body):is([data-stage="ok"], [data-stage="interrupted"], [data-stage="ended"]) .live-grid :is(.composer .label, #chat-h) { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip: rect(0 0 0 0); }
+    .live-grid .composer .input { font-size: max(16px, 1em); }
+  }
+  /* 채팅 보기 방식 버튼(전체화면만: 영상 위 글자 → 나란히 → 숨김): 숨김일 때 옅게 */
+  .live-grid.chat-off .chatbtn { background: rgba(0,0,0,.35); }
+  /* ===== 전체화면 품질 보정(SOOP 전체화면 참고, ux-soop 최종본 2/3). 영상 위 고정색은 영상 전용 예외(검정 .75 받침 = 흰 영상 위 #404040, contrast.mjs) ===== */
+  /* 위 방송 정보 줄(읽기 전용): 프로필·방송국·인증·제목·시청 수·방송 시간. 일반 화면의 .head는 전체화면에서 숨으므로 중복 낭독 없음 */
+  .fs-top { display: none; }
+  .live-grid.is-fs .fs-top { position: absolute; z-index: 2; top: 0; left: 0; right: 0; display: flex; gap: 14px; align-items: center; padding: calc(env(safe-area-inset-top) + 20px) 24px 36px; background: linear-gradient(to bottom, rgba(0,0,0,.75) 70%, rgba(0,0,0,0)); color: #F4F5F7; text-shadow: 0 1px 2px #000; }
+  .fs-top .lh-av { flex: none; padding: 0; } .fs-top .lh-av :is(img, .ini) { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; object-fit: cover; box-shadow: none; text-shadow: none; }
+  :where(body):is([data-stage="ok"], [data-stage="interrupted"]) .live-grid .fs-top .lh-av :is(img, .ini) { box-shadow: 0 0 0 2px #000, 0 0 0 4px var(--live); }
+  .fs-tx { min-width: 0; } .fs-who { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; margin: 0; font-size: .9375rem; font-weight: 600; } .fs-who strong { color: #F4F5F7; } .fs-who .vbadge { text-shadow: none; }
+  .fs-title { margin: 2px 0 0; font-size: 1.375rem; font-weight: 700; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .fs-stat { margin: 6px 0 0; display: flex; gap: 8px; align-items: center; font-size: .875rem; color: #C9CCD3; font-variant-numeric: tabular-nums; } .fs-stat .lh-time { display: inline-block; padding: 0 8px; border-radius: 6px; background: var(--live); color: var(--on-live); text-shadow: none; }
+  @media (min-width: 1600px) { .fs-title { font-size: 1.5rem; } }
+  @media (orientation: landscape) and (max-height: 500px) { .fs-top .lh-av :is(img, .ini) { width: 36px; height: 36px; } .fs-title { font-size: 1rem; } .fs-who { display: none; } .live-grid.is-fs .fs-top { padding: calc(env(safe-area-inset-top) + 12px) 16px 24px; } }
+  @media (orientation: portrait) and (max-width: 767px) { .live-grid.is-fs .fs-top { display: none; } }
+  /* 아래 조작 막대: 영상 칸 폭의 검정 받침 한 줄(재생·소리·LIVE … 채팅 보기·전체화면). 회색 사각 버튼 없음 */
+  .fs-live { display: none; }
+  .live-grid.is-fs .fs-live { display: inline-flex; align-items: center; gap: 6px; margin-left: 8px; font-size: .8125rem; font-weight: 700; color: #F4F5F7; } .fs-live::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--live); }
+  .live-grid.is-fs .pbar { left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: 4px; padding: 28px 12px calc(env(safe-area-inset-bottom) + 8px); background: linear-gradient(to top, rgba(0,0,0,.75) 60%, rgba(0,0,0,0)); }
+  .live-grid.is-fs :is(.pbar .btn.ib, .chatbtn, .fsbtn) { width: 44px; min-height: 44px; border: 0; border-radius: 8px; background: none; color: #F4F5F7; }
+  .live-grid.is-fs :is(.pbar .btn.ib, .chatbtn, .fsbtn):hover { background: rgba(255,255,255,.12); }
+  .live-grid.is-fs :is(.chatbtn, .fsbtn) { bottom: calc(env(safe-area-inset-bottom) + 8px); z-index: 3; } .live-grid.is-fs .fsbtn { right: 12px; } .live-grid.is-fs .chatbtn { right: 60px; }
+  /* 포커스: 마우스로 누른 뒤에는 테두리를 남기지 않고, 키보드 포커스만 얇은 흰 테두리 */
+  .live-grid.is-fs :is(.pbar .btn, .chatbtn, .fsbtn, .chat-x):focus:not(:focus-visible) { outline: none; }
+  .live-grid.is-fs :is(.pbar .btn, .chatbtn, .fsbtn, .chat-x):focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  /* 보였다 사라지기: 3초 입력이 없으면 .idle(재생 중·방송 중·키보드 포커스 없음일 때만, LiveView.vue·mock.js). 채팅 패널·영상 위 글자는 늘 보인다 */
+  .live-grid.is-fs :is(.fs-top, .pbar, .chatbtn, .fsbtn) { transition: opacity .2s; }
+  .live-grid.is-fs.idle :is(.fs-top, .pbar, .chatbtn, .fsbtn) { opacity: 0; pointer-events: none; } .live-grid.is-fs.idle .stage { cursor: none; }
+  @media (prefers-reduced-motion: reduce) { .live-grid.is-fs :is(.fs-top, .pbar, .chatbtn, .fsbtn) { transition: none; } }
+  /* 패널 글자: 1600 이상 16px */
+  @media (min-width: 1600px) { .live-grid.is-fs:not(.chat-over) #p-chat .msg { font-size: 1rem; } }
+  /* 전체화면 채팅 영상 위 글자(.chat-over, SOOP식): 바탕 없이 검정 외곽선 흰 글자로 최근 몇 줄만 영상 오른쪽 아래에 얹는다. 입력·⋯·안내 면은 없다(패널에서 한다).
+     영상 컨트롤(.pbar·.fsbtn: 바닥 10px + 44px) 위 64px에서 끝나고 클릭은 영상으로 통과한다. 대비는 글자와 바로 옆 외곽선(#000) 기준 4.5 이상(contrast.mjs).
+     오래된 줄은 위로 밀려 잘리고 맨 윗줄은 흐려진다(mask). 움직임 없음. grid-area: auto 는 기준 상자를 격자 칸이 아니라 화면 전체로 되돌린다 */
+  .live-grid.is-fs.chat-over { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); --ovw: clamp(280px, 24%, 460px); }
+  .live-grid.is-fs.chat-over .stage { height: 100%; aspect-ratio: auto; }
+  .live-grid.is-fs.chat-over .side { position: absolute; grid-area: auto; z-index: 3; top: auto; left: auto; right: calc(env(safe-area-inset-right) + 16px); bottom: calc(env(safe-area-inset-bottom) + 64px); width: var(--ovw); height: auto; max-height: none; padding: 0; background: none; pointer-events: none; --strong: #FFFFFF; --muted: #C9CCD3; }
+  .live-grid.is-fs.chat-over #p-chat { background: none; }
+  .live-grid.is-fs.chat-over :is(#p-don, #p-chat > .chat-head, #p-chat .composer, #p-chat .msg-more, #p-chat .msg .err, #p-chat .list > p.muted:not(.sys)) { display: none; }
+  .live-grid.is-fs.chat-over #p-chat .list { flex: none; overflow: hidden; justify-content: flex-end; max-height: calc(1.45em * 6); padding: 0; font-size: clamp(16px, 1.2vw, 23px); line-height: 1.45; -webkit-mask-image: linear-gradient(to bottom, transparent, #000 1.45em); mask-image: linear-gradient(to bottom, transparent, #000 1.45em); text-shadow: 0 0 3px #000, 1.5px 1.5px 0 #000, -1.5px -1.5px 0 #000, 1.5px -1.5px 0 #000, -1.5px 1.5px 0 #000, 0 1.5px 0 #000, 0 -1.5px 0 #000, 1.5px 0 0 #000, -1.5px 0 0 #000; }
+  @supports (paint-order: stroke) { .live-grid.is-fs.chat-over #p-chat .list { -webkit-text-stroke: 4px #000; paint-order: stroke fill; } }
+  .live-grid.is-fs.chat-over #p-chat .msg { padding-right: 0; font-size: inherit; line-height: inherit; font-weight: 700; color: var(--strong); } .live-grid.is-fs.chat-over #p-chat .msg + .msg { margin-top: 2px; } .live-grid.is-fs.chat-over #p-chat .msg .who { margin-right: 6px; }
+  .live-grid.is-fs.chat-over #p-chat .msg .tag { margin: 0 6px 0 4px; padding: 0; border: 0; background: none; font-size: .8em; color: inherit; }
+  .live-grid.is-fs.chat-over #p-chat .notice { padding: 0; border: 0; background: none; color: #FFFFFF; } .live-grid.is-fs.chat-over #p-chat .notice strong { color: inherit; }
+  .live-grid.is-fs.chat-over .stage .over { padding-right: calc(var(--ovw) + 16px); } /* 끊김·종료 안내는 글자 왼쪽에 */
+  @media (orientation: landscape) and (max-height: 500px) { .live-grid.is-fs.chat-over { --ovw: clamp(220px, 40%, 320px); } .live-grid.is-fs.chat-over #p-chat .list { max-height: calc(1.4em * 4); font-size: 14px; } }
+  @media (orientation: portrait) and (max-width: 767px) {
+    .live-grid.is-fs.chat-over .side { left: calc(env(safe-area-inset-left) + 16px); width: auto; }
+    .live-grid.is-fs.chat-over #p-chat .list { max-height: calc(1.4em * 4); }
+    .live-grid.is-fs.chat-over .stage .over { padding-right: 16px; place-items: start center; } /* 안내는 위쪽, 글자는 아래 */
+  }
+  </style>
 </head>
-<body data-notabs data-default="variant:general state:normal tab:chat lp:yes me:viewer dm:normal">
+<body data-notabs data-default="variant:general state:normal tab:chat lp:yes me:viewer dm:normal nb:off">
 <!-- 이 목업의 방송 썸네일은 Unsplash 무료 사진(img/)이며 실제 방송 화면이 아니다. -->
 <!-- mock: 방송 제목, 방송국, 목회자 이름, 채팅 내용, 후원 금액, 시청자 수는 모두 목업 값이다. -->
 
@@ -110,9 +286,14 @@
     <button data-set="state:noaccess">권한 없음</button>
     <button data-set="state:suspended">방송국 운영 중지(SUSPENDED)</button>
     <button data-set="state:closed">방송국 폐쇄(CLOSED)</button>
+    <button data-set="state:blinded">운영 조치 가림</button>
+    <button data-set="state:forced">운영 조치 강제 종료</button>
   </div>
   <div class="group"><b>후원 메시지</b>
     <button data-set="dm:normal">보임</button><button data-set="dm:hidden">숨김 처리됨</button>
+  </div>
+  <div class="group"><b>새 메시지 띠</b>
+    <button data-set="nb:off">없음</button><button data-set="nb:on">새 메시지 3개</button>
   </div>
   <div class="group"><b>내 역할</b>
     <button data-set="me:viewer">시청자</button><button data-set="me:host">방송자</button><button data-set="me:admin">관리자</button><button data-set="me:mgr">매니저</button>
@@ -132,7 +313,12 @@
 
   <!-- 영상 영역. 실제 플레이어 대신 썸네일 이미지를 둔다 -->
   <div class="stage" role="region" aria-label="방송 영상">
-    <img data-show="variant=general" src="img/bible.jpg" alt="방송 화면 예시"><img data-show="variant=worship" src="img/sanctuary.jpg" alt="방송 화면 예시"><div class="pbar" data-show="stage=ok"><button class="btn" data-toggle aria-pressed="false" data-icon="play" data-label="재생" data-loff="재생" data-lon="일시정지">재생</button><button class="btn" data-toggle aria-pressed="false" data-icon="mute" data-label="소리 끄기" data-loff="소리 끄기" data-lon="소리 켜기">소리 끄기</button></div><button type="button" class="fsbtn chatbtn" data-chat-toggle aria-pressed="true" aria-label="채팅 닫기" title="채팅 닫기"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg></button><button type="button" class="fsbtn" data-fs aria-label="전체화면으로 보기" title="전체화면"><svg class="i-enter" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="i-exit" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <!-- 전체화면 위 방송 정보 줄(전체화면에서만 보임, 읽기 전용) -->
+    <div class="fs-top" role="group" aria-label="방송 정보"><span class="lh-av"><img data-show="variant=general" src="https://randomuser.me/api/portraits/men/65.jpg" alt=""><img data-show="variant=worship" src="https://randomuser.me/api/portraits/men/75.jpg" alt=""></span><div class="fs-tx"><p class="fs-who"><strong data-show="variant=general">샘물교회 이정훈 목사</strong><strong data-show="variant=worship">은혜교회 박성민 목사</strong> <span class="vbadge" aria-label="인증 목회자, 운영사 확인" title="운영사가 교단 인증서를 확인했어요. [B1 문구 법무 확인 전]"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5 13 3.5v4c0 3-2.1 5.4-5 6.5-2.9-1.1-5-3.5-5-6.5v-4z"/><path d="M5.6 8.1l1.7 1.7 3.2-3.4"/></svg>인증 목회자</span></p><p class="fs-title"><span data-show="variant=general">로마서 8장 강해 12회</span><span data-show="variant=worship">주일 낮 예배 실시간 방송</span></p><p class="fs-stat" data-show="stage=ok|interrupted"><span data-show="variant=general">시청 312명</span><span data-show="variant=worship">시청 1,284명</span><strong class="lh-time" data-show="variant=general">방송 중 00:23:14</strong><strong class="lh-time" data-show="variant=worship">방송 중 00:12:48</strong></p></div></div>
+    <img data-show="variant=general" src="img/bible.jpg" alt="방송 화면 예시"><img data-show="variant=worship" src="img/sanctuary.jpg" alt="방송 화면 예시"><div class="pbar" data-show="stage=ok"><button class="btn" data-toggle aria-pressed="false" data-icon="play" data-label="재생" data-loff="재생" data-lon="일시정지">재생</button><button class="btn" data-toggle aria-pressed="false" data-icon="mute" data-label="소리 끄기" data-loff="소리 끄기" data-lon="소리 켜기">소리 끄기</button><span class="fs-live">LIVE</span></div><button type="button" class="fsbtn chatbtn" data-chat-toggle data-view="side" aria-label="채팅 보기: 나란히. 누르면 숨김" title="채팅 나란히 (누르면 숨김)"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path class="cv-off" d="M3 3l18 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="display:none"/></svg></button><button type="button" class="fsbtn" data-fs aria-label="전체화면으로 보기" title="전체화면"><svg class="i-enter" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="i-exit" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <!-- 운영 조치: 시청자에게는 사유 분류만. 설명·메모·담당자와 제목·썸네일·채팅 기록은 보이지 않는다 -->
+    <div class="over" data-show="stage=blinded" role="status"><div><p><strong>운영 조치로 가려진 방송이에요</strong></p><p class="muted">사유: 외부 후원 유도</p><p class="muted">다시 공개되면 자동으로 재생돼요.</p><a class="btn" href="main.html">메인으로 이동</a></div></div>
+    <div class="over" data-show="stage=forced" role="status"><div><p><strong>운영 조치로 종료된 방송이에요</strong></p><p class="muted">사유: 외부 후원 유도</p><a class="btn" href="channel.html">방송국으로 이동</a></div></div>
     <div class="over" data-show="stage=interrupted" role="status"><div><p><strong>송출이 잠시 끊겼어요</strong></p><p class="muted">방송이 이어지면 자동으로 다시 재생돼요.</p></div></div>
     <div class="over" data-show="stage=ended"><div><p><strong>방송이 끝났어요</strong></p><p class="muted">다시보기가 공개되면 방송국에서 볼 수 있어요.</p><a class="btn" href="channel.html">방송국으로 이동</a></div></div>
     <div class="over" data-show="stage=suspended" role="status"><div><p><strong>운영이 중지된 방송국이에요</strong></p><p class="muted">운영자 조치로 방송국의 모든 방송과 다시보기를 볼 수 없어요. 해제 시점은 <span class="slot">안내 문구 [Q8·Q10]</span>. 비공개 방송과는 달라요.</p><a class="btn" href="main.html">메인으로 이동</a></div></div>
@@ -140,24 +326,21 @@
     <div class="over" data-show="stage=noaccess"><div><p><strong>볼 수 없는 방송이에요</strong></p><p class="muted">링크가 바뀌었거나 공개되지 않은 방송일 수 있어요.</p><a class="btn" href="main.html">메인으로 이동</a></div></div>
     
   </div>
-  <div class="row" data-show="stage=ok" style="margin-top:8px;gap:12px"><div class="field" style="display:flex;align-items:center;gap:8px"><label class="label" for="q" style="margin:0">화질</label><select class="input" id="q" style="width:auto" aria-describedby="q-h"><option>자동</option><option disabled>수동 선택 목록(공급자 확인 후)</option></select></div><p class="help" id="q-h" style="margin:0">자동은 네트워크에 맞춰 바뀌어요. <span class="slot">수동 화질 목록 [공급자 확인 전]</span></p></div>
+  <div class="row qrow" data-show="stage=ok"><div class="field" style="display:flex;align-items:center;gap:8px"><label class="label" for="q" style="margin:0">화질</label><select class="input" id="q" style="width:auto" aria-describedby="q-h"><option>자동</option><option disabled>수동 선택 목록(공급자 확인 후)</option></select></div><p class="help" id="q-h" style="margin:0">자동은 네트워크에 맞춰 바뀌어요. <span class="slot">수동 화질 목록 [공급자 확인 전]</span></p></div>
 
 
 
-  <!-- 제목, 방송국, 구독 -->
+  <!-- 방송국·제목·시청 수·방송 시간·태그. 방송 중 표시는 프로필 링 + "방송 중 시간" 글자(색만으로 전달하지 않는다). 시간·수치는 샘플 -->
   <div class="head">
-    <div class="row" style="margin-bottom:8px">
-      <span class="badge pulse" data-show="variant=general"><i class="dot" aria-hidden="true"></i><span aria-hidden="true">LIVE</span><span class="sr">라이브</span></span>
-      <span class="badge pulse" data-show="variant=worship"><i class="dot" aria-hidden="true"></i><span aria-hidden="true">LIVE</span><span class="sr">라이브</span></span>
-      <span class="badge plain" data-show="variant=worship">예배 중</span>
-      <span class="muted small" data-show="variant=general">시청 312명</span>
-      <span class="muted small" data-show="variant=worship">시청 1,284명</span>
-    </div>
-    <h1 data-show="variant=general">로마서 8장 강해 12회</h1>
-    <h1 data-show="variant=worship">주일 낮 예배 실시간 방송</h1>
-    <div class="chrow" style="margin-top:8px">
-      <p><a class="nm-link" href="channel.html"><img class="pa lg" data-show="variant=general" src="../portraits/men/65.jpg" alt=""><img class="pa lg" data-show="variant=worship" src="../portraits/men/75.jpg" alt=""><strong data-show="variant=general">샘물교회 이정훈 목사</strong><strong data-show="variant=worship">은혜교회 박성민 목사</strong></a> <span data-show="variant=general"><span class="vbadge" aria-label="인증 목회자, 운영사 확인" title="운영사가 교단 인증서를 확인했어요. [B1 문구 법무 확인 전]"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5 13 3.5v4c0 3-2.1 5.4-5 6.5-2.9-1.1-5-3.5-5-6.5v-4z"/><path d="M5.6 8.1l1.7 1.7 3.2-3.4"/></svg>인증 목회자</span></span><span data-show="variant=worship"><span class="vbadge" aria-label="인증 목회자, 운영사 확인" title="운영사가 교단 인증서를 확인했어요. [B1 문구 법무 확인 전]"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5 13 3.5v4c0 3-2.1 5.4-5 6.5-2.9-1.1-5-3.5-5-6.5v-4z"/><path d="M5.6 8.1l1.7 1.7 3.2-3.4"/></svg>인증 목회자</span></span> <span class="muted small" style="white-space:nowrap"> <strong>구독자 2,418명</strong></span></p>
-      <button class="btn toggle" data-toggle aria-pressed="false" data-on="구독 중 ✓" data-off="구독" data-show="me=viewer|admin|mgr">구독</button>
+    <div class="lh">
+      <span class="lh-av"><img data-show="variant=general" src="https://randomuser.me/api/portraits/men/65.jpg" alt=""><img data-show="variant=worship" src="https://randomuser.me/api/portraits/men/75.jpg" alt=""></span>
+      <div class="lh-txt">
+        <p class="lh-who"><a class="nm-link" href="channel.html"><strong data-show="variant=general">샘물교회 이정훈 목사</strong><strong data-show="variant=worship">은혜교회 박성민 목사</strong></a> <span data-show="variant=general"><span class="vbadge" aria-label="인증 목회자, 운영사 확인" title="운영사가 교단 인증서를 확인했어요. [B1 문구 법무 확인 전]"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5 13 3.5v4c0 3-2.1 5.4-5 6.5-2.9-1.1-5-3.5-5-6.5v-4z"/><path d="M5.6 8.1l1.7 1.7 3.2-3.4"/></svg>인증 목회자</span></span><span data-show="variant=worship"><span class="vbadge" aria-label="인증 목회자, 운영사 확인" title="운영사가 교단 인증서를 확인했어요. [B1 문구 법무 확인 전]"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5 13 3.5v4c0 3-2.1 5.4-5 6.5-2.9-1.1-5-3.5-5-6.5v-4z"/><path d="M5.6 8.1l1.7 1.7 3.2-3.4"/></svg>인증 목회자</span></span></p>
+        <h1 data-show="variant=general">로마서 8장 강해 12회</h1>
+        <h1 data-show="variant=worship">주일 낮 예배 실시간 방송</h1>
+      </div>
+      <p class="lh-stat" data-show="stage=ok|interrupted"><span data-show="variant=general"><span>시청 312명</span><strong class="lh-time">방송 중 00:23:14</strong></span><span data-show="variant=worship"><span>시청 1,284명</span><strong class="lh-time">방송 중 00:12:48</strong></span></p>
+      <div class="lh-tags"><span data-show="variant=general"><span class="cat">강해</span></span><span data-show="variant=worship"><span class="cat">예배</span></span><span class="badge plain" data-show="variant=worship">예배 중</span><span class="muted small">구독자 <strong>2,418명</strong></span><button class="btn toggle sub" data-toggle aria-pressed="false" data-on="구독 중 ✓" data-off="구독" data-show="me=viewer|admin|mgr">구독</button></div>
     </div>
 
     <div class="ctrl">
@@ -222,14 +405,17 @@
     </section>
 
     <section class="panel" id="p-chat" aria-labelledby="h-chat">
-      <h2 id="h-chat" tabindex="-1">채팅</h2>
-      <div class="body list" data-show="chat=open|slow|guest|lost|closedpastor|blocked|unverified|restricted">
+      <div class="chat-head"><h2 id="h-chat" tabindex="-1">채팅</h2><button type="button" class="chat-x" data-icon="x" data-label="채팅 닫기" data-chat-close></button></div>
+      <div class="body list" role="log" aria-label="채팅 메시지" tabindex="0" data-show="chat=open|slow|guest|lost|closedpastor|blocked|unverified|restricted">
         <!-- 표시 이름은 닉네임 가정. 실명 노출 없음 -->
         <p class="msg host"><b class="who">샘물지기<span class="tag host">방송자</span><span class="tag me" data-show="me=host chat=open|slow|lost|closedpastor">나</span></b>안녕하세요. 오늘은 로마서 8장입니다.</p>
         <p class="msg"><b class="who">푸른언덕</b>안녕하세요. 잘 들립니다.</p>
         <p class="msg mgr"><b class="who">은빛나무<span class="tag mgr">매니저</span></b>채팅은 천천히 입력해 주세요.</p>
         <p class="msg admin"><b class="who">말씀지기<span class="tag admin">관리자</span></b>오늘도 함께해 주셔서 감사합니다.</p>
         <p class="msg"><b class="who">하늘바람</b>본문 몇 절인가요?</p>
+        <p class="msg"><b class="who">들꽃향기</b>지난주 말씀 듣고 한 주 동안 로마서 8장을 여러 번 읽었어요. 28절이 특히 마음에 남아서 가족들과도 함께 나눴습니다.</p>
+        <p class="msg"><b class="who">초록잎</b>아멘</p>
+        <p class="msg"><b class="who">믿음돌</b>화면 잘 나와요.</p>
         <p class="msg me" data-show="chat=open|slow own=sent me=viewer"><b class="who">새벽별<span class="tag me">나</span></b>8장 28절입니다.</p>
         <p class="msg me" data-show="chat=open|slow own=sending me=viewer"><b class="who">새벽별<span class="tag me">나</span><span class="muted">전송 중</span></b>8장 28절입니다.</p>
         <!-- 내가 방송자·관리자·매니저일 때(설계 문서 참조): 역할 색 닉네임 + 역할 라벨 + 나. 방송자는 한 명이라 위 샘물지기와 같은 닉네임이다 -->
@@ -239,6 +425,8 @@
         <div class="msg me" data-show="chat=open|slow own=sendfail me=viewer"><p><b class="who">새벽별<span class="tag me">나</span></b>8장 28절입니다.</p><p class="err">전송하지 못했어요. <button class="btn" style="min-height:44px;margin-left:8px" data-icon="retry" data-keep>다시 보내기</button></p></div>
         <p class="msg" data-show="chat=open|slow|guest|closedpastor|blocked|unverified|restricted"><b class="who">한도윤</b>감사합니다.</p>
       </div>
+      <!-- 새 메시지 띠: 바닥이 아닐 때 새 메시지가 오면 보인다(목업은 상태 막대 nb). 개수는 2개 이상일 때만, 99+까지. 알림은 처음 나타날 때 한 번(#nb-say) -->
+      <div class="newbar-w" data-show="chat=open|slow|guest|lost|closedpastor|blocked|unverified|restricted"><button type="button" class="newbar" data-nc="2" data-newbar aria-label="새 메시지 3개, 맨 아래로" data-show="nb=on"><span class="nb-pre"><b class="who">들꽃향기</b>지난주 말씀 듣고 한 주 동안 로마서 8장을 여러 번 읽었어요.</span><span class="nb-n" aria-hidden="true">3</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="sr" role="status" id="nb-say"></span></div>
       <div class="body list" data-show="chat=closedworship" role="status">
         <div class="notice"><strong>예배 중에는 채팅이 닫혀 있어요.</strong></div>
       </div>
@@ -250,22 +438,19 @@
       </div>
       <div class="composer" data-show="chat=open|slow">
         <label class="field"><span class="label">채팅 입력</span>
-          <span class="r"><input class="input" type="text" name="chat" autocomplete="off"><button class="btn" data-icon="send" data-label="채팅 보내기">보내기</button></span></label>
-        <p class="help">계좌번호나 연락처 같은 개인 정보는 입력할 수 없어요.</p>
+          <span class="r"><input class="input" type="text" name="chat" autocomplete="off" placeholder="채팅 입력" aria-describedby="chat-h"><button class="btn" data-icon="send" data-label="채팅 보내기"><span class="snd-t">보내기</span></button></span></label>
+        <p class="help" id="chat-h">계좌번호나 연락처 같은 개인 정보는 입력할 수 없어요.</p>
       </div>
-      <div class="composer" data-show="chat=guest">
-        <p style="margin-bottom:8px">채팅은 로그인하면 입력할 수 있어요.</p>
-        <a class="btn primary block" href="login.html?next=live.html">로그인</a>
-      </div>
+      <div class="composer guest" data-show="chat=guest"><div class="r guest"><p>채팅은 로그인하면 입력할 수 있어요.</p><a class="btn" href="login.html?next=live.html">로그인</a></div></div>
       <div class="composer" data-show="chat=blocked"><div class="notice danger" role="status"><strong>이 방송국에서 채팅이 제한됐어요</strong><p>채팅은 읽을 수 있어요. 궁금한 점은 <a href="inquiry.html?k=blocked">운영팀 문의</a>로 알려 주세요.</p></div></div>
       <div class="composer" data-show="chat=unverified">
         <label class="field"><span class="label">채팅 입력</span>
-          <span class="r"><input class="input" type="text" name="chat-unv" autocomplete="off" disabled aria-describedby="unv-h"><button class="btn" data-icon="send" data-label="채팅 보내기" disabled>보내기</button></span></label>
+          <span class="r"><input class="input" type="text" name="chat-unv" autocomplete="off" disabled aria-describedby="unv-h"><button class="btn" data-icon="send" data-label="채팅 보내기" disabled><span class="snd-t">보내기</span></button></span></label>
         <p class="help" id="unv-h">이메일 인증 후 채팅을 쓸 수 있어요</p>
       </div>
       <div class="composer" data-show="chat=restricted">
         <label class="field"><span class="label">채팅 입력</span>
-          <span class="r"><input class="input" type="text" name="chat-rs" autocomplete="off" disabled aria-describedby="rs-h"><button class="btn" data-icon="send" data-label="채팅 보내기" disabled>보내기</button></span></label>
+          <span class="r"><input class="input" type="text" name="chat-rs" autocomplete="off" disabled aria-describedby="rs-h"><button class="btn" data-icon="send" data-label="채팅 보내기" disabled><span class="snd-t">보내기</span></button></span></label>
         <p class="help" id="rs-h">약관에 동의한 뒤 채팅할 수 있어요 <a href="consent.html">약관 동의하기</a></p>
       </div>
       <div class="composer" data-show="chat=closedpastor"><p class="notice"><strong>목회자가 채팅을 닫았어요.</strong></p></div>
@@ -292,14 +477,15 @@
   });
   window.mockDerive = function (b) {
     var s = b.dataset.state, w = b.dataset.variant === 'worship', m;
-    if (s === 'noaccess' || s === 'suspended' || s === 'closed') m = 'noaccess'; else if (s === 'ended') m = 'ended'; else if (s === 'chatlost') m = 'lost';
+    var gone = s === 'noaccess' || s === 'suspended' || s === 'closed' || s === 'blinded' || s === 'forced';
+    if (gone) m = 'noaccess'; else if (s === 'ended') m = 'ended'; else if (s === 'chatlost') m = 'lost';
     else if (w) m = s === 'chatopen' ? 'slow' : 'closedworship';
     else if (s === 'restricted') m = 'restricted'; else if (s === 'chatblocked') m = 'blocked'; else if (s === 'unverified') m = 'unverified'; else if (s === 'pastorclosed') m = 'closedpastor'; else if (s === 'guest') m = 'guest'; else m = 'open';
     b.dataset.chat = m;
     b.dataset.own = (s === 'sending' || s === 'sendfail') ? s : 'sent';
-    b.dataset.tts = (w || s === 'ended' || s === 'noaccess' || s === 'suspended' || s === 'closed') ? 'off' : (s === 'ttsfault' ? 'fault' : 'on');
-    b.dataset.stage = (s === 'interrupted' || s === 'ended' || s === 'noaccess' || s === 'suspended' || s === 'closed') ? s : 'ok';
-    b.dataset.don = (s === 'ended' || s === 'unverified' || s === 'restricted' || (s === 'limited' && b.dataset.lp === 'no')) ? 'off' : ((s === 'noaccess' || s === 'suspended' || s === 'closed') ? 'none' : 'on');
+    b.dataset.tts = (w || s === 'ended' || gone) ? 'off' : (s === 'ttsfault' ? 'fault' : 'on');
+    b.dataset.stage = (s === 'interrupted' || s === 'ended' || gone) ? s : 'ok';
+    b.dataset.don = (s === 'ended' || s === 'unverified' || s === 'restricted' || (s === 'limited' && b.dataset.lp === 'no')) ? 'off' : (gone ? 'none' : 'on');
   };
 </script>
 <script src="mock.js"></script>

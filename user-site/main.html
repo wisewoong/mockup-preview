@@ -10,27 +10,8 @@
   .upcoming li { list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 12px 0; border-top: 1px solid var(--line); }
   .upcoming a { text-decoration: none; }
   .upcoming a:hover strong { text-decoration: underline; }
-  .top2 { display: grid; grid-template-columns: 2fr 1fr; gap: 24px; align-items: start; }
-  .word { padding: 16px 20px; }
-  .word h2 { font-size: 1.05rem; }
-  .word p { margin-top: 8px; }
-  .grid.pop .card h3 { font-size: 1rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-  .grid.pop .card .meta { display: flex; align-items: center; gap: 6px; min-width: 0; }
-  .grid.pop .card .meta .nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
-  .vbadge.mini { padding: 2px; flex: none; }
-  .vbadge.mini svg { width: 1.2em; height: 1.2em; }
   @media (max-width: 767px) {
-    .top2 { grid-template-columns: 1fr; }
-    /* 모바일: 라이브 카드 1열 전폭(대표·인기 같은 크기), 오늘의 말씀은 한 줄 띠로 */
-    .grid.pop { grid-template-columns: 1fr; gap: 24px; }
-    .grid.pop .card h3 { font-size: inherit; display: block; overflow: visible; }
-    #popsec { padding: 20px 16px; }
     #popsec > p.muted { display: none; }
-    .top2 { display: flex; flex-direction: column; gap: 12px; }
-    .top2 .word { order: -1; padding: 8px 12px; display: flex; align-items: center; gap: 8px; white-space: nowrap; overflow: hidden; }
-    .top2 .word h2 { font-size: .9rem; flex: none; }
-    .top2 .word p { margin: 0; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
-    .top2 .word p + p { display: none; }
     .upcoming li { flex-wrap: wrap; }
   }
 </style>
@@ -51,6 +32,7 @@
     <button data-set="state:fail">전체 실패</button>
     <button data-set="state:error">인기만 실패</button>
     <button data-set="state:noword">말씀 없음</button>
+    <button data-set="c:심방">카테고리 0건</button>
   </div>
 </div></div>
 
@@ -69,34 +51,27 @@
   <section class="section" data-show="state=loading" aria-busy="true">
     <p class="muted" role="status">방송 목록을 불러오고 있어요.</p>
     <div class="skeleton" style="height:48px;margin-top:12px"></div>
-    <div class="top2" style="margin-top:16px">
-      <div><div class="skeleton thumb"></div><div class="skeleton line"></div><div class="skeleton line" style="width:60%"></div></div>
-      <div class="skeleton" style="height:140px"></div>
-    </div>
-    <div class="grid four pop" style="margin-top:24px"><div class="skeleton thumb"></div><div class="skeleton thumb"></div><div class="skeleton thumb"></div><div class="skeleton thumb"></div></div>
+    <div class="home-hero" style="margin-top:16px"><div class="skeleton hero-sk"></div><ul class="hero-list" aria-hidden="true"><li><div class="skeleton line"></div></li><li><div class="skeleton line"></div></li><li><div class="skeleton line"></div></li><li><div class="skeleton line"></div></li></ul></div>
+    <div class="grid pop" style="margin-top:24px"><div><div class="skeleton thumb"></div><div class="info"><div class="skeleton av"></div><div class="txt"><div class="skeleton line"></div><div class="skeleton line" style="width:60%"></div></div></div></div><div><div class="skeleton thumb"></div><div class="info"><div class="skeleton av"></div><div class="txt"><div class="skeleton line"></div><div class="skeleton line" style="width:60%"></div></div></div></div><div><div class="skeleton thumb"></div><div class="info"><div class="skeleton av"></div><div class="txt"><div class="skeleton line"></div><div class="skeleton line" style="width:60%"></div></div></div></div><div><div class="skeleton thumb"></div><div class="info"><div class="skeleton av"></div><div class="txt"><div class="skeleton line"></div><div class="skeleton line" style="width:60%"></div></div></div></div><div><div class="skeleton thumb"></div><div class="info"><div class="skeleton av"></div><div class="txt"><div class="skeleton line"></div><div class="skeleton line" style="width:60%"></div></div></div></div></div>
   </section>
 
   <!-- 대표 라이브 + 오늘의 말씀 -->
   <section class="section" data-show="state=normal|one|rec|empty|error|fail|noword" style="padding-top:0;border-top:0">
-    <div class="top2">
-      <div>
-        <div id="feat" data-show="fx=y state=normal|one|rec|error|noword"></div>
-        <div class="empty" id="catempty" data-show="fx=n state=normal|one|rec|error|noword"><p><strong>'<span id="cn"></span>' 라이브가 지금은 없어요</strong></p><p><button class="btn" data-set="c:전체">전체 보기</button></p></div>
-        <div class="empty" data-show="state=empty"><p><strong>지금 방송 중인 라이브가 없어요</strong></p><p class="muted">방송 예정을 확인하거나 다시보기를 둘러보세요.</p><p class="row" style="justify-content:center"><a class="btn" href="upcoming.html">방송 예정 보기</a><a class="btn" href="videos.html">다시보기 보러 가기</a></p></div>
-        <div class="notice danger" role="alert" data-show="state=fail"><strong>방송 목록을 불러오지 못했어요</strong><p>잠시 후 다시 시도해 주세요.</p><p style="margin-top:12px"><button class="btn" data-icon="retry" data-keep>다시 시도</button></p></div>
-      </div>
-      <!-- 오늘의 말씀: 값이 없는 날은 카드를 숨긴다(입력 주체 미정) -->
-      <aside class="notice word" data-show="state=normal|one|rec|empty|error"><h2>오늘의 말씀</h2><p><span class="slot">말씀 본문 [번역본 저작권 법무 확인 전]</span></p><p class="muted small"><span class="slot">장·절, 번역본 표기</span></p></aside>
-    </div>
+    <div class="home-hero" id="herobox" data-show="fx=y state=normal|one|rec|error|noword"><a class="card hero" id="hero" href="live.html"></a><ul class="hero-list" id="hlist" aria-label="라이브 골라 보기"></ul></div>
+    <div class="empty" id="catempty" data-show="fx=n state=normal|one|rec|error|noword"><p><strong>'<span id="cn"></span>' 라이브가 지금은 없어요</strong></p><p><button class="btn" data-set="c:전체">전체 보기</button></p></div>
+    <div class="empty" data-show="state=empty"><p><strong>지금 방송 중인 라이브가 없어요</strong></p><p class="muted">방송 예정을 확인하거나 다시보기를 둘러보세요.</p><p class="row" style="justify-content:center"><a class="btn" href="upcoming.html">방송 예정 보기</a><a class="btn" href="videos.html">다시보기 보러 가기</a></p></div>
+    <div class="notice danger" role="alert" data-show="state=fail"><strong>방송 목록을 불러오지 못했어요</strong><p>잠시 후 다시 시도해 주세요.</p><p style="margin-top:12px"><button class="btn" data-icon="retry" data-keep>다시 시도</button></p></div>
+    <!-- 오늘의 말씀: 값이 없는 날은 띠를 숨긴다(입력 주체 미정) -->
+    <aside class="word-band" data-show="state=normal|one|rec|empty|error|fail"><h2>오늘의 말씀</h2><p><span class="slot">말씀 본문 [번역본 저작권 법무 확인 전]</span> <span class="slot">장·절, 번역본 표기</span></p></aside>
   </section>
 
   <!-- 인기 LIVE: 대표 카드에 나온 방송은 뺀다 -->
-  <section class="section" id="popsec" aria-labelledby="h-pop" data-show="state=normal|rec|noword pop=y">
+  <section class="section sep" id="popsec" aria-labelledby="h-pop" data-show="state=normal|rec|noword pop=y">
     <div class="section-head"><h2 id="h-pop">인기 LIVE</h2><a href="live-all.html">전체보기</a></div>
     <p class="muted small" style="margin:-8px 0 16px">시청자 많은 순</p>
-    <div class="grid four pop" id="pop"></div>
+    <div class="grid pop" id="pop"></div>
   </section>
-  <section class="section" data-show="state=error">
+  <section class="section sep" data-show="state=error">
     <h2>인기 LIVE</h2>
     <div class="notice danger" role="alert" style="margin-top:12px">
       <strong>인기 LIVE를 불러오지 못했어요</strong>
@@ -106,32 +81,23 @@
   </section>
 
   <!-- 추천: 시청 이력이 없으면 영역 전체 숨김 (norec, empty 상태에서는 숨김) -->
-  <section class="section" aria-labelledby="h-rec" data-show="state=rec">
+  <section class="section sep" aria-labelledby="h-rec" data-show="state=rec">
     <div class="section-head"><h2 id="h-rec">회원님을 위한 방송</h2><a href="reco-settings.html">추천 설정</a></div>
     <div class="grid">
       <a class="card" href="live.html?variant=general">
         <div class="thumb"><img src="img/chapel.jpg" alt="" loading="lazy">
-          <div class="badges"><span class="badge"><i class="dot" aria-hidden="true"></i><span aria-hidden="true">LIVE</span><span class="sr">라이브</span></span></div><span class="viewers">시청 96명</span></div>
-        <h3>새벽 기도회</h3><p class="meta"><img class="pa" src="../portraits/men/75.jpg" alt="" loading="lazy">은혜교회 박성민 목사 <span class="vbadge" aria-label="인증 목회자, 운영사 확인" title="운영사가 교단 인증서를 확인했어요. [B1 문구 법무 확인 전]"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5 13 3.5v4c0 3-2.1 5.4-5 6.5-2.9-1.1-5-3.5-5-6.5v-4z"/><path d="M5.6 8.1l1.7 1.7 3.2-3.4"/></svg>인증 목회자</span> · 기도</p>
-        <p class="reason"><span class="slot">S9 추천 이유 문구</span></p>
-      </a>
+          <div class="badges"><span class="badge"><i class="dot" aria-hidden="true"></i><span aria-hidden="true">LIVE</span><span class="sr">라이브</span></span></div><span class="viewers">시청 96명</span><span class="since">58분 전 시작</span></div><div class="info"><img class="av" src="https://randomuser.me/api/portraits/men/75.jpg" alt="" loading="lazy"><div class="txt"><p class="who"><span class="nm">은혜교회 박성민 목사</span><span class="vbadge mini" role="img" aria-label="인증 목회자, 운영사 확인" title="운영사가 교단 인증서를 확인했어요. [B1 문구 법무 확인 전]"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5 13 3.5v4c0 3-2.1 5.4-5 6.5-2.9-1.1-5-3.5-5-6.5v-4z"/><path d="M5.6 8.1l1.7 1.7 3.2-3.4"/></svg></span></p><h3>새벽 기도회</h3><p class="sub"><span class="cat">기도</span></p><p class="reason"><span class="slot">S9 추천 이유 문구</span></p></div></div></a>
       <a class="card" href="live.html?variant=general">
         <div class="thumb"><img src="img/fellowship.jpg" alt="" loading="lazy">
-          <div class="badges"><span class="badge"><i class="dot" aria-hidden="true"></i><span aria-hidden="true">LIVE</span><span class="sr">라이브</span></span></div><span class="viewers">시청 58명</span></div>
-        <h3>간증 나눔 시간</h3><p class="meta"><img class="pa" src="../portraits/men/52.jpg" alt="" loading="lazy">푸른숲교회 오민재 목사 · 간증</p>
-        <p class="reason"><span class="slot">S9 추천 이유 문구</span></p>
-      </a>
+          <div class="badges"><span class="badge"><i class="dot" aria-hidden="true"></i><span aria-hidden="true">LIVE</span><span class="sr">라이브</span></span></div><span class="viewers">시청 58명</span><span class="since">48분 전 시작</span></div><div class="info"><img class="av" src="https://randomuser.me/api/portraits/men/52.jpg" alt="" loading="lazy"><div class="txt"><p class="who"><span class="nm">푸른숲교회 오민재 목사</span></p><h3>간증 나눔 시간</h3><p class="sub"><span class="cat">간증</span></p><p class="reason"><span class="slot">S9 추천 이유 문구</span></p></div></div></a>
       <a class="card" href="live.html?variant=general">
         <div class="thumb"><img src="img/mission.jpg" alt="" loading="lazy">
-          <div class="badges"><span class="badge"><i class="dot" aria-hidden="true"></i><span aria-hidden="true">LIVE</span><span class="sr">라이브</span></span></div><span class="viewers">시청 41명</span></div>
-        <h3>선교지 소식 전하기</h3><p class="meta">열방교회 최은서 선교사 · 선교</p>
-        <p class="reason"><span class="slot">S9 추천 이유 문구</span></p>
-      </a>
+          <div class="badges"><span class="badge"><i class="dot" aria-hidden="true"></i><span aria-hidden="true">LIVE</span><span class="sr">라이브</span></span></div><span class="viewers">시청 41명</span><span class="since">35분 전 시작</span></div><div class="info"><img class="av" src="https://randomuser.me/api/portraits/women/44.jpg" alt="" loading="lazy"><div class="txt"><p class="who"><span class="nm">열방교회 최은서 선교사</span></p><h3>선교지 소식 전하기</h3><p class="sub"><span class="cat">선교</span></p><p class="reason"><span class="slot">S9 추천 이유 문구</span></p></div></div></a>
     </div>
   </section>
 
   <!-- 라이브 0건: 예정 방송과 다시보기 링크 [제안] -->
-  <section class="section" aria-labelledby="h-up" data-show="state=empty">
+  <section class="section sep" aria-labelledby="h-up" data-show="state=empty">
     <h2 id="h-up">예정 방송</h2>
     <ul class="upcoming" style="margin-top:8px">
       <li><div><a href="upcoming.html"><strong>저녁 성경공부 요한복음 3장</strong></a><p class="muted small">샘물교회 이정훈 목사 · 오늘 저녁 8시</p></div><button class="btn toggle" data-toggle aria-pressed="false" data-icon="bookmark" data-label="저녁 성경공부 요한복음 3장 즐겨찾기" data-loff="저녁 성경공부 요한복음 3장 즐겨찾기" data-lon="저녁 성경공부 요한복음 3장 즐겨찾기 해제">즐겨찾기</button></li>
@@ -144,25 +110,43 @@
 <script>
 // 목업: 대표 카드(시청자 1위)와 인기 LIVE를 칩(c)에 맞춰 만든다. 값은 모두 샘플.
 var V = '<span class="vbadge" aria-label="인증 목회자, 운영사 확인" title="운영사가 교단 인증서를 확인했어요. [B1 문구 법무 확인 전]"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5 13 3.5v4c0 3-2.1 5.4-5 6.5-2.9-1.1-5-3.5-5-6.5v-4z"/><path d="M5.6 8.1l1.7 1.7 3.2-3.4"/></svg>인증 목회자</span>';
-var VM = V.replace('class="vbadge"', 'class="vbadge mini"').replace('인증 목회자</span>', '</span>');
+var VM = V.replace('class="vbadge"', 'class="vbadge mini" role="img"').replace('인증 목회자</span>', '</span>');
 var LV = '<span class="badge"><i class="dot" aria-hidden="true"></i><span aria-hidden="true">LIVE</span><span class="sr">라이브</span></span>';
 var L = [
-  { t: '주일 낮 예배 실시간 방송', n: '은혜교회', p: '박성민 목사', v: 1, c: '예배', w: 1284, w2: 1, i: 'sanctuary', a: 'men/75', h: 'live.html' },
-  { t: '로마서 8장 강해 12회', n: '샘물교회', p: '이정훈 목사', v: 1, c: '강해', w: 312, i: 'bible', a: 'men/65', h: 'live.html?variant=general' },
-  { t: '수요 찬양의 밤', n: '새벽빛교회', p: '한지은 전도사', c: '찬양', w: 187, i: 'praise', a: 'women/65', h: 'live.html?variant=general' },
-  { t: '새벽 기도회', n: '은혜교회', p: '박성민 목사', v: 1, c: '기도', w: 96, i: 'chapel', a: 'men/75', h: 'live.html?variant=general' },
-  { t: '선교지 소식 전하기', n: '열방교회', p: '최은서 선교사', c: '선교', w: 41, i: 'mission', a: 'women/44', h: 'live.html?variant=general' }
+  { t: '주일 낮 예배 실시간 방송', m: 12, n: '은혜교회', p: '박성민 목사', v: 1, c: '예배', w: 1284, w2: 1, i: 'sanctuary', a: 'men/75', h: 'live.html' },
+  { t: '청년부 연합 예배', m: 27, n: '소망의언덕교회', p: '김도윤 목사', v: 1, c: '예배', w: 642, i: 'fellowship', a: 'men/32', h: 'live.html?variant=general' },
+  { t: '로마서 8장 강해 12회', m: 23, n: '샘물교회', p: '이정훈 목사', v: 1, c: '강해', w: 312, i: 'bible', a: 'men/65', h: 'live.html?variant=general' },
+  { t: '광야에서 만난 은혜', m: 16, n: '한빛마을교회', p: '정서윤 전도사', c: '간증', w: 268, i: 'prayer-hands', a: 'women/68', h: 'live.html?variant=general' },
+  { t: '수요 찬양의 밤', m: 4, n: '새벽빛교회', p: '한지은 전도사', c: '찬양', w: 187, i: 'praise', a: 'women/65', h: 'live.html?variant=general' },
+  { t: '저녁 찬양과 묵상', m: 8, n: '길벗교회', p: '오세진 목사', c: '찬양', w: 151, g: 1, h: 'live.html?variant=general' },
+  { t: '에베소서 강해 3회', m: 41, n: '겨자씨교회', p: '윤하람 목사', v: 1, c: '강해', w: 133, i: 'bible', a: 'men/41', h: 'live.html?variant=general' },
+  { t: '새벽 기도회', m: 58, n: '은혜교회', p: '박성민 목사', v: 1, c: '기도', w: 96, i: 'chapel', a: 'men/75', h: 'live.html?variant=general' },
+  { t: '어쿠스틱 찬양 모임', m: 19, n: '하늘뜰교회', p: '문지호 전도사', c: '찬양', w: 74, i: 'praise', a: 'men/22', h: 'live.html?variant=general' },
+  { t: '온 가족이 함께 드리는 감사절 특별 예배와 새가족 환영의 시간', m: 33, n: '다음 세대와 함께 걸어가는 기쁨의동산교회', p: '서예린 목사', v: 1, c: '예배', w: 68, i: 'sanctuary', a: 'women/12', h: 'live.html?variant=general' },
+  { t: '선교지 소식 전하기', m: 35, n: '열방교회', p: '최은서 선교사', c: '선교', w: 41, i: 'mission', a: 'women/44', h: 'live.html?variant=general' },
+  { t: '중보 기도 모임', m: 52, n: '참평안교회', p: '남궁현 목사', c: '기도', w: 29, g: 3, h: 'live.html?variant=general' },
+  { t: '일터에서 지킨 믿음', m: 11, n: '푸른숲교회', p: '오민재 목사', c: '간증', w: 22, i: 'mission', a: 'men/52', h: 'live.html?variant=general' },
+  { t: '잠들기 전 기도', m: 3, n: '온유교회', p: '배수아 전도사', v: 1, c: '기도', w: 12, i: 'chapel', a: 'women/21', h: 'live.html?variant=general' }
 ];
 function f(n) { return n.toLocaleString('ko-KR'); }
+// 대표 이미지가 없는 방송(i 없음): 첫 글자 칸, g 는 방송국 색조(data-tone)
+var sel = '', hero;
 window.mockDerive = function (b) {
   var c = b.dataset.c || '전체', st = b.dataset.state;
   var list = L.filter(function (x) { return c === '전체' || x.c === c; });
   if (st === 'one') list = list.slice(0, 1);
-  var ft = list[0], rest = list.slice(1);
+  var picks = list.slice(0, 5), rest = list.slice(5);
+  var ft = picks.filter(function (x) { return x.t === sel; })[0] || picks[0];
   document.getElementById('cn').textContent = c;
   b.dataset.fx = ft ? 'y' : 'n'; b.dataset.pop = rest.length ? 'y' : 'n';
-  document.getElementById('feat').innerHTML = ft ? '<a class="card hero" href="' + ft.h + '"><div class="thumb"><img src="img/' + ft.i + '.jpg" alt="" loading="lazy"><div class="badges">' + LV + (ft.w2 ? '<span class="badge plain">예배 중</span>' : '') + '</div><span class="viewers"><b>' + f(ft.w) + '</b>명 시청 중</span></div><h3>' + ft.t + '</h3><p class="meta"><img class="pa" src="../portraits/' + ft.a + '.jpg" alt="" loading="lazy">' + ft.n + ' ' + ft.p + ' ' + (ft.v ? V : '') + ' · ' + ft.c + '</p></a>' : '';
-  document.getElementById('pop').innerHTML = rest.map(function (x) { return '<a class="card" href="' + x.h + '"><div class="thumb"><img src="img/' + x.i + '.jpg" alt="" loading="lazy"><div class="badges">' + LV + '</div><span class="viewers">시청 ' + f(x.w) + '명</span></div><h3>' + x.t + '</h3><p class="meta"><span class="nm">' + x.n + '</span>' + (x.v ? VM : '') + '</p></a>'; }).join('');
+  hero = function (x) { var ft = x; var a = document.getElementById('hero'); a.href = x.h; a.innerHTML = '<div class="thumb"><img src="img/' + ft.i + '.jpg" alt="" loading="lazy"><div class="badges">' + LV + (ft.w2 ? '<span class="badge plain">예배 중</span>' : '') + '</div><span class="viewers"><b>' + f(ft.w) + '</b>명 시청 중</span><span class="since">' + ft.m + '분 전 시작</span></div><h3>' + ft.t + '</h3><p class="meta"><img class="pa" src="https://randomuser.me/api/portraits/' + ft.a + '.jpg" alt="" loading="lazy">' + ft.n + ' ' + ft.p + ' ' + (ft.v ? V : '') + ' · ' + ft.c + '</p>'; };
+  if (ft) hero(ft);
+  var box = document.getElementById('herobox'); box.classList.toggle('solo', picks.length < 2);
+  var hl = document.getElementById('hlist'); hl.hidden = picks.length < 2;
+  hl.innerHTML = picks.length < 2 ? '' : picks.map(function (x, i) { return '<li><button type="button" aria-pressed="' + (x === ft) + '" aria-controls="hero" data-pick="' + i + '"><span class="ht' + (x.i ? '"><img src="img/' + x.i + '.jpg" alt="">' : ' ini" data-tone="' + x.g + '" aria-hidden="true">' + x.n.charAt(0)) + '</span><span class="t"><strong>' + x.t + '</strong><span>' + x.n + ' ' + x.p + '</span><span>시청 ' + f(x.w) + '명</span></span></button></li>'; }).join('');
+  // 목록 누르기: 이동하지 않고 대표만 바꾼다(포커스는 누른 버튼에 남는다)
+  hl.onclick = function (e) { var t = e.target.closest('[data-pick]'); if (!t) return; var x = picks[+t.dataset.pick]; sel = x.t; hero(x); hl.querySelectorAll('[data-pick]').forEach(function (n) { n.setAttribute('aria-pressed', String(n === t)); }); };
+  document.getElementById('pop').innerHTML = rest.map(function (x) { var ini = ' ini" data-tone="' + x.g + '" aria-hidden="true">' + x.n.charAt(0); return '<a class="card" href="' + x.h + '">' + (x.i ? '<div class="thumb"><img src="img/' + x.i + '.jpg" alt="" loading="lazy">' : '<div class="thumb' + ini) + '<div class="badges">' + LV + '</div><span class="viewers">시청 ' + f(x.w) + '명</span><span class="since">' + x.m + '분 전 시작</span></div><div class="info">' + (x.i ? '<img class="av" src="https://randomuser.me/api/portraits/' + x.a + '.jpg" alt="" loading="lazy">' : '<span class="av' + ini + '</span>') + '<div class="txt"><p class="who"><span class="nm">' + x.n + ' ' + x.p + '</span>' + (x.v ? VM : '') + '</p><h3>' + x.t + '</h3><p class="sub"><span class="cat">' + x.c + '</span></p></div></div></a>'; }).join('');
 };
 window.mockRender();
 </script>

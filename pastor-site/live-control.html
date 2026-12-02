@@ -6,7 +6,7 @@
 <title>방송 관리 - 말씀ON 목회자</title>
 <link rel="stylesheet" href="styles.css">
 </head>
-<body data-default="role:owner s:normal sig:ok mode:normal dm:dash send:browser chat:open tts:on don:some end:none dlg:closed msgs:some act:ok">
+<body data-default="role:owner s:normal sig:ok mode:normal dm:dash send:browser chat:open tts:on don:some end:none dlg:closed msgs:some act:ok op:none">
 <!-- 송출 중·채팅 관리(설계 문서 참조). 후원 금액은 어느 역할에도 표시하지 않는다. 예배 중 후원 메시지 표시 방식(dm)은 임시 설정: 방송별 목회자 선택. 시간·간격 숫자는 슬롯 -->
 <header id="site-header" data-active="live"></header>
 
@@ -19,10 +19,14 @@
   <div class="group"><b>종료</b><button data-set="end:none">방송 중</button><button data-set="end:confirm">종료 확인</button><button data-set="end:wait">서버 확인 대기</button><button data-set="end:fail">종료 실패</button><button data-set="end:done">종료 후 요약</button></div>
   <div class="group"><b>대화상자</b><button data-set="dlg:closed">닫힘</button><button data-set="dlg:msg">메시지 관리</button><button data-set="dlg:ban">전체 차단 확인</button><button data-set="dlg:mode">예배 전환 확인</button></div>
   <div class="group"><b>모바일</b><button data-set="msgs:some">채팅 목록 있음</button><button data-set="msgs:none">0건</button><b>조치 적용</b><button data-set="act:ok">정상</button><button data-set="act:fail">실패</button><button data-set="act:stale">이미 바뀜</button><button type="button" id="m-sim">새 항목 도착</button><button type="button" id="m-99">후원 배지 99+</button></div>
+  <div class="group"><b>운영 조치</b><button data-set="op:none">없음</button><button data-set="op:blinded">가려짐</button><button data-set="op:forced">강제 종료</button></div>
   <p class="muted">대화상자가 열려 있으면 이 막대는 눌리지 않아요. 먼저 닫아 주세요. 채팅·후원 메시지·닉네임은 모두 샘플이에요. 사용자 결정 전: 재연결 실패 시간, 관리자 부분 부여.</p>
 </div></div>
 
 <main class="wrap">
+<!-- 운영 조치 알림(매니저 포함). 방송 종료 버튼은 기존 권한대로. 자동으로 사라지지 않는다 -->
+<div class="notice danger" role="status" data-show="op=blinded" style="margin:16px 0"><strong>운영 조치로 시청자에게 영상이 가려졌어요</strong><p>송출은 계속되고 있어요. 시청자는 영상과 채팅을 볼 수 없어요.</p><dl><dt>사유</dt><dd>외부 후원 유도</dd><dt>설명</dt><dd>샘플 설명: 화면에 계좌번호 안내가 노출됐어요.</dd><dt>조치 시각</dt><dd><span class="slot">일시</span></dd></dl><p><a href="sanctions.html?kind=blind-live" data-show="role=owner|adm0|admall">제재 안내 ›</a> <span aria-disabled="true">이의제기 접수는 아직 할 수 없어요</span></p></div>
+<div class="notice danger" role="status" data-show="op=forced" style="margin:16px 0"><strong>운영 조치로 방송이 종료됐어요</strong><p>이 방송은 다시 송출할 수 없어요. 녹화본이 있으면 비공개로 남아요. <a href="live-start.html">새 방송 준비 ›</a></p><dl><dt>사유</dt><dd>외부 후원 유도</dd><dt>설명</dt><dd>샘플 설명: 화면에 계좌번호 안내가 노출됐어요.</dd><dt>조치 시각</dt><dd><span class="slot">일시</span></dd></dl><p><a href="sanctions.html?kind=force" data-show="role=owner|adm0|admall">제재 안내 ›</a> <span aria-disabled="true">이의제기 접수는 아직 할 수 없어요</span></p></div>
 <section class="stack" style="padding-top:24px" role="status" aria-busy="true" data-show="s=loading"><p class="muted">불러오는 중</p><div class="skeleton" style="height:56px"></div><div class="skeleton" style="height:200px"></div></section>
 <section style="padding-top:24px" data-show="s=loaderr"><div class="notice danger" role="alert"><strong>방송 정보를 불러오지 못했어요</strong><p class="small">방송에는 영향이 없어요. 다시 시도해 주세요.</p><p style="margin-top:8px"><button class="btn lnk" type="button" data-icon="retry" data-keep data-set="s:normal">다시 시도</button></p></div></section>
 <section style="padding-top:24px" data-show="s=unsupported"><div class="notice"><strong>휴대폰에서는 방송을 시작할 수 없어요</strong><p class="small">컴퓨터에서 방송을 시작해 주세요. 이 화면에서는 채팅을 관리할 수 있어요.</p><p class="row" style="margin-top:8px"><button class="btn lnk" type="button" data-set="s:normal">채팅 관리 보기</button><a class="btn lnk" href="dashboard.html">대시보드로</a></p></div></section>
@@ -61,6 +65,7 @@
   <button class="" role="tab" type="button" id="mt-mine" aria-selected="true" aria-controls="p-mine" data-mt="mine">내 방송</button>
   <button role="tab" type="button" id="mt-view" aria-selected="false" aria-controls="p-view" data-mt="view" tabindex="-1">시청자 화면</button>
 </div>
+<div class="lc-stage">
 <div class="two" style="margin-top:24px">
   <section class="panel stack" id="p-mine" role="tabpanel" aria-labelledby="mt-mine" aria-label="내 방송">
     <h2>내 방송</h2>
@@ -108,13 +113,17 @@
     <div class="empty" data-show="chat=closed"><p>채팅이 닫혀 있어요</p></div>
     <div class="empty m-only" data-show="chat=closed"><p>채팅이 닫혀 있어요</p><p class="small muted" data-show="mode=worship">예배 중에는 기본으로 닫혀 있어요. 열면 느린 모드로 시작해요</p><p><button class="btn lnk" type="button" id="m-reopen">채팅 열기</button></p><p class="err" id="re-err" role="alert" hidden>채팅을 열지 못했어요. 다시 시도해 주세요.</p></div>
     <div class="empty m-only" data-show="chat=open|slow msgs=none"><p>아직 채팅이 없어요</p></div>
-    <div class="mv-wrap m-only" data-show="chat=open|slow msgs=some"><div class="mv-scroll" id="c-scroll" tabindex="0" role="region" aria-label="채팅 목록"><ul class="mv-list" id="c-list"></ul></div><div role="status" id="m-new-w"><button class="btn" type="button" id="m-new" hidden></button></div></div>
-    <ul class="msg-list" data-show="chat=open|slow" id="chat-list">
-      <li><span><strong>샘플닉네임1</strong> <span class="tag" id="s-m1" hidden></span><br>안녕하세요, 샘플 채팅이에요</span><button class="btn lnk" type="button" data-m="m1" aria-label="샘플닉네임1 메시지 관리">관리</button></li>
-      <li><span><strong>샘플닉네임2</strong> <span class="tag" id="s-m2" hidden></span><br>샘플 채팅 메시지예요</span><button class="btn lnk" type="button" data-m="m2" aria-label="샘플닉네임2 메시지 관리">관리</button></li>
-      <li><span><strong>샘플매니저1</strong> <span class="tag mgr">매니저</span><br>샘플 매니저 메시지예요</span></li>
-      <li data-show="role=owner|admall mode=worship dm=chat"><span><strong>샘플닉네임3</strong> <span class="tag dn">후원</span><br>샘플 후원 메시지예요</span></li>
-    </ul>
+    <div class="mv-wrap m-only" data-show="chat=open|slow msgs=some"><div class="mv-scroll" id="c-scroll" tabindex="0" role="region" aria-label="채팅 목록"><ul class="mv-list" id="c-list"></ul></div><div class="newbar-w"><button type="button" class="newbar" id="nb-m" hidden><span class="nb-pre"></span><span class="nb-n" aria-hidden="true"></span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
+    <ul class="msg-list" data-show="chat=open|slow" id="chat-list" tabindex="0" aria-label="채팅 목록"></ul>
+    <div class="newbar-w"><button type="button" class="newbar" id="nb-d" hidden><span class="nb-pre"></span><span class="nb-n" aria-hidden="true"></span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+    <!-- 새 채팅 띠 알림: 띠가 처음 나타날 때 한 번만 읽는다(개수가 늘 때마다 읽지 않음) -->
+    <span class="sr" role="status" id="nb-say"></span>
+    <!-- 구성원 채팅 입력(PC·휴대폰·OBS 브라우저 도크). 채팅이 닫히면 구성원도 보낼 수 없다 -->
+    <div class="chat-send" id="chat-send">
+      <label class="field"><span class="label">채팅 입력 <span class="tag" id="send-role"></span></span>
+        <span class="row"><input class="input" type="text" id="chat-in" autocomplete="off" aria-describedby="send-h"><button class="btn primary" type="button" id="chat-go">보내기</button></span></label>
+      <p class="help" id="send-h"></p>
+    </div>
   </section>
 
   <section class="panel stack" id="p-tts" role="tabpanel" aria-labelledby="st-tts" aria-label="TTS 제어">
@@ -132,6 +141,7 @@
   </section>
 </div>
 </div>
+</div>
 
 <div style="height:96px"></div>
 </main>
@@ -147,6 +157,7 @@
   </fieldset>
   <p class="help" id="all-why" hidden>방송국 전체 차단은 소유자·관리자만 할 수 있어요</p>
   <p class="help" id="undo-why" hidden>숨긴 사람 또는 상위 역할만 해제할 수 있어요</p>
+  <p class="help" id="op-why" hidden>운영사 가림 · 사유 외부 후원 유도. 방송국에서는 해제할 수 없어요.</p>
   <p class="err" id="msg-err" role="alert" hidden>적용하지 못했어요. 잠시 뒤 다시 시도해 주세요.</p>
   <div class="row" style="margin-top:20px;justify-content:flex-end"><button class="btn" type="button" data-close autofocus>취소</button><button class="btn primary" type="button" id="msg-ok">적용</button></div>
 </dialog>
@@ -183,21 +194,23 @@
   var DLG = { 'msg-dlg': ['dlg', ['msg', 'ban'], 'closed'], 'ban-dlg': ['dlg', ['ban'], 'closed'], 'mode-dlg': ['dlg', ['mode'], 'closed'], 'end-dlg': ['end', ['confirm'], 'none'] };
   // 모바일 목록 샘플(닉네임·본문 모두 가상). [닉네임, 역할(host/adm/mgr/me/''), 본문, 후원 여부]
   var ROLEL = { host: '방송자', adm: '관리자', mgr: '매니저', me: '나' };
-  var CH = [['샘플닉네임1', '', '안녕하세요, 샘플 채팅이에요'], ['샘플목회자', 'host', '오늘 샘플 말씀을 함께해요'], ['아주아주긴샘플닉네임을가진시청자입니다', '', '닉네임이 길어도 한 줄에서 말줄임이 되고 본문은 줄바꿈이 잘 되는지 보는 긴 샘플 채팅 메시지예요'], ['샘플닉네임3', '', '샘플 후원 메시지예요', 1], ['샘플매니저1', 'mgr', '샘플 매니저 메시지예요'], ['샘플관리자1', 'adm', '샘플 관리자 안내예요'], ['샘플내닉네임', 'me', '내가 쓴 샘플 채팅이에요'], ['샘플닉네임5', '', 'https-샘플-아주긴-문자열-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', 0, ['숨김', 'adm']], ['샘플닉네임4', '', '샘플 응원 메시지예요', 1], ['샘플닉네임6', '', '마지막 샘플 채팅이에요', 0, ['이번 방송 차단', 'mgr']]];
+  var CH = [['샘플닉네임1', '', '안녕하세요, 샘플 채팅이에요'], ['샘플목회자', 'host', '오늘 샘플 말씀을 함께해요'], ['아주아주긴샘플닉네임을가진시청자입니다', '', '닉네임이 길어도 한 줄에서 말줄임이 되고 본문은 줄바꿈이 잘 되는지 보는 긴 샘플 채팅 메시지예요'], ['샘플닉네임3', '', '샘플 후원 메시지예요', 1], ['샘플매니저1', 'mgr', '샘플 매니저 메시지예요'], ['샘플관리자1', 'adm', '샘플 관리자 안내예요'], ['샘플내닉네임', 'me', '내가 쓴 샘플 채팅이에요'], ['샘플닉네임5', '', 'https-샘플-아주긴-문자열-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', 0, ['숨김', 'adm']], ['샘플닉네임4', '', '샘플 응원 메시지예요', 1], ['샘플닉네임6', '', '마지막 샘플 채팅이에요', 0, ['이번 방송 차단', 'mgr']], ['샘플닉네임2', '', '운영사가 가린 샘플 메시지예요', 0, ['운영사 가림 · 외부 후원 유도', 'op']]];
   var DN = [['샘플닉네임3', '샘플 후원 메시지예요'], ['샘플닉네임4', '샘플 응원 메시지예요'], ['샘플닉네임7', '샘플 감사 메시지예요'], ['샘플닉네임8', '긴 샘플 후원 메시지가 두세 줄로 이어질 때 어떻게 보이는지 확인하는 문장이에요'], ['샘플닉네임9', '샘플 기도 요청이에요'], ['샘플닉네임10', '샘플 축복 메시지예요'], ['샘플닉네임11', '샘플 격려 메시지예요'], ['샘플닉네임12', '샘플 인사 메시지예요'], ['샘플닉네임13', '샘플 응원 메시지예요']];
-  function chatRow(m, i) { // m[4]=[상태 글자, 처리한 사람 mgr|adm]: 이미 숨김·차단된 샘플
+  // 한 줄형: 닉네임 → 역할 → 나 → 본문 → 관리 정보 라벨(줄 끝, 숨김·차단 .off / 운영사 가림 .bad). PC·모바일 목록이 같은 줄을 쓴다(data-s 로 함께 갱신)
+  function mark(id, z) { return '<span class="tag mark ' + (z && z[1] === 'op' ? 'bad' : 'off') + '" data-s="' + id + '"' + (z ? '>' + z[0] : ' hidden>') + '</span>'; }
+  function chatRow(m, i) { // m[4]=[상태 글자, 처리한 사람 mgr|adm|op]: 이미 숨김·차단·가림된 샘플
     var id = 'c' + i, don = m[3], r = m[1], z = m[4]; MSG[id] = [m[0], m[2]]; if (z) BY[id] = z[1];
-    return '<li class="' + (don ? 'don' : '') + (z ? ' dim' : '') + '"><div class="mc-b"><div class="mc-n"><strong class="nm ' + (r ? 'r-' + r : '') + '">' + m[0] + '</strong>' + (r ? '<span class="tag">' + ROLEL[r] + '</span>' : '') + (don ? '<span class="tag dn">후원</span>' : '') + '<span class="tag" id="s-' + id + '"' + (z ? '>' + z[0] : ' hidden>') + '</span></div><p class="mc-t">' + m[2] + '</p></div>' +
-      '<button class="btn ib mm' + (r && r !== 'me' ? ' staff' : '') + '" type="button" data-m="' + id + '"' + (r === 'me' ? ' data-me="1"' : '') + ' aria-label="' + m[0] + ' 메시지 관리">⋯</button></li>';
+    return '<li class="lc-row' + (don ? ' don' : '') + (z ? ' dim' : '') + '"><p class="lc-msg"><strong class="nm' + (r ? ' r-' + r : '') + '"' + (don ? '' : ' data-nc="' + window.nickTone(m[0]) + '"') + '>' + m[0] + '</strong>' + (r && r !== 'me' ? '<span class="tag">' + ROLEL[r] + '</span>' : '') + (r === 'me' ? '<span class="tag me">나</span>' : '') + (don ? '<span class="tag dn">후원</span>' : '') + '<span class="lc-body">' + m[2] + '</span>' + mark(id, z) + '</p>' +
+      '<button class="btn ib mm' + (r && r !== 'me' ? ' staff' : '') + '" type="button" data-m="' + id + '"' + (r === 'me' ? ' data-me="1"' : '') + ' aria-label="' + m[0] + ' 메시지 관리" title="메시지 관리">⋯</button></li>';
   }
   function donRow(m, i) {
     var id = 'd' + i; MSG[id] = [m[0], m[1]];
-    return '<li class="don"><div class="mc-b"><div class="mc-n"><strong class="nm">' + m[0] + '</strong><span class="tag dn">후원</span></div><p class="mc-t">' + m[1] + '</p></div><span class="ck-w"><button class="btn ck" type="button" aria-label="' + m[0] + ' 후원 메시지 확인">확인</button></span></li>'; // 예배+대시보드 확인(dm=dash)에서만 보임(CSS)
+    return '<li class="lc-row don"><p class="lc-msg"><strong class="nm">' + m[0] + '</strong><span class="tag dn">후원</span><span class="lc-body">' + m[1] + '</span></p><span class="ck-w"><button class="btn ck" type="button" aria-label="' + m[0] + ' 후원 메시지 확인">확인</button></span></li>'; // 예배+대시보드 확인(dm=dash)에서만 보임(CSS)
   }
-  $('c-list').innerHTML = CH.map(chatRow).join(''); $('d-list').innerHTML = DN.map(donRow).join('');
+  $('c-list').innerHTML = $('chat-list').innerHTML = CH.map(chatRow).join(''); $('d-list').innerHTML = DN.map(donRow).join('');
   function fit() { // 모바일: 상태 줄 높이(하위 탭 sticky 위치)와 목록 높이(화면 − 위쪽 요소 − 하단 탭 56px)
     document.documentElement.style.setProperty('--slh', $('sl').offsetHeight + 'px');
-    ['c', 'd'].forEach(function (k) { var e = $(k + '-scroll'); if (e.offsetParent) e.style.setProperty('--lcf', Math.max(240, window.innerHeight - (e.getBoundingClientRect().top + window.scrollY) - 56) + 'px'); });
+    ['c', 'd'].forEach(function (k) { var e = $(k + '-scroll'); if (e.offsetParent) e.style.setProperty('--lcf', Math.max(k === 'c' ? 140 : 240, window.innerHeight - (e.getBoundingClientRect().top + window.scrollY) - 56 - (k === 'c' ? $('chat-send').offsetHeight : 0)) + 'px'); });
   }
   function note(err, stale) { // 목업 act:fail → 오류 줄, act:stale → '이미 바뀌었어요' 줄(동작은 그대로 적용)
     $(err).hidden = d.act !== 'fail'; if (stale) $(stale).hidden = d.act !== 'stale'; return d.act !== 'fail';
@@ -219,6 +232,9 @@
     var cl = d.chat === 'closed';
     $('chat-t').textContent = cl ? '채팅 닫힘' : d.chat === 'slow' ? '채팅 열림 · 느린 모드' : '채팅 열림';
     $('chat-tg').textContent = cl ? '채팅 열기' : '채팅 닫기'; $('slow').disabled = cl; $('slow').setAttribute('aria-pressed', String(d.chat === 'slow'));
+    var rn = d.role === 'mgr' ? '매니저' : d.role === 'owner' ? '방송자' : '관리자';
+    $('send-role').textContent = rn; $('chat-in').placeholder = rn + '로 보내기'; $('chat-in').disabled = $('chat-go').disabled = cl;
+    $('send-h').textContent = cl ? '채팅이 닫혀 있어요. 열면 보낼 수 있어요' : '계좌번호나 연락처 같은 개인 정보는 입력할 수 없어요.'; $('send-h').classList.toggle('hint', !cl);
     // 모바일 보기(767px 이하 CSS가 보이게 함)
     $('sl-mode').textContent = w ? '예배 방송' : '일반 방송'; $('sl-why').textContent = why; $('sl-why').hidden = !why;
     if (d.act === 'ok') ['sl-err', 'sl-stale', 'cs-err', 'cs-stale', 're-err'].forEach(function (i) { $(i).hidden = true; });
@@ -241,7 +257,7 @@
       if (!p) { p = document.createElement('span'); p.className = 'pill'; p.setAttribute('aria-hidden', 'true'); t.appendChild(p); }
       p.textContent = n > 99 ? '99+' : n; t.setAttribute('aria-label', lb + ', 새 항목 ' + (n > 99 ? '99개 이상' : n + '개'));
     });
-    if (lastSt !== st) { lastSt = st; unread = 0; $('m-new').hidden = true; ['c', 'd'].forEach(function (k) { var b = $(k + '-scroll'); requestAnimationFrame(function () { b.scrollTop = b.scrollHeight; }); }); }
+    if (lastSt !== st) { lastSt = st; nbHide(); ['c', 'd'].forEach(function (k) { var b = $(k + '-scroll'); requestAnimationFrame(function () { b.scrollTop = b.scrollHeight; }); }); }
     fit();
     if (d.end === 'done' && !done) { done = true; var h = document.querySelector('[aria-label="방송 요약"] h1'); h.tabIndex = -1; h.focus(); }
     // 대화상자
@@ -268,8 +284,10 @@
   function openMsg(x) {
     cur = x.dataset.m; var li = x.closest('li'), mob = x.classList.contains('mm'), dim = mob && li.classList.contains('dim'), me = x.dataset.me === '1', okU = d.role !== 'mgr' || BY[cur] === 'mgr';
     ['show', 'all'].forEach(function (v) { R(v).closest('label').style.display = me ? 'none' : ''; }); // 내 메시지는 차단 선택지 없음
-    $('lb-undo').style.display = dim ? '' : 'none'; R('undo').disabled = !okU; $('undo-why').hidden = !(dim && !okU);
-    (dim && okU ? R('undo') : R('hide')).checked = true;
+    var op = BY[cur] === 'op'; // 운영사 가림은 방송국에서 풀 수 없다(숨기기·해제 없음)
+    R('hide').closest('label').style.display = op ? 'none' : ''; $('op-why').hidden = !op;
+    $('lb-undo').style.display = dim && !op ? '' : 'none'; R('undo').disabled = !okU; $('undo-why').hidden = !(dim && !okU && !op);
+    (op ? R('show') : dim && okU ? R('undo') : R('hide')).checked = true;
     $('msg-nick').textContent = MSG[cur][0]; $('msg-body').textContent = MSG[cur][1]; $('msg-err').hidden = true; $('ban-dlg')._opener = null; open('msg-dlg', 'dlg', 'msg', x);
   }
   document.addEventListener('click', function (e) { var x = e.target.closest('[data-m]'); if (x) openMsg(x); });
@@ -279,7 +297,7 @@
     if (a === 'all') { $('ban-dlg')._opener = this; d.dlg = 'ban'; window.mockRender(); return; }
     tag(a); d.dlg = 'closed'; $('msg-dlg').close(); window.mockRender();
   };
-  function tag(a) { var t = $('s-' + cur); t.textContent = { hide: '숨김', show: '이번 방송 차단', all: '방송국 전체 차단' }[a] || ''; t.hidden = a === 'undo'; if (t.closest('li')) t.closest('li').classList.toggle('dim', a !== 'undo'); if (a === 'undo') delete BY[cur]; else BY[cur] = d.role === 'mgr' ? 'mgr' : 'adm'; }
+  function tag(a) { document.querySelectorAll('[data-s="' + cur + '"]').forEach(function (t) { t.textContent = { hide: '숨김', show: '이번 방송 차단', all: '방송국 전체 차단' }[a] || ''; t.hidden = a === 'undo'; t.closest('li').classList.toggle('dim', a !== 'undo'); }); if (a === 'undo') delete BY[cur]; else BY[cur] = d.role === 'mgr' ? 'mgr' : 'adm'; }
   $('ban-ok').onclick = function () { tag('all'); busy = true; d.dlg = 'closed'; $('ban-dlg').close(); $('msg-dlg').close(); busy = false; window.mockRender(); };
   $('end-ok').onclick = function () {
     d.end = 'wait'; busy = true; $('end-dlg').close(); busy = false; window.mockRender();
@@ -302,15 +320,25 @@
   $('m-ask-ok').onclick = function () { if (!note('cs-err', 'cs-stale')) return; $('m-ask').hidden = true; d.chat = 'closed'; window.mockRender(); $('m-chat-tg').focus(); };
   $('chat-dlg').addEventListener('close', function () { $('m-ask').hidden = true; $('cs-err').hidden = $('cs-stale').hidden = true; if (this._opener && document.contains(this._opener)) this._opener.focus(); });
   $('d-list').addEventListener('click', function (e) { var b = e.target.closest('.ck'); if (!b) return; var li = b.closest('li'), t = document.createElement('span'); t.className = 'ck-done'; t.textContent = '확인함'; b.replaceWith(t); li.tabIndex = -1; li.focus(); }); // 목업: 확인 방식은 임시 설정(dm)
-  var cs = $('c-scroll');
-  function atEnd() { return cs.scrollHeight - cs.scrollTop - cs.clientHeight < 40; }
-  cs.addEventListener('scroll', function () { if (atEnd()) { unread = 0; $('m-new').hidden = true; } });
-  $('m-new').onclick = function () { cs.scrollTop = cs.scrollHeight; };
+  // 새 채팅 띠: 보이는 목록(767 이하 모바일 #c-scroll, 그 위 PC #chat-list) 하나로 unread 를 센다. 1개부터 표시, 99+, 숨김 처리된 줄도 센다
+  var cs = $('c-scroll'), mob = window.matchMedia('(max-width: 767px)');
+  function box() { return mob.matches ? cs : $('chat-list'); }
+  function nbBtn() { return mob.matches ? $('nb-m') : $('nb-d'); }
+  function atEnd(el) { return el.scrollHeight - el.scrollTop - el.clientHeight < 40; }
+  function nbHide() { unread = 0; $('nb-m').hidden = $('nb-d').hidden = true; $('nb-say').textContent = ''; }
+  function nbShow(li) {
+    var b = nbBtn(), first = b.hidden, n = unread > 99 ? '99+' : String(unread), nm = li.querySelector('.nm');
+    b.querySelector('.nb-pre').innerHTML = '<strong class="' + nm.className + '"' + (nm.dataset.nc ? ' data-nc="' + nm.dataset.nc + '"' : '') + '>' + nm.textContent + '</strong>' + li.querySelector('.lc-body').textContent;
+    b.querySelector('.nb-n').textContent = n; b.setAttribute('aria-label', '새 채팅 ' + n + '개, 맨 아래로'); b.hidden = false;
+    if (first) $('nb-say').textContent = '새 채팅이 있어요';
+  }
+  [cs, $('chat-list')].forEach(function (el) { el.addEventListener('scroll', function () { if (el === box() && atEnd(el)) nbHide(); }); });
+  ['nb-m', 'nb-d'].forEach(function (i) { $(i).onclick = function () { var el = box(); el.scrollTo({ top: el.scrollHeight, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); nbHide(); el.focus(); }; });
   $('m-sim').onclick = function () { // 새 채팅·후원 메시지 한 건씩 도착
-    seq++; var i = 100 + seq, was = atEnd();
-    $('c-list').insertAdjacentHTML('beforeend', chatRow(['샘플신규' + seq, '', '새로 도착한 샘플 채팅이에요 ' + seq], i));
+    seq++; var i = 100 + seq, el = box(), was = atEnd(el), row = chatRow(['샘플신규' + seq, '', '새로 도착한 샘플 채팅이에요 ' + seq], i);
+    $('c-list').insertAdjacentHTML('beforeend', row); $('chat-list').insertAdjacentHTML('beforeend', row);
     $('d-list').insertAdjacentHTML('beforeend', donRow(['샘플신규후원' + seq, '새로 도착한 샘플 후원 메시지예요'], i));
-    if (st !== 'chat') cnt.chat++; else if (was) cs.scrollTop = cs.scrollHeight; else { unread++; $('m-new').textContent = '새 채팅 ' + unread + '개 ↓'; $('m-new').hidden = false; }
+    if (st !== 'chat') cnt.chat++; else if (was) el.scrollTop = el.scrollHeight; else { unread++; nbShow(el.querySelector('li:last-child')); }
     if (st !== 'don' && can()) cnt.don++;
     window.mockRender();
   };

@@ -47,22 +47,25 @@
     <h2>디자인 토큰</h2>
     <div class="tw"><table>
       <tr><th>토큰</th><th>라이트</th><th>다크</th><th>쓰임</th></tr>
-      <tr><td>--bg</td><td>#FAF8F3</td><td>#0B0B0C</td><td>바탕 (아이보리/검정 중립)</td></tr>
-      <tr><td>--bg-sub</td><td>#F1EEE6</td><td>#1D1D1F</td><td>보조 면, 스켈레톤, 오늘의 말씀 카드</td></tr>
-      <tr><td>--text</td><td>#2A2926</td><td>#E4E3DF</td><td>본문</td></tr>
-      <tr><td>--muted</td><td>#625F57</td><td>#A2A19C</td><td>보조 글</td></tr>
-      <tr><td>--line</td><td>#E2DED3</td><td>#2C2C2F</td><td>얇은 구분선</td></tr>
-      <tr><td>--accent</td><td><span class="sw" style="background:#0F6B4A"></span>#0F6B4A</td><td><span class="sw" style="background:#5FD39E"></span>#5FD39E</td><td>포인트 1색 (깊은 초록, 성공색 겸용). 주 버튼, 선택 상태, 현재 위치</td></tr>
-      <tr><td>--pri-bg / --pri-fg</td><td><span class="sw" style="background:#0F6B4A"></span>#0F6B4A / #FFFFFF</td><td><span class="sw" style="background:#5FD39E"></span>#5FD39E / #04170E</td><td>주 버튼 채움과 그 위 글자(화면당 1개). 초록은 주 버튼·성공·선택 컨트롤 채움에만</td></tr>
-      <tr><td>--info</td><td><span class="sw" style="background:#1D4ED8"></span>#1D4ED8</td><td><span class="sw" style="background:#7AA7FF"></span>#7AA7FF</td><td>링크·정보·안내, 고스트 버튼 글자, 처리 중 상태</td></tr>
+      <tr><td>--bg / --s1</td><td><span class="sw" style="background:#FFFFFF"></span>#FFFFFF</td><td><span class="sw" style="background:#0D1014"></span>#0D1014 / #161A20</td><td>바탕 / 카드·패널·대화상자</td></tr>
+      <tr><td>--s2 (--bg-sub)</td><td><span class="sw" style="background:#F3F4F6"></span>#F3F4F6</td><td><span class="sw" style="background:#1F242B"></span>#1F242B</td><td>보조 면, 호버, 표 머리, 스켈레톤, 검색 알약</td></tr>
+      <tr><td>--strong / --text / --muted</td><td>#16181B / #2B2E33 / #5B606B</td><td>#F4F5F7 / #DFE1E6 / #A0A4AD</td><td>제목 / 본문 / 보조 글</td></tr>
+      <tr><td>--line / --edge</td><td>#E3E5E9 / #868B95</td><td>#2C323A / #6A6E78</td><td>얇은 구분선 / 입력칸 테두리</td></tr>
+      <tr><td>--accent / --accent-ink</td><td><span class="sw" style="background:#00777F"></span>#00777F / #006670</td><td><span class="sw" style="background:#2EE6E0"></span>#2EE6E0 / #2EE6E0</td><td>포인트(틸). 선택 글자, 링크성 이동, 포커스 링. 옅은 바탕(--accent-bg) 위 글자는 --accent-ink. --info·--blue는 별칭</td></tr>
+      <tr><td>--accent-hi → --accent-hi-2 (--grad-vivid)</td><td><span class="sw" style="background:linear-gradient(135deg,#00A0B0,#3A8DFF)"></span>#00A0B0 → #3A8DFF</td><td><span class="sw" style="background:linear-gradient(135deg,#2EE6E0,#5AB0FF)"></span>#2EE6E0 → #5AB0FF</td><td>장식 전용: 로고·선택 밑줄 2px·구역 막대·레일 선택 막대 3px(글자색·굵기 변화와 함께)</td></tr>
+      <tr><td>--accent-bg → --accent-bg-2</td><td><span class="sw" style="background:#D6F5F6"></span>#D6F5F6 → #E2EEFF</td><td><span class="sw" style="background:#09393F"></span>#09393F → #0E2D50</td><td>홈 대표 영역 받침·레일 선택·"구독 중"·카테고리 알약(글자 --accent-ink)</td></tr>
+      <tr><td>--pri-a → --pri-b (--grad-pri) / --pri-fg</td><td><span class="sw" style="background:linear-gradient(135deg,#00818B,#1C6FDB)"></span>#00818B → #1C6FDB / #FFFFFF</td><td><span class="sw" style="background:linear-gradient(135deg,#2EE6E0,#5AB0FF)"></span>#2EE6E0 → #5AB0FF / #0E0F12</td><td>주 버튼·구독 버튼 채움(화면당 1개) + 그림자 --glow. 호버는 --pri-a-h → --pri-b-h 로 색 교체(라이트 #00777F → #1A66CC, 다크 #5CEFEA → #7CC2FF)</td></tr>
+      <tr><td>--ok</td><td><span class="sw" style="background:#0F6B4A"></span>#0F6B4A</td><td><span class="sw" style="background:#5FD39E"></span>#5FD39E</td><td>성공·완료</td></tr>
+      <tr><td>--wip</td><td><span class="sw" style="background:#1D4ED8"></span>#1D4ED8</td><td><span class="sw" style="background:#7AA7FF"></span>#7AA7FF</td><td>처리 중(성공색·포인트와 구분하는 파랑)</td></tr>
       <tr><td>--warn</td><td><span class="sw" style="background:#8A5A00"></span>#8A5A00</td><td><span class="sw" style="background:#E8B64C"></span>#E8B64C</td><td>후원·열매·대기·주의</td></tr>
-      <tr><td>--host</td><td><span class="sw" style="background:#0E7490"></span>#0E7490</td><td><span class="sw" style="background:#5CC8DD"></span>#5CC8DD</td><td>인증 배지·방송국 목록의 방송자 태그(청록)</td></tr>
-      <tr><td>--danger</td><td>(styles.css 참고)</td><td>(styles.css 참고)</td><td>오류 글자 전용 (포인트 아님)</td></tr>
+      <tr><td>--live / --live-fg</td><td><span class="sw" style="background:#D42B30"></span>#D42B30 / #C4262B</td><td><span class="sw" style="background:#D42B30"></span>#D42B30 / #FF6B63</td><td>LIVE 배지·링 / 방송 중 시간 글자</td></tr>
+      <tr><td>--danger</td><td><span class="sw" style="background:#B3261E"></span>#B3261E</td><td><span class="sw" style="background:#FF8A80"></span>#FF8A80</td><td>오류·위험(포인트 아님)</td></tr>
+      <tr><td>--cert / --host</td><td>--strong 글자 + --s2 면</td><td>같음</td><td>인증 배지·방송자 태그(중립, 아이콘 유지)</td></tr>
     </table></div>
     <ul style="margin-top:16px">
-      <li>글꼴: 제목 Sora, 본문 Noto Sans KR(팔레트 3 Emerald, mock.js가 주입). 본문 17px.</li>
-      <li>카드·패널 모서리 14~18px, 버튼은 알약형. 터치 타겟 최소 48px. 버튼은 화면당 채움 1개, 나머지는 글자형.</li>
-      <li>상태 태그는 점+글자로 통일: 접수·대기 <code>.wait</code>(앰버), 처리 중 <code>.wip</code>(파랑), 완료 <code>.ok</code>(초록), 불가·반려 <code>.bad</code>(빨강), 종료 <code>.off</code>(회색). 탭·칩 선택은 --strong 글자+2px 밑줄. 채팅방 역할색·후원 금색은 채팅 전용 토큰이다.</li>
+      <li>글꼴: 제목 Sora, 본문 Noto Sans KR(mock.js가 주입). 본문 17px.</li>
+      <li>카드·패널 모서리 14~18px, 버튼은 알약형. 터치 타겟 최소 48px. 버튼은 화면당 채움 1개, 구독은 주 버튼과 같은 채움(후원이 열리기 전까지), 나머지는 글자형(본문색).</li>
+      <li>상태 태그는 점+글자로 통일: 접수·대기 <code>.wait</code>(앰버), 처리 중 <code>.wip</code>(파랑), 완료 <code>.ok</code>(초록), 불가·반려 <code>.bad</code>(빨강), 종료 <code>.off</code>(회색). 탭·칩 선택은 --accent 글자+2px 그라데이션 밑줄, 왼쪽 레일 선택은 --s2 면+--accent 글자. 채팅방 역할색·후원 금색은 채팅 전용 토큰이다.</li>
       <li>상태는 색만으로 구분하지 않고 텍스트를 함께 둔다. 점+글자 또는 "선택됨" 같은 글자를 병기.</li>
       <li>다이얼: VARIANCE 3, MOTION 2(hover와 active의 1px 이동뿐), DENSITY 5.</li>
       <li>목록의 방송 이미지는 Unsplash 무료 사진(img/)이며 실제 방송이 아니다.</li>

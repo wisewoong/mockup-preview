@@ -64,7 +64,7 @@
             </dl></section>
 
           <section class="panel" aria-labelledby="h-mm" id="mismatch"><h2 id="h-mm">방송 불일치·강제 종료</h2>
-            <p class="muted small">방송 시작·종료는 공급자의 인증된 이벤트로 확정해요. 이벤트와 공급자 상태 조회(워치독)가 어긋난 방송만 여기에 올라와요. 어긋난 상태가 풀리지 않을 때만 운영자가 강제 종료해요. 권한 범위 <span class="slot">일반 운영자 가능 여부 미정</span></p>
+            <p class="muted small">방송 시작·종료는 공급자의 인증된 이벤트로 확정해요. 이벤트와 공급자 상태 조회(워치독)가 어긋난 방송만 여기에 올라와요. 운영 조치 종료는 <a href="monitoring.html">모니터링</a>에서도 할 수 있어요. 권한 범위 <span class="slot">일반 운영자 가능 여부 미정</span></p>
             <ul class="plain" style="margin-top:8px" aria-label="방송 불일치 목록 (샘플)"><li class="stack" style="padding:12px 0;border-top:1px solid var(--line)"><p><strong>샘플 라이브 제목 1</strong> <span class="fk-st"><span class="tag bad">불일치</span></span></p><p class="small muted">내부 상태 방송 중 · 공급자 상태 종료 · 감지 샘플 시각</p><p class="fk-act"><button class="btn danger" type="button" data-fk="샘플 라이브 제목 1" data-s="내부 방송 중 · 공급자 종료">강제 종료</button></p></li><li class="stack" style="padding:12px 0;border-top:1px solid var(--line)"><p><strong>샘플 라이브 제목 2</strong> <span class="fk-st"><span class="tag wait">보정 대기</span></span></p><p class="small muted">내부 상태 예정 · 공급자 상태 송출 중 · 감지 샘플 시각</p><p class="fk-act"><button class="btn danger" type="button" data-fk="샘플 라이브 제목 2" data-s="내부 예정 · 공급자 송출 중">강제 종료</button></p></li></ul>
             <p class="help">보정 대기는 자동 재확인을 기다리는 상태예요 <span class="slot">자동 재확인 시간</span></p>
             <p class="help" id="fk-why" hidden>최고 관리자만 강제 종료할 수 있어요 <span class="slot">권한 범위 미정</span></p>

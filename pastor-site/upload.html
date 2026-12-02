@@ -6,7 +6,7 @@
 <title>영상 올리기 - 말씀ON 목회자</title>
 <link rel="stylesheet" href="styles.css">
 </head>
-<body data-default="role:owner step:1 s:normal l:empty pr:run rt:need">
+<body data-default="role:owner step:1 s:normal l:empty pr:run rt:need th:auto">
 <!-- 촬영 후 업로드. 사용자 결정 전: 이어서 올리기·지금 촬영(넣지 않음), 모바일 화면 닫음 경고, 권리 확인 저장 주체(소유자만으로 가정), 관리자 권한 -->
 <header id="site-header" data-active="videos"></header>
 
@@ -19,6 +19,7 @@
     <button data-set="s:normal">정상</button><button data-set="s:badfile">파일 거절</button><button data-set="s:paused">중단</button><button data-set="s:fail">실패</button><button data-set="s:procfail">처리 실패</button><button data-set="s:reject">서버 거절</button>
   </div>
   <div class="group"><b>처리</b><button data-set="pr:run">처리 중</button><button data-set="pr:done">준비 완료</button><b>권리 확인</b><button data-set="rt:need">필요</button><button data-set="rt:done">완료</button></div>
+  <div class="group"><b>썸네일</b><button data-set="th:making">장면 고르는 중</button><button data-set="th:auto">자동 장면</button><button data-set="th:own">직접 올림</button><button data-set="th:off">뺌</button><button data-set="th:none">장면 못 읽음</button></div>
   <div class="group"><b>최근 목록</b><button data-set="l:empty">0건</button><button data-set="l:normal">있음</button><button data-set="l:loading">로딩</button><button data-set="l:partial">부분 실패</button></div>
   <p class="muted">사용자 결정 전: 이어서 올리기, "지금 촬영"(넣지 않음), 모바일 화면 닫음 경고, 권리 확인 저장 주체(소유자만으로 가정), 관리자의 콘텐츠 관리 범위. 한도·권리 확인 본문은 확정 전 슬롯입니다.</p>
 </div></div>
@@ -34,6 +35,7 @@
   <div class="empty"><p><button class="btn primary block" type="button" data-set="step:2">파일 선택</button></p>
     <p class="small muted hide-m">여기로 파일을 끌어다 놓아도 돼요.</p><p class="small muted hide-d">갤러리나 카메라 앱이 열려요.</p></div>
   <p class="help">올릴 수 있는 형식 <span class="slot">F1</span> · 최대 <span class="slot">F2</span> · 최대 길이 <span class="slot">F3</span></p>
+  <p class="help">OBS 녹화는 '녹화 파일 리먹스'로 MP4로 바꿔 올리면 재생이 빨리 시작돼요.</p>
   <p class="err" role="alert" data-show="s=badfile">이 파일은 올릴 수 없어요. 형식·크기·길이를 확인하거나, 읽을 수 없는 파일이면 다른 파일을 골라 주세요.</p>
 </section>
 
@@ -44,6 +46,17 @@
     <label class="field"><span class="label">제목 (필수)</span><input class="input" id="ttl" value="설교_1114" aria-describedby="why"></label>
     <label class="field"><span class="label">카테고리 (필수)</span><select class="input" id="cat"><option>설교</option><option>예배</option><option>강해</option><option>찬양</option></select><span class="help">마지막으로 쓴 값이에요</span></label>
     <label class="field"><span class="label">설명 (선택)</span><textarea class="input" rows="3"></textarea></label>
+    <div class="field"><span class="label">썸네일 (선택)</span>
+      <p class="small muted" role="status" data-show="th=making">영상에서 장면을 고르는 중이에요</p>
+      <div class="preview" style="padding:0;overflow:hidden" data-show="th=auto|own"><img src="../user-site/img/chapel.jpg" alt="썸네일 미리보기" style="width:100%;height:100%;object-fit:cover;display:block"></div>
+      <p class="help" data-show="th=auto">영상에서 자동으로 고른 장면(<span class="slot">0:12</span>)이에요. 따로 고르지 않으면 이 장면을 써요.</p>
+      <p class="help" data-show="th=own">직접 올린 이미지를 써요.</p>
+      <p class="help" data-show="th=off">썸네일 없이 올려요.</p>
+      <p class="help" data-show="th=none">썸네일 없음 · 이 브라우저에서는 영상 장면을 읽지 못했어요. 이미지를 직접 올릴 수 있어요.</p>
+      <label class="field" data-show="th=auto|own|off"><span class="label">다른 장면 고르기 · <span class="slot">0:12</span></span><input type="range" min="0" max="2530" value="12" style="accent-color:var(--accent)"></label>
+      <p class="row"><label class="btn lnk">직접 올리기<input class="sr" type="file" accept="image/jpeg,image/png" aria-describedby="th-h"></label><button class="btn bad" type="button" data-show="th=auto|own" data-set="th:off">빼기</button></p>
+      <p class="help" id="th-h">JPEG·PNG, 2MB 이하, 가로로 긴 이미지(16:9 권장).</p>
+    </div>
     <p><span class="label">공개 범위</span> <strong>비공개 · 권리 확인 후 공개할 수 있어요</strong></p>
     <p><button class="btn primary" type="button" id="up" aria-describedby="why">올리기 시작</button></p>
     <p class="help" id="why"></p>

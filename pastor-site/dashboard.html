@@ -6,7 +6,7 @@
 <title>대시보드 - 말씀ON 목회자</title>
 <link rel="stylesheet" href="styles.css">
 </head>
-<body data-default="role:owner s:normal auth:verified adj:on live:off">
+<body data-default="role:owner s:normal auth:verified adj:on live:off op:none">
 <!-- 대시보드. 사용자 결정 전: 관리자의 인증 신청 가능 여부. 구성원 첫 화면·제한 중 방송은 확정 -->
 <header id="site-header" data-active="dashboard"></header>
 
@@ -19,10 +19,14 @@
     <button data-set="auth:verified">인증됨</button><button data-set="auth:review">심사 중</button><button data-set="auth:none">미인증</button><button data-set="auth:rejected">반려</button><button data-set="auth:revoked">해제·정지</button><button data-set="auth:transfer">소유자 교체 직후</button>
   </div>
   <div class="group"><b>방송</b><button data-set="live:off">방송 안 함</button><button data-set="live:on">방송 중</button><button data-set="adj:on">조정 알림 있음</button><button data-set="adj:off">조정 알림 없음</button></div>
+  <div class="group"><b>운영 조치</b><button data-set="op:none">없음</button><button data-set="op:blinded">가려짐</button><button data-set="op:forced">강제 종료</button></div>
   <p class="muted">사용자 결정 전: 관리자의 인증 신청 가능 여부(권고: 불가), 관리자 부분 부여. 확정: 구성원 첫 화면(방송국 1개면 이 화면, 2개 이상이면 선택 목록, AC-21), 제한(LIMITED)은 운영자가 고른 제한 항목 조합이라 막히는 기능은 항목별로 달라요(05 문서 Q8~11·Q23). 확정(2026-11-15 추천 반영): 자동 녹화 영상의 권리 확인은 영상 올리기 목록의 [권리 확인하기]에서 받아요(새 화면 없음).</p>
 </div></div>
 
-<main class="wrap"><div class="col">
+<main class="wrap"><div class="col wide">
+<!-- 운영 조치 알림(매니저 포함). 자동으로 사라지지 않는다 -->
+<div class="notice danger" role="status" data-show="op=blinded"><strong>운영 조치로 시청자에게 영상이 가려졌어요</strong><p>송출은 계속되고 있어요. 시청자는 영상과 채팅을 볼 수 없어요.</p><dl><dt>사유</dt><dd>외부 후원 유도</dd><dt>설명</dt><dd>샘플 설명: 화면에 계좌번호 안내가 노출됐어요.</dd><dt>조치 시각</dt><dd><span class="slot">일시</span></dd></dl><p><a href="sanctions.html?kind=blind-live" data-show="role=owner|adm0|admall">제재 안내 ›</a> <span aria-disabled="true">이의제기 접수는 아직 할 수 없어요</span></p></div>
+<div class="notice danger" role="status" data-show="op=forced"><strong>운영 조치로 방송이 종료됐어요</strong><p>이 방송은 다시 송출할 수 없어요. 녹화본이 있으면 비공개로 남아요. <a href="live-start.html">새 방송 준비 ›</a></p><dl><dt>사유</dt><dd>외부 후원 유도</dd><dt>설명</dt><dd>샘플 설명: 화면에 계좌번호 안내가 노출됐어요.</dd><dt>조치 시각</dt><dd><span class="slot">일시</span></dd></dl><p><a href="sanctions.html?kind=force" data-show="role=owner|adm0|admall">제재 안내 ›</a> <span aria-disabled="true">이의제기 접수는 아직 할 수 없어요</span></p></div>
 <section data-show="role=mgr">
   <h1>내 역할</h1>
   <p style="margin-top:8px">샘플 방송국 <span class="tag mgr">매니저</span></p>
@@ -45,6 +49,16 @@
   <div class="notice danger" role="alert" data-show="s=suspended"><strong>방송국이 정지되었어요</strong><p>사유와 이의제기 방법은 알림에서 볼 수 있어요. <a href="notifications.html">알림에서 보기 ›</a></p></div>
   <div class="notice danger" role="alert" data-show="s=closed"><strong>방송국이 폐쇄되었어요</strong><p>폐쇄된 방송국에서는 방송과 영상 올리기를 할 수 없어요.</p></div>
   <div class="notice" data-show="role=owner|admall adj=on"><strong>후원 설정이 조정되었어요</strong><p>운영사 한도가 바뀌어 설정이 자동으로 조정됐어요.</p><p style="margin-top:8px"><a class="btn lnk" href="donation-settings.html?adj=on">후원 설정 보기</a></p></div>
+  <!-- 방송 중일 때만 "오늘 할 일" 위에 보이는 방송 상태 카드(평소에는 아래 방송 상태 카드) -->
+  <section class="panel live-card" aria-labelledby="h-live-on" data-show="live=on role=owner|admall s=normal|new|limited|suspended|closed">
+    <div class="preview"><img src="../user-site/img/sanctuary.jpg" alt="내 방송 화면 예시"></div>
+    <div>
+      <h2 id="h-live-on">방송 상태</h2>
+      <p><strong class="live-on">방송 중</strong> · 경과 <strong>1시간 12분</strong> · 시청자 <strong>128명</strong></p>
+      <div data-show="s=normal|limited|suspended|closed"><p class="muted small">예정 방송 <strong>샘플 예정 방송 제목</strong> · 내일 20:00</p><p class="muted small">최근 영상 <strong>샘플 영상 제목</strong> <span class="tag ok">준비 완료</span></p></div>
+      <p style="margin-top:12px"><a class="btn primary" href="live-control.html">송출 관리</a></p>
+    </div>
+  </section>
   <section class="panel todo" aria-labelledby="h-todo">
     <h2 id="h-todo">오늘 할 일</h2>
     <div data-show="s=normal|limited|suspended|closing|closed|error">
@@ -56,9 +70,8 @@
     <div class="empty" data-show="s=new"><p><strong>오늘 할 일이 없어요</strong></p></div>
   </section>
   <section class="panel" data-show="s=new"><h2>첫 방송을 준비해 보세요</h2><div class="row" style="margin-top:8px"><a class="btn lnk" href="live-start.html" data-show="role=owner|admall">라이브 시작</a><a class="btn lnk" href="upload.html">영상 올리기</a></div></section>
-  <section class="panel" aria-labelledby="h-live" data-show="role=owner|admall s=normal|new|limited|suspended|closed">
+  <section class="panel" aria-labelledby="h-live" data-show="live=off role=owner|admall s=normal|new|limited|suspended|closed">
     <h2 id="h-live">방송 상태</h2>
-    <div data-show="live=on role=owner|admall"><p><strong>방송 중</strong> · 경과 <strong>1시간 12분</strong> · 시청자 <strong>128명</strong></p><p style="margin-top:8px"><a class="btn lnk" href="live-control.html">방송 관리</a></p></div>
     <div data-show="live=off role=owner|admall">
       <p>지금은 방송하지 않아요.</p>
       <p style="margin-top:8px"><a class="btn primary" href="live-start.html" data-show="role=owner|admall s=normal|new|error">라이브 시작</a><button class="btn" disabled aria-describedby="why-l" data-show="role=owner|admall s=limited|suspended|closed">라이브 시작</button></p>

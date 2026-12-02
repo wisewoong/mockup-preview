@@ -6,18 +6,6 @@
 <title>방송국 - 말씀ON</title>
 <link rel="stylesheet" href="styles.css">
 <style>
-  .ch-head { display: grid; grid-template-columns: 96px 1fr auto; gap: 20px; align-items: center; padding: 32px 0 24px; }
-  .ch-head img { width: 96px; height: 96px; border-radius: var(--radius); object-fit: cover; background: var(--bg-sub); }
-  .ch-head h1 { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
-  .ch-head .vbadge.lg { margin-left: 0; }
-  .ch-actions { display: flex; gap: 12px; flex-wrap: wrap; justify-content: flex-end; }
-  .ch-actions { align-items: center; gap: 4px 8px; }
-  .ch-actions .btn { min-width: 0; padding: 0 16px; }
-  .ch-actions .btn:not(.primary):not([href]):not(.toggle) { color: var(--text); font-weight: 600; }
-  .ch-actions .btn.toggle[aria-pressed="true"] { background: var(--bg-sub); color: var(--strong); }
-  .ch-actions .btn.btn[data-report] { color: var(--muted); font-weight: 500; }
-  .ch-actions a.btn, .ch-actions .btn[disabled] { margin-left: 8px; }
-  .ch-actions a.btn:not(.primary) { color: var(--info); background: var(--info-bg); }
   .pane { padding: 24px 0 64px; }
   ul.qa { list-style: none; margin: 0; padding: 0; }
   ul.qa > li { border-top: 1px solid var(--line); }
@@ -26,21 +14,76 @@
   .nmeta { margin-left: auto; font-weight: 400; }
   .upcoming { list-style: none; padding: 0; margin: 0; }
   .upcoming li { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 12px 0; border-top: 1px solid var(--line); }
-  .live-now { display: grid; grid-template-columns: minmax(0, 1.4fr) 1fr; gap: 24px; align-items: center; }
+  @media (max-width: 767px) { .upcoming li { flex-wrap: wrap; } }
+  /* 방송국 화면(ux-color 설계 2026-11-29). 앱 styles/user-channel.css 와 같다 */
+  .ch-page { max-width: 1600px; margin: 0; padding: 16px 0 64px; }
+  .ch-banner { position: relative; height: 220px; border-radius: 16px; background: var(--s2); }
+  .ch-banner[data-tone] { background: linear-gradient(to top, rgba(4,20,30,.80), transparent 55%), linear-gradient(135deg, var(--g0), var(--g1)); }
+  .ch-bn-note { position: absolute; left: 16px; top: 12px; font-size: .8rem; color: var(--muted); } /* 아래쪽은 767·1279 이하에서 프로필 원이 겹쳐 가린다 */
+  .ch-banner[data-tone] .ch-bn-note { color: #FFFFFF; background: rgba(4,34,42,.78); padding: 1px 8px; border-radius: 999px; } /* 밝은 시작색 위 작은 글자라 짙은 알약 받침 */
+  .ch-prof { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 0 16px; align-items: center; padding: 0 12px; }
+  .ch-prof > :is(img, .ini) { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; font-size: 1.8rem; margin-top: -24px; position: relative; box-shadow: 0 0 0 4px var(--bg); }
+  .ch-page:has(.ch-livebox:not([hidden]) .ch-livecard:not([hidden])) .ch-prof > :is(img, .ini) { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--live); }
+  .ch-prof h1 { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: 1.25rem; overflow-wrap: anywhere; }
+  .ch-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; align-items: center; }
+  .ch-actions .sub, .ch-actions .primary { flex: 1; }
+  @media (min-width: 768px) { .ch-actions .sub, .ch-actions .primary { flex: 0 0 180px; } }
+  .ch-actions [data-report] { color: var(--muted); font-weight: 500; }
+  .ch-side > .help, .ch-side > .err { margin-top: 8px; }
+  .ch-menu { margin-top: 12px; }
+  .ch-menu [aria-disabled="true"] { color: var(--muted); cursor: not-allowed; }
+  .ch-menu small { margin-left: 4px; font-size: .75rem; }
+  .ch-site { display: none; }
+  .ch-livebox, .ch-intro { margin-top: 16px; }
+  .ch-intro > * + * { margin-top: 8px; }
+  .ch-livecard { padding: 12px; border: 1px solid var(--line); border-radius: 16px; background: var(--s1); box-shadow: var(--shadow); }
+  .ch-livecard h2 { margin-top: 10px; font-size: 1.05rem; }
+  .ch-livecard .row { margin-top: 10px; }
+  .ch-livecard .row .sub { flex: 1; }
+  .ch-desc { max-width: 60ch; display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .ch-body { margin-top: 24px; border-top: 1px solid var(--line); }
+  .ch-sec { padding: 24px 0; }
+  .ch-sec + .ch-sec { border-top: 1px solid var(--line); }
+  .ch-sec .section-head .btn { color: var(--accent); }
+  .ch-sec .card .info .av, .ch-sec .card .who { display: none; } /* 자기 방송국 안에서는 이름·프로필 반복 없음 */
   @media (max-width: 767px) {
-    .ch-head { grid-template-columns: 72px 1fr; padding: 20px 0 16px; }
-    .ch-head img { width: 72px; height: 72px; }
-    .ch-actions { grid-column: 1 / -1; justify-content: stretch; }
-    .ch-actions .btn { flex: 0 1 auto; }
-    .ch-actions .btn.primary { flex: 1; }
-    .ch-actions a.btn { margin-left: 0; }
-    .live-now { grid-template-columns: 1fr; }
-    .upcoming li { flex-wrap: wrap; }
-    .tabs [role="tab"] { flex: 1; padding: 0 8px; }
+    .ch-banner { height: 112px; }
+    .ch-preview .grid > :nth-child(n+4) { display: none; }
+    .ch-menu [role="tab"] { flex: 1; padding: 0 4px; }
+  }
+  @media (min-width: 1024px) {
+    .ch-page { display: grid; grid-template-columns: minmax(0, 1fr) 340px; column-gap: 24px; align-items: start; }
+    .ch-banner, .ch-body { grid-column: 1 / -1; }
+    .ch-side, .ch-intro { grid-column: 1; }
+    .ch-page:not(.has-live) :is(.ch-side, .ch-intro) { grid-column: 1 / -1; }
+    .ch-livebox { grid-column: 2; grid-row: 2 / span 2; margin-top: -176px; position: relative; z-index: 1; }
+  }
+  /* 1280 이상: 전역 레일 자리를 방송국 영역이 쓴다 */
+  @media (min-width: 1280px) {
+    body:not(.rail-mini):has(.ch-side) .rail { display: none; }
+    body:not(.rail-mini) .ch-side { position: fixed; z-index: 4; top: 65px; bottom: 0; left: 0; width: 240px; padding: 12px; overflow-y: auto; background: var(--bg); display: flex; flex-direction: column; gap: 12px; }
+    body:not(.rail-mini) .ch-side > * { flex: none; }
+    body:not(.rail-mini) .ch-side > .help, body:not(.rail-mini) .ch-side > .err { margin-top: 0; }
+    body:not(.rail-mini) .ch-livebox { grid-row: 2; }
+    body:not(.rail-mini) .ch-side .ch-prof { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 8px; padding: 0; }
+    body:not(.rail-mini) .ch-side .ch-prof > :is(img, .ini) { width: 80px; height: 80px; font-size: 1.8rem; margin-top: 0; }
+    body:not(.rail-mini) .ch-side .ch-prof h1 { justify-content: center; }
+    body:not(.rail-mini) .ch-side .ch-actions { flex-direction: row; flex-wrap: wrap; margin-top: 0; }
+    body:not(.rail-mini) .ch-side .ch-actions :is(.sub, .primary) { flex: 1 0 100%; }
+    body:not(.rail-mini) .ch-side .ch-actions :is(.ik, [data-report]) { flex: 1; }
+    body:not(.rail-mini) .ch-side .ch-actions > .muted { flex: 1 0 100%; text-align: center; }
+    body:not(.rail-mini) .ch-side .help { margin: 0; }
+    body:not(.rail-mini) .ch-side .ch-menu { flex-direction: column; border: 0; border-top: 1px solid var(--line); padding-top: 12px; margin: 0; gap: 4px; }
+    body:not(.rail-mini) .ch-side .ch-menu [role="tab"] { justify-content: flex-start; min-height: 44px; padding: 0 12px; border-radius: 10px; }
+    body:not(.rail-mini) .ch-side .ch-menu [role="tab"][aria-selected="true"] { background: var(--s2); color: var(--accent); }
+    body:not(.rail-mini) .ch-side .ch-site { display: block; border-top: 1px solid var(--line); padding-top: 12px; }
+    body:not(.rail-mini) .ch-site ul { list-style: none; margin: 0; padding: 0; }
+    body:not(.rail-mini) .ch-site a { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 12px; border-radius: 10px; text-decoration: none; font-size: .9375rem; }
+    body:not(.rail-mini) .ch-site a:hover { background: var(--s2); }
   }
 </style>
 </head>
-<body data-default="status:active data:normal tab:live subs:public lp:yes n:normal">
+<body data-default="status:active data:normal tab:home subs:public lp:yes n:normal">
 <!-- 프로필과 썸네일은 Unsplash 무료 사진(img/)다. 실제 방송국 이미지가 아니다. -->
 <!-- mock: 방송국 이름, 목회자 이름, 구독자 수, 조회 수는 목업 값이다. -->
 
@@ -61,83 +104,106 @@
 </div></div>
 
 <main class="wrap">
-  <header class="ch-head">
-    <img src="../portraits/men/65.jpg" alt="">
-    <div>
-      <h1>샘물교회 이정훈 목사 <span class="vbadge lg" aria-label="인증 목회자, 운영사 확인" title="[B1 인증 안내 문구] [B1 문구 법무 확인 전]"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5 13 3.5v4c0 3-2.1 5.4-5 6.5-2.9-1.1-5-3.5-5-6.5v-4z"/><path d="M5.6 8.1l1.7 1.7 3.2-3.4"/></svg>인증 목회자</span></h1>
-      <p class="muted">말씀을 차분히 읽고 나누는 방송국이에요.</p>
-      <p class="muted small">소속 교단: 한마음교단(가상) · <strong>구독자 2,418명</strong></p>
-    </div>
-    <div class="ch-actions" data-show="status=active|limited">
-      <!-- 구독이 첫 번째, 후원은 그다음 -->
-      <button class="btn toggle" data-toggle aria-pressed="false" data-on="구독 중 ✓" data-off="구독">구독</button>
-      <button class="btn" data-icon="share" data-keep data-share="샘물교회 이정훈 목사 방송국">공유</button>
-      <button class="btn" data-report="샘물교회 이정훈 목사 방송국">신고</button>
-      <a class="btn primary" href="charge.html?view=donate" data-show="status=active">후원하기</a>
-      <a class="btn primary" href="charge.html?view=donate" data-show="status=limited lp=yes" aria-describedby="lim-d">후원하기</a>
-      <button class="btn" disabled aria-disabled="true" aria-describedby="lim-why lim-d" data-show="status=limited lp=no">후원하기</button>
-      <p class="help" id="lim-d" data-show="status=limited" style="flex-basis:100%">운영자가 제한한 항목에 따라 후원 가능 여부가 달라요 <span class="slot">제한 항목 [운영자 선택]</span></p>
-    </div>
-  </header>
+  <div class="ch-page">
+    <div class="ch-banner"><span class="ch-bn-note" data-show="status=active|limited">방송국 배너는 곧 지원돼요</span></div>
 
-  <div class="notice" data-show="status=limited" id="lim-why">
-    <strong>이 방송국은 일부 기능이 제한돼요</strong>
-    <p>제한된 기능: <span class="slot">제한 항목 [신규 방송·후원·TTS·업로드 중 운영자 선택]</span></p>
-  </div>
-  <div class="notice danger" data-show="status=suspended" role="alert">
-    <strong>이 방송국은 운영자 조치를 받고 있어요</strong>
-    <p>방송과 다시보기는 볼 수 없어요. 직접 주소로 들어와도 이 안내가 보여요. <span class="slot">해제 시점 안내 [수동 해제]</span></p>
-  </div>
-  <div class="notice danger" data-show="status=closed" role="alert">
-    <strong>폐쇄된 방송국이에요</strong>
-    <p><span class="slot">CLOSED 시청자 안내</span></p>
-  </div>
-
-  <div data-show="status=active|limited" style="margin-top:16px">
-    <div class="tabs" role="tablist" aria-label="방송국 메뉴">
-      <button role="tab" data-set="tab:live">라이브</button>
-      <button role="tab" data-set="tab:vod">다시보기</button>
-      <button role="tab" data-set="tab:notice">공지</button>
-      <button role="tab" data-set="tab:about">소개</button>
-    </div>
-
-    <!-- 공통 상태: 로딩, 오류 -->
-    <div class="pane" data-show="data=loading" role="status" aria-busy="true">
-      <p class="muted">불러오고 있어요.</p>
-      <div class="grid" style="margin-top:16px"><div><div class="skeleton thumb"></div><div class="skeleton line"></div></div><div><div class="skeleton thumb"></div><div class="skeleton line"></div></div><div><div class="skeleton thumb"></div><div class="skeleton line"></div></div></div>
-    </div>
-    <div class="pane" data-show="data=error"><div class="notice danger" role="alert"><strong>방송국 정보를 불러오지 못했어요</strong><p>잠시 후 다시 시도해 주세요.</p><p style="margin-top:8px"><button class="btn" data-icon="retry" data-keep>다시 시도</button></p></div></div>
-
-    <!-- 라이브 탭 -->
-    <div class="pane" data-show="tab=live data=normal">
-      <div class="live-now">
-        <a class="card" href="live.html?variant=general">
-          <div class="thumb"><img src="img/bible.jpg" alt="" loading="lazy"><div class="badges"><span class="badge"><i class="dot" aria-hidden="true"></i><span aria-hidden="true">LIVE</span><span class="sr">라이브</span></span></div><span class="viewers">시청 312명</span></div>
-        </a>
-        <div><h2>로마서 8장 강해 12회</h2><p class="muted">강해 · 오늘 오전 11시 시작</p><p style="margin-top:12px"><a class="btn" href="live.html?variant=general">방송 보기</a></p></div>
+    <aside class="ch-side" aria-label="방송국 정보">
+      <div class="ch-prof">
+        <img src="https://randomuser.me/api/portraits/men/65.jpg" alt="">
+        <div>
+          <h1>샘물교회 이정훈 목사 <span class="vbadge" aria-label="인증 목회자, 운영사 확인" title="[B1 인증 안내 문구] [B1 문구 법무 확인 전]"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5 13 3.5v4c0 3-2.1 5.4-5 6.5-2.9-1.1-5-3.5-5-6.5v-4z"/><path d="M5.6 8.1l1.7 1.7 3.2-3.4"/></svg>인증 목회자</span></h1>
+          <p class="muted small" data-show="status=active|limited subs=public">구독자 2,418명</p>
+        </div>
       </div>
-      <h2 style="margin-top:32px">예정 방송</h2>
-      <ul class="upcoming" style="margin-top:8px">
+      <div class="ch-actions" data-show="status=active|limited">
+        <!-- 구독이 첫 번째, 후원은 그다음 -->
+        <button class="btn toggle sub" data-toggle aria-pressed="false" data-on="구독 중 ✓" data-off="구독">구독</button>
+        <a class="btn primary" href="charge.html?view=donate" data-show="status=active">후원하기</a>
+        <a class="btn primary" href="charge.html?view=donate" data-show="status=limited lp=yes" aria-describedby="lim-d">후원하기</a>
+        <button class="btn" disabled aria-disabled="true" aria-describedby="lim-why lim-d" data-show="status=limited lp=no">후원하기</button>
+        <button class="btn" data-icon="share" data-keep data-share="샘물교회 이정훈 목사 방송국">공유</button>
+        <button class="btn" data-report="샘물교회 이정훈 목사 방송국">신고</button>
+      </div>
+      <p class="help" id="lim-d" data-show="status=limited">운영자가 제한한 항목에 따라 후원 가능 여부가 달라요 <span class="slot">제한 항목 [운영자 선택]</span></p>
+      <div class="tabs ch-menu" role="tablist" aria-label="방송국 메뉴" data-show="status=active|limited">
+        <button role="tab" type="button" data-set="tab:home">홈</button>
+        <button role="tab" type="button" data-set="tab:vod">다시보기</button>
+        <button role="tab" type="button" data-set="tab:notice">공지</button>
+        <button role="tab" type="button" data-set="tab:about">소개</button>
+      </div>
+      <nav class="ch-site" aria-label="사이드 메뉴"><ul>
+        <li><a href="main.html" data-icon="live" data-keep><span aria-hidden="true">LIVE</span><span class="sr">라이브</span></a></li>
+        <li><a href="videos.html" data-icon="video" data-keep>다시보기</a></li>
+        <li><a href="subscriptions.html" data-icon="subs" data-keep>구독</a></li>
+        <li><a href="favorites.html" data-icon="star" data-keep>즐겨찾기</a></li>
+      </ul></nav>
+    </aside>
+
+    <!-- 방송 중이면 배너 위에 겹치는 라이브 카드(1024 이상) -->
+    <div class="ch-livebox" data-show="status=active|limited data=normal|loading">
+      <div data-show="data=loading" aria-busy="true"><div class="skeleton thumb" style="aspect-ratio:16/9"></div><div class="skeleton line" style="margin-top:10px"></div><div class="skeleton line" style="width:60%;margin-top:8px"></div></div>
+      <article class="ch-livecard" data-show="data=normal">
+        <a class="card" href="live.html?variant=general" aria-label="로마서 8장 강해 12회 방송 보기">
+          <div class="thumb"><img src="img/bible.jpg" alt="" loading="lazy"><div class="badges"><span class="badge"><i class="dot" aria-hidden="true"></i><span aria-hidden="true">LIVE</span><span class="sr">라이브</span></span></div><span class="viewers">시청 312명</span><span class="since">23분 전 시작</span></div>
+        </a>
+        <h2>로마서 8장 강해 12회</h2><p class="muted small">강해 · 오늘 오전 11시 시작</p>
+        <div class="row"><a class="btn sub" href="live.html?variant=general">방송 보기</a><button class="btn toggle" data-toggle aria-pressed="false" data-icon="bookmark" data-label="로마서 8장 강해 12회 즐겨찾기" data-loff="로마서 8장 강해 12회 즐겨찾기" data-lon="로마서 8장 강해 12회 즐겨찾기 해제">즐겨찾기</button></div>
+      </article>
+    </div>
+
+    <div class="ch-intro">
+      <div class="notice" data-show="status=limited" id="lim-why">
+        <strong>이 방송국은 일부 기능이 제한돼요</strong>
+        <p>제한된 기능: <span class="slot">제한 항목 [신규 방송·후원·TTS·업로드 중 운영자 선택]</span></p>
+      </div>
+      <div class="notice danger" data-show="status=suspended" role="alert">
+        <strong>이 방송국은 운영자 조치를 받고 있어요</strong>
+        <p>방송과 다시보기는 볼 수 없어요. 직접 주소로 들어와도 이 안내가 보여요. <span class="slot">해제 시점 안내 [수동 해제]</span></p>
+      </div>
+      <div class="notice danger" data-show="status=closed" role="alert">
+        <strong>폐쇄된 방송국이에요</strong>
+        <p><span class="slot">CLOSED 시청자 안내</span></p>
+      </div>
+      <p class="ch-desc" data-show="status=active|limited">말씀을 차분히 읽고 나누는 방송국이에요.</p>
+      <p class="muted small" data-show="status=active|limited">이정훈 목사 · 강해 · 소속 교단: 한마음교단(가상)</p>
+      <p class="muted small" data-show="status=active|limited data=empty">지금은 방송 중이 아니에요. 예정된 방송도 없어요. 구독하면 방송이 시작될 때 알려 드려요.</p>
+      <div class="notice danger" role="alert" data-show="status=active|limited data=error"><strong>방송국 정보를 불러오지 못했어요</strong><p>잠시 후 다시 시도해 주세요.</p><p style="margin-top:8px"><button class="btn" data-icon="retry" data-keep>다시 시도</button></p></div>
+    </div>
+
+    <div class="ch-body" role="tabpanel" data-show="status=active|limited">
+      <!-- 공통 상태: 로딩 -->
+      <div class="pane" data-show="data=loading" role="status" aria-busy="true">
+        <p class="muted">불러오고 있어요.</p>
+        <div class="grid" style="margin-top:16px"><div><div class="skeleton thumb"></div><div class="info"><div class="skeleton av"></div><div class="txt"><div class="skeleton line"></div><div class="skeleton line" style="width:60%"></div></div></div></div><div><div class="skeleton thumb"></div><div class="info"><div class="skeleton av"></div><div class="txt"><div class="skeleton line"></div><div class="skeleton line" style="width:60%"></div></div></div></div><div><div class="skeleton thumb"></div><div class="info"><div class="skeleton av"></div><div class="txt"><div class="skeleton line"></div><div class="skeleton line" style="width:60%"></div></div></div></div><div><div class="skeleton thumb"></div><div class="info"><div class="skeleton av"></div><div class="txt"><div class="skeleton line"></div><div class="skeleton line" style="width:60%"></div></div></div></div><div><div class="skeleton thumb"></div><div class="info"><div class="skeleton av"></div><div class="txt"><div class="skeleton line"></div><div class="skeleton line" style="width:60%"></div></div></div></div></div>
+      </div>
+
+      <!-- 홈: 예정 방송 -->
+      <section class="ch-sec" data-show="tab=home data=normal">
+        <div class="section-head"><h2>예정 방송</h2></div>
+        <ul class="upcoming" style="margin-top:8px">
         <li><div><strong>저녁 성경공부 요한복음 3장</strong><p class="muted small">오늘 저녁 8시</p></div><button class="btn toggle" data-toggle aria-pressed="false" data-icon="bookmark" data-label="저녁 성경공부 요한복음 3장 즐겨찾기" data-loff="저녁 성경공부 요한복음 3장 즐겨찾기" data-lon="저녁 성경공부 요한복음 3장 즐겨찾기 해제">즐겨찾기</button></li>
         <li><div><strong>수요 기도회</strong><p class="muted small">수요일 저녁 7시 30분</p></div><button class="btn toggle" data-toggle aria-pressed="false" data-icon="bookmark" data-label="수요 기도회 즐겨찾기" data-loff="수요 기도회 즐겨찾기" data-lon="수요 기도회 즐겨찾기 해제">즐겨찾기</button></li>
       </ul>
-    </div>
-    <div class="pane" data-show="tab=live data=empty"><div class="empty"><p><strong>지금 방송 중이 아니에요</strong></p><p class="muted">예정된 방송도 없어요. 구독하면 방송이 시작될 때 알려 드려요.</p></div></div>
+      </section>
 
-    <!-- 다시보기 탭 -->
-    <div class="pane" data-show="tab=vod data=normal">
-      <div class="grid">
-        <a class="card" href="videos.html?v=detail"><div class="thumb"><img src="img/bible.jpg" alt="" loading="lazy"><span class="viewers">55:02</span></div><h3>로마서 8장 강해 11회</h3><p class="meta">지난주 · <strong>조회 2,914회</strong></p></a>
-        <a class="card" href="videos.html?v=detail"><div class="thumb"><img src="img/sanctuary.jpg" alt="" loading="lazy"><span class="viewers">42:10</span></div><h3>주일 낮 예배 설교</h3><p class="meta">지난주 · <strong>조회 1,730회</strong></p></a>
-        <a class="card" href="videos.html?v=detail"><div class="thumb"><img src="img/prayer-hands.jpg" alt="" loading="lazy"><span class="viewers">38:27</span></div><h3>요한복음 2장 성경공부</h3><p class="meta">2주 전 · <strong>조회 904회</strong></p></a>
-      </div>
-    </div>
-    <div class="pane" data-show="tab=vod data=empty"><div class="empty"><p><strong>아직 다시보기가 없어요</strong></p><p class="muted">방송이 끝나고 공개된 영상이 여기에 모여요.</p></div></div>
+      <!-- 홈(미리보기)·다시보기 -->
+      <section class="ch-sec" id="sec-vod" data-show="tab=home|vod data=normal|empty">
+        <div class="section-head"><h2>다시보기</h2><button class="btn" type="button" data-set="tab:vod" data-show="tab=home data=normal">전체보기 ›</button></div>
+        <div class="grid" data-show="data=normal">
+        <a class="card" href="videos.html?v=detail"><div class="thumb"><img src="img/bible.jpg" alt="" loading="lazy"><span class="viewers">55:02</span></div><div class="info"><img class="av" src="https://randomuser.me/api/portraits/men/65.jpg" alt="" loading="lazy"><div class="txt"><p class="who"><span class="nm">샘물교회 이정훈 목사</span><span class="vbadge mini" role="img" aria-label="인증 목회자, 운영사 확인" title="운영사가 교단 인증서를 확인했어요. [B1 문구 법무 확인 전]"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5 13 3.5v4c0 3-2.1 5.4-5 6.5-2.9-1.1-5-3.5-5-6.5v-4z"/><path d="M5.6 8.1l1.7 1.7 3.2-3.4"/></svg></span></p><h3>로마서 8장 강해 11회</h3><p class="sub"><span class="cat">강해</span><span><strong>조회 2,914회</strong> · 지난주</span></p></div></div></a>
+        <a class="card" href="videos.html?v=detail"><div class="thumb"><img src="img/sanctuary.jpg" alt="" loading="lazy"><span class="viewers">42:10</span></div><div class="info"><img class="av" src="https://randomuser.me/api/portraits/men/65.jpg" alt="" loading="lazy"><div class="txt"><p class="who"><span class="nm">샘물교회 이정훈 목사</span><span class="vbadge mini" role="img" aria-label="인증 목회자, 운영사 확인" title="운영사가 교단 인증서를 확인했어요. [B1 문구 법무 확인 전]"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5 13 3.5v4c0 3-2.1 5.4-5 6.5-2.9-1.1-5-3.5-5-6.5v-4z"/><path d="M5.6 8.1l1.7 1.7 3.2-3.4"/></svg></span></p><h3>주일 낮 예배 설교</h3><p class="sub"><span class="cat">예배</span><span><strong>조회 1,730회</strong> · 지난주</span></p></div></div></a>
+        <a class="card" href="videos.html?v=detail"><div class="thumb"><img src="img/prayer-hands.jpg" alt="" loading="lazy"><span class="viewers">38:27</span></div><div class="info"><img class="av" src="https://randomuser.me/api/portraits/men/65.jpg" alt="" loading="lazy"><div class="txt"><p class="who"><span class="nm">샘물교회 이정훈 목사</span><span class="vbadge mini" role="img" aria-label="인증 목회자, 운영사 확인" title="운영사가 교단 인증서를 확인했어요. [B1 문구 법무 확인 전]"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5 13 3.5v4c0 3-2.1 5.4-5 6.5-2.9-1.1-5-3.5-5-6.5v-4z"/><path d="M5.6 8.1l1.7 1.7 3.2-3.4"/></svg></span></p><h3>요한복음 2장 성경공부</h3><p class="sub"><span class="cat">성경공부</span><span><strong>조회 904회</strong> · 2주 전</span></p></div></div></a>
+        <a class="card" href="videos.html?v=detail"><div class="thumb"><img src="img/chapel.jpg" alt="" loading="lazy"><span class="viewers">31:48</span></div><div class="info"><img class="av" src="https://randomuser.me/api/portraits/men/65.jpg" alt="" loading="lazy"><div class="txt"><p class="who"><span class="nm">샘물교회 이정훈 목사</span><span class="vbadge mini" role="img" aria-label="인증 목회자, 운영사 확인" title="운영사가 교단 인증서를 확인했어요. [B1 문구 법무 확인 전]"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5 13 3.5v4c0 3-2.1 5.4-5 6.5-2.9-1.1-5-3.5-5-6.5v-4z"/><path d="M5.6 8.1l1.7 1.7 3.2-3.4"/></svg></span></p><h3>새벽 기도회 다시보기</h3><p class="sub"><span class="cat">기도</span><span><strong>조회 612회</strong> · 2주 전</span></p></div></div></a>
+        <a class="card" href="videos.html?v=detail"><div class="thumb"><img src="img/praise.jpg" alt="" loading="lazy"><span class="viewers">1:02:15</span></div><div class="info"><img class="av" src="https://randomuser.me/api/portraits/men/65.jpg" alt="" loading="lazy"><div class="txt"><p class="who"><span class="nm">샘물교회 이정훈 목사</span><span class="vbadge mini" role="img" aria-label="인증 목회자, 운영사 확인" title="운영사가 교단 인증서를 확인했어요. [B1 문구 법무 확인 전]"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5 13 3.5v4c0 3-2.1 5.4-5 6.5-2.9-1.1-5-3.5-5-6.5v-4z"/><path d="M5.6 8.1l1.7 1.7 3.2-3.4"/></svg></span></p><h3>수요 찬양의 밤</h3><p class="sub"><span class="cat">찬양</span><span><strong>조회 1,204회</strong> · 3주 전</span></p></div></div></a>
+        <a class="card" href="videos.html?v=detail"><div class="thumb"><img src="img/fellowship.jpg" alt="" loading="lazy"><span class="viewers">47:33</span></div><div class="info"><img class="av" src="https://randomuser.me/api/portraits/men/65.jpg" alt="" loading="lazy"><div class="txt"><p class="who"><span class="nm">샘물교회 이정훈 목사</span><span class="vbadge mini" role="img" aria-label="인증 목회자, 운영사 확인" title="운영사가 교단 인증서를 확인했어요. [B1 문구 법무 확인 전]"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5 13 3.5v4c0 3-2.1 5.4-5 6.5-2.9-1.1-5-3.5-5-6.5v-4z"/><path d="M5.6 8.1l1.7 1.7 3.2-3.4"/></svg></span></p><h3>새가족과 함께 나눈 말씀</h3><p class="sub"><span class="cat">성경공부</span><span><strong>조회 388회</strong> · 한 달 전</span></p></div></div></a>
+        </div>
+        <div class="empty" data-show="data=empty"><p><strong>아직 다시보기가 없어요</strong></p><p class="muted">방송이 끝나고 공개된 영상이 여기에 모여요.</p></div>
+      </section>
 
-    <!-- 공지 탭: 구독하지 않아도 누구나 열람. 고정 공지가 먼저, 그다음 최신순. 본문·날짜는 슬롯 -->
-    <div class="pane" data-show="tab=notice data=normal|empty">
-      <h2>공지</h2>
-      <div class="notice" role="status" data-show="n=deleted" style="margin-top:12px"><strong>삭제된 공지예요</strong><p class="small">방송국이 지운 공지라 볼 수 없어요. 아래 다른 공지는 볼 수 있어요.</p></div>
+      <!-- 공지: 구독하지 않아도 누구나 열람. 고정 공지가 먼저, 그다음 최신순. 본문·날짜는 슬롯 -->
+      <section class="ch-sec" data-show="tab=notice data=normal|empty">
+        <div class="section-head"><h2>공지</h2></div>
+        <div class="notice" role="status" data-show="n=deleted" style="margin-top:12px"><strong>삭제된 공지예요</strong><p class="small">방송국이 지운 공지라 볼 수 없어요. 아래 다른 공지는 볼 수 있어요.</p></div>
       <ul class="qa" data-show="n=normal|deleted" style="margin-top:8px">
         <li><details id="n1"><summary><span class="tag wip">고정</span><span class="slot">공지 제목 샘플 1</span><span class="muted small nmeta">게시일 <span class="slot">날짜</span></span></summary><div><p><span class="slot">공지 본문 [목회자 작성]</span></p></div></details></li>
         <li><details id="n2"><summary><span class="tag wip">고정</span><span class="slot">공지 제목 샘플 2</span><span class="muted small nmeta">게시일 <span class="slot">날짜</span> · 수정됨</span></summary><div><p><span class="slot">공지 본문 [목회자 작성]</span></p></div></details></li>
@@ -145,18 +211,30 @@
         <li><details id="n4"><summary><span class="slot">공지 제목 샘플 4</span><span class="muted small nmeta">게시일 <span class="slot">날짜</span></span></summary><div><p><span class="slot">공지 본문 [목회자 작성]</span></p></div></details></li>
       </ul>
       <div class="empty" data-show="n=empty"><p><strong>아직 올라온 공지가 없어요</strong></p><p class="muted">공지가 올라오면 여기서 볼 수 있어요. 구독하지 않아도 볼 수 있어요.</p></div>
-    </div>
+      </section>
 
-    <!-- 소개 탭: 데이터 0건과 무관하게 소개 글만 표시 -->
-    <div class="pane" data-show="tab=about data=normal|empty">
-      <h2>소개</h2>
-      <p style="margin-top:8px;max-width:60ch">샘물교회에서 매주 주일 예배와 성경공부를 방송합니다. 본문을 천천히 읽고 함께 나누는 시간을 만들고 있어요.</p>
+      <!-- 소개: 데이터 0건과 무관하게 소개 글만 표시 -->
+      <section class="ch-sec" data-show="tab=about data=normal|empty">
+        <div class="section-head"><h2>소개</h2></div>
+        <p style="margin-top:8px;max-width:60ch">샘물교회에서 매주 주일 예배와 성경공부를 방송합니다. 본문을 천천히 읽고 함께 나누는 시간을 만들고 있어요.</p>
       <dl class="dl" style="display:grid;grid-template-columns:96px 1fr;gap:6px 12px;margin-top:16px"><dt class="muted">주요 카테고리</dt><dd style="margin:0">예배, 성경공부, 강해</dd><dt class="muted">개설일</dt><dd style="margin:0">2026년 3월</dd></dl>
+      </section>
     </div>
   </div>
 </main>
 
 <script src="mock.js"></script>
+<script>
+// 목업: 라이브 카드가 있으면 has-live, 방송국 색 배너는 운영 중일 때만, 홈 탭의 다시보기는 미리보기
+window.mockDerive = function (b) {
+  var on = b.dataset.status === 'active' || b.dataset.status === 'limited', d = b.dataset.data;
+  var p = document.querySelector('.ch-page'), bn = p.querySelector('.ch-banner');
+  p.classList.toggle('has-live', on && (d === 'normal' || d === 'loading'));
+  if (on) bn.setAttribute('data-tone', '1'); else bn.removeAttribute('data-tone');
+  document.getElementById('sec-vod').classList.toggle('ch-preview', b.dataset.tab === 'home');
+};
+window.mockRender();
+</script>
 <script>
 // 알림에서 ?tab=notice&id=n1 로 들어오면 해당 공지를 펼친다. id=gone 이면 삭제된 공지 안내를 보인다.
 (function () {

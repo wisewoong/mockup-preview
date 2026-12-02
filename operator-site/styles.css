@@ -1,35 +1,59 @@
-/* 말씀ON 운영사 사이트 공통 토큰과 컴포넌트. 팔레트 3 Emerald(중립 배경 + 깊은 초록 한 색). 검토용 버리는 코드.
+/* 말씀ON 운영사 사이트 공통 토큰과 컴포넌트. 딥 틸(흰·쿨그레이 바탕 + 틸 한 색, 필요한 곳만 그라데이션). 검토용 버리는 코드.
    토큰 3곳: :root(라이트 기본) / 시스템 다크 / [data-theme=dark]. */
 :root {
-  --bg:#FAF8F3;
+  --bg:#FFFFFF;
   --s1:#FFFFFF;
-  --s2:#F1EEE6;
-  --bg-sub:#F1EEE6;
-  --strong:#141412;
-  --text:#2A2926;
-  --muted:#625F57;
-  --line:#E2DED3;
-  --edge:#9A9586;
-  --accent:#0F6B4A;
+  --s2:#F3F4F6;
+  --bg-sub:#F3F4F6;
+  --strong:#16181B;
+  --text:#2B2E33;
+  --muted:#5B606B;
+  --line:#E3E5E9;
+  --edge:#868B95;
+  --accent:#00777F;
+  --accent-bg:#D6F5F6;
+  --accent-2:#0068B5;
+  --accent-bg-2:#E2EEFF;
+  --accent-ink:#006670;
+  --accent-hi:#00A0B0;
+  --accent-hi-2:#3A8DFF;
+  --pri-a:#00818B;
+  --pri-b:#1C6FDB;
+  --pri-a-h:#00777F;
+  --pri-b-h:#1A66CC;
+  --glow:rgba(0,129,139,.16);
+  --grad-pri:linear-gradient(135deg,var(--pri-a),var(--pri-b));
+  --grad-pri-h:linear-gradient(135deg,var(--pri-a-h),var(--pri-b-h)); /* 호버는 filter 대신 색 교체(filter는 글자까지 어둡게 해 대비가 내려감) */
+  --grad-vivid:linear-gradient(135deg,var(--accent-hi),var(--accent-hi-2)); /* 로고·밑줄·막대 장식 전용 */
+  --grad-accent:linear-gradient(135deg,var(--accent),var(--accent-2));
+  --grad-accent-bg:linear-gradient(135deg,var(--accent-bg),var(--accent-bg-2));
   --on-accent:#FFFFFF;
-  --pri-bg:#0F6B4A;
+  --pri-bg:#00818B;
   --pri-fg:#FFFFFF;
-  --blue:var(--info);
-  --blue-t:var(--info-bg);
+  --blue:var(--accent);
+  --blue-t:var(--accent-bg);
   --ok:#0F6B4A;
   --ok-t:#E9F2EF;
   --danger:#B3261E;
   --danger-bg:#F8EBEB;
   --on-danger:#FFFFFF;
-  --cert:#0E7490;
-  --cert-bg:#E3F2F6;
-  --cert-line:#8CC3D1;
-  --info:#1D4ED8;
-  --info-bg:#E8EEFB;
-  --host:#0E7490;
-  --host-bg:#E3F2F6;
+  --cert:var(--strong);
+  --cert-bg:var(--s2);
+  --cert-line:var(--line);
+  --info:#00777F;
+  --info-bg:#E0F7F8;
+  --wip:#1D4ED8;
+  --wip-bg:#E8EEFB;
+  --host:var(--strong);
+  --host-bg:var(--s2);
   --role-admin:#6D3FB5;
   --role-mgr:#1F5FBF;
+  --nick-0:#1E7A34;
+  --nick-1:#0E7490;
+  --nick-2:#5F7010;
+  --nick-3:#B4530B;
+  --nick-4:#C0392B;
+  --nick-5:#4B6584;
   --role-me:#A8256F;
   --don-bg:#F7ECD0;
   --don-line:#B9923A;
@@ -39,8 +63,7 @@
   --live-t:#FBECEC;
   --warn:#8A5A00;
   --warn-bg:#F7EBCF;
-  --hdr:rgba(250,248,243,.86);
-  --glow:rgba(0,0,0,0);
+  --hdr:rgba(255,255,255,.9);
   --shadow:0 12px 32px rgba(0,0,0,.10);
   --radius: 10px; --r: 14px;
   --font: "Noto Sans KR", "Pretendard", "Apple SD Gothic Neo", system-ui, sans-serif;
@@ -50,35 +73,47 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg:#0B0B0C;
-    --s1:#141415;
-    --s2:#1D1D1F;
-    --bg-sub:#1D1D1F;
-    --strong:#F5F4F1;
-    --text:#E4E3DF;
-    --muted:#A2A19C;
-    --line:#2C2C2F;
-    --edge:#5A5A60;
-    --accent:#5FD39E;
-    --on-accent:#04170E;
-    --pri-bg:#5FD39E;
-    --pri-fg:#04170E;
-    --blue:var(--info);
-    --blue-t:var(--info-bg);
+    --bg:#0D1014;
+    --s1:#161A20;
+    --s2:#1F242B;
+    --bg-sub:#1F242B;
+    --strong:#F4F5F7;
+    --text:#DFE1E6;
+    --muted:#A0A4AD;
+    --line:#2C323A;
+    --edge:#6A6E78;
+    --accent:#2EE6E0;
+    --accent-bg:#09393F;
+    --accent-2:#4CB8FF;
+    --accent-bg-2:#0E2D50;
+    --accent-ink:#2EE6E0;
+    --accent-hi:#2EE6E0;
+    --accent-hi-2:#5AB0FF;
+    --pri-a:#2EE6E0;
+    --pri-b:#5AB0FF;
+    --pri-a-h:#5CEFEA;
+    --pri-b-h:#7CC2FF;
+    --glow:rgba(46,230,224,.14);
+    --on-accent:#0E0F12;
+    --pri-bg:#2EE6E0;
+    --pri-fg:#0E0F12;
     --ok:#5FD39E;
     --ok-t:#1E2F28;
     --danger:#FF8A80;
     --danger-bg:#352524;
     --on-danger:#1A0A0A;
-    --cert:#5CC8DD;
-    --cert-bg:#14303A;
-    --cert-line:#2C6370;
-    --info:#7AA7FF;
-    --info-bg:#1C2740;
-    --host:#5CC8DD;
-    --host-bg:#14303A;
+    --info:#2EE6E0;
+    --info-bg:#08363A;
+    --wip:#7AA7FF;
+    --wip-bg:#1C2740;
     --role-admin:#C4A7F5;
     --role-mgr:#8DB8FF;
+    --nick-0:#6FD98A;
+    --nick-1:#5CD0EA;
+    --nick-2:#C2D65A;
+    --nick-3:#FFA65C;
+    --nick-4:#FF9180;
+    --nick-5:#A9BCD6;
     --role-me:#F49AC6;
     --don-bg:#272238;
     --don-line:#8A7040;
@@ -88,43 +123,54 @@
     --live-t:#2F1719;
     --warn:#E8B64C;
     --warn-bg:#322B1D;
-    --hdr:rgba(11,11,12,.86);
-    --glow:rgba(0,0,0,0);
+    --hdr:rgba(13,16,20,.9);
     --shadow:0 12px 32px rgba(0,0,0,.5);
   }
 }
 :root[data-theme="light"] { color-scheme: light; }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg:#0B0B0C;
-  --s1:#141415;
-  --s2:#1D1D1F;
-  --bg-sub:#1D1D1F;
-  --strong:#F5F4F1;
-  --text:#E4E3DF;
-  --muted:#A2A19C;
-  --line:#2C2C2F;
-  --edge:#5A5A60;
-  --accent:#5FD39E;
-  --on-accent:#04170E;
-  --pri-bg:#5FD39E;
-  --pri-fg:#04170E;
-  --blue:var(--info);
-  --blue-t:var(--info-bg);
+  --bg:#0D1014;
+  --s1:#161A20;
+  --s2:#1F242B;
+  --bg-sub:#1F242B;
+  --strong:#F4F5F7;
+  --text:#DFE1E6;
+  --muted:#A0A4AD;
+  --line:#2C323A;
+  --edge:#6A6E78;
+  --accent:#2EE6E0;
+  --accent-bg:#09393F;
+  --accent-2:#4CB8FF;
+  --accent-bg-2:#0E2D50;
+  --accent-ink:#2EE6E0;
+  --accent-hi:#2EE6E0;
+  --accent-hi-2:#5AB0FF;
+  --pri-a:#2EE6E0;
+  --pri-b:#5AB0FF;
+  --pri-a-h:#5CEFEA;
+  --pri-b-h:#7CC2FF;
+  --glow:rgba(46,230,224,.14);
+  --on-accent:#0E0F12;
+  --pri-bg:#2EE6E0;
+  --pri-fg:#0E0F12;
   --ok:#5FD39E;
   --ok-t:#1E2F28;
   --danger:#FF8A80;
   --danger-bg:#352524;
   --on-danger:#1A0A0A;
-  --cert:#5CC8DD;
-  --cert-bg:#14303A;
-  --cert-line:#2C6370;
-  --info:#7AA7FF;
-  --info-bg:#1C2740;
-  --host:#5CC8DD;
-  --host-bg:#14303A;
+  --info:#2EE6E0;
+  --info-bg:#08363A;
+  --wip:#7AA7FF;
+  --wip-bg:#1C2740;
   --role-admin:#C4A7F5;
   --role-mgr:#8DB8FF;
+  --nick-0:#6FD98A;
+  --nick-1:#5CD0EA;
+  --nick-2:#C2D65A;
+  --nick-3:#FFA65C;
+  --nick-4:#FF9180;
+  --nick-5:#A9BCD6;
   --role-me:#F49AC6;
   --don-bg:#272238;
   --don-line:#8A7040;
@@ -134,8 +180,7 @@
   --live-t:#2F1719;
   --warn:#E8B64C;
   --warn-bg:#322B1D;
-  --hdr:rgba(11,11,12,.86);
-  --glow:rgba(0,0,0,0);
+  --hdr:rgba(13,16,20,.9);
   --shadow:0 12px 32px rgba(0,0,0,.5);
 }
 
@@ -158,8 +203,7 @@ a { color: inherit; }
 /* 레이아웃 */
 .wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
 .stack > * + * { margin-top: 16px; }
-.section { padding: 32px 0; border-top: 1px solid var(--line); }
-.section:first-of-type { border-top: 0; }
+.section { padding: 32px 0; }
 .section-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 16px; }
 .grid { display: grid; gap: 24px 20px; grid-template-columns: repeat(3, 1fr); }
 .grid.four { grid-template-columns: repeat(4, 1fr); }
@@ -173,7 +217,7 @@ a { color: inherit; }
 .nav { display: flex; gap: 4px; flex: 1; }
 .nav a, .nav button { min-height: var(--tap); padding: 0 14px; display: inline-flex; align-items: center; text-decoration: none; border-radius: var(--radius); color: var(--muted); font: inherit; background: none; border: 0; cursor: pointer; }
 .nav a:hover { background: var(--bg-sub); color: var(--text); }
-.nav a[aria-current="page"] { color: var(--text); font-weight: 700; box-shadow: inset 0 -3px 0 var(--strong); border-radius: 0; }
+.nav a[aria-current="page"] { color: var(--accent); font-weight: 700; box-shadow: none; background: var(--grad-vivid) left bottom / 100% 2px no-repeat; border-radius: 0; }
 
 /* 버튼 */
 .btn { min-height: var(--tap); min-width: var(--tap); padding: 0 20px; border-radius: var(--radius); border: 1px solid var(--muted); background: var(--bg); color: var(--text); font: inherit; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; white-space: nowrap; }
@@ -209,7 +253,7 @@ a { color: inherit; }
 .notice.danger { border-color: var(--danger); background: var(--danger-bg); }
 .notice.danger strong:first-child { color: var(--danger); }
 .notice strong { display: block; }
-.empty { padding: 40px 16px; text-align: center; border: 1px dashed var(--line); border-radius: var(--radius); }
+.empty { padding: 40px 16px; text-align: center; }
 .empty p + p, .empty p + .btn, .empty p + .row { margin-top: 8px; }
 .slot { display: inline-block; padding: 0 8px; border: 1px dashed var(--muted); border-radius: var(--radius); color: var(--muted); font-size: .9rem; }
 .skeleton { background: var(--bg-sub); border-radius: var(--radius); min-height: 1em; }
@@ -231,7 +275,8 @@ a { color: inherit; }
 .tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); }
 .tabs [role="tab"] { min-height: var(--tap); padding: 0 18px; background: none; border: 0; font: inherit; color: var(--muted); cursor: pointer; border-radius: 0; }
 .tabs [role="tab"]:hover { color: var(--text); }
-.tabs [role="tab"][aria-selected="true"] { color: var(--text); font-weight: 700; box-shadow: inset 0 -3px 0 var(--strong); }
+.tabs [role="tab"][aria-selected="true"] { color: var(--accent); font-weight: 700; box-shadow: none; background: var(--grad-vivid) left bottom / 100% 2px no-repeat; }
+.section-head a { color: var(--accent); text-decoration: none; font-weight: 700; }
 
 /* 목업 상태 전환 막대. 실제 화면 아님 */
 .mockbar { border-bottom: 1px dashed var(--muted); background: var(--bg-sub); padding: 10px 0; font-size: .9rem; }
@@ -256,7 +301,7 @@ a { color: inherit; }
   .nav { display: none; }
   .bottombar { display: grid; grid-template-columns: repeat(5, 1fr); position: fixed; left: 0; right: 0; bottom: 0; background: var(--bg); border-top: 1px solid var(--line); z-index: 6; }
   .bottombar a { font-size: .875rem; min-height: 56px; display: flex; align-items: center; justify-content: center; text-decoration: none; color: var(--muted); }
-  .bottombar a[aria-current="page"] { color: var(--text); font-weight: 700; box-shadow: inset 0 3px 0 var(--strong); }
+  .bottombar a[aria-current="page"] { color: var(--accent); font-weight: 700; box-shadow: none; background: var(--grad-vivid) left top / 100% 2px no-repeat; }
   .section { padding: 24px 0; }
   .mockbar .group > b { min-width: 100%; }
 }

@@ -3,7 +3,7 @@
   var b = document.body, q = new URLSearchParams(location.search), H = document.getElementById('site-header');
   var ROLE = { op: '일반 운영자', super: '최고 관리자' };
   var NAV = [
-    ['처리', [['reports', '신고·모더레이션'], ['appeals', '이의제기'], ['verification', '목회자 심사'], ['refunds', '환불·결제 오류'], ['inquiries', '문의 접수함'], ['vod-reprocess', 'VOD 재처리'], ['partners', '파트너 지정'], ['banned-words', '금칙어 관리']]],
+    ['처리', [['monitoring', '모니터링'], ['reports', '신고·모더레이션'], ['appeals', '이의제기'], ['verification', '목회자 심사'], ['refunds', '환불·결제 오류'], ['inquiries', '문의 접수함'], ['vod-reprocess', 'VOD 재처리'], ['partners', '파트너 지정'], ['banned-words', '금칙어 관리']]],
     ['회원·방송국', [['members', '회원 관리'], ['stations', '방송국 관리'], ['categories', '카테고리 관리', 1]]],
     ['문서·공지', [['documents', '약관·정책 문서'], ['notices', '플랫폼 공지']]],
     ['정산', [['settlements', '정산 목록'], ['settlement-batch', '정산 마감'], ['payouts', '정산 지급'], ['payout-reviews', '수령 정보 확인']]],
@@ -33,11 +33,14 @@
   if (H) {
     H.className = 'topbar';
     var cur = H.dataset.title || (act === 'index' ? '운영사 홈' : (NAV.reduce(function (a, g) { return a.concat(g[1]); }, []).filter(function (n) { return n[0] === act; })[0] || [0, ''])[1]);
-    H.innerHTML = '<div class="wrap hd-d"><a class="brand" href="index.html">말씀<b>ON</b> <small>운영사</small></a><span style="flex:1"></span>' +
+    H.innerHTML = '<div class="wrap hd-d"><button class="btn ib hbtn railtoggle" type="button" aria-label="왼쪽 메뉴" aria-controls="op-nav"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><a class="brand" href="index.html">말씀<b>ON</b> <small>운영사</small></a><span style="flex:1"></span>' +
       '<span class="who"><strong>샘플 운영자</strong> <span class="tag role"></span></span>' +
       '<button class="btn ib hbtn" type="button" data-open="me-dlg" aria-label="내 정보" title="내 정보"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></button></div>' +
       '<div class="wrap hd-m"><button class="btn ib hbtn" type="button" id="op-menu" aria-label="메뉴 열기" title="메뉴" aria-expanded="false" aria-controls="op-drawer"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>' +
       '<strong class="hd-title">' + cur + '</strong><span class="tag role"></span></div>';
+    var RK = 'mw.rail.op', mini = false; try { mini = localStorage.getItem(RK) === 'mini'; } catch (e) {}
+    var rt = H.querySelector('.railtoggle'), paintMini = function () { b.classList.toggle('rail-mini', mini); rt.setAttribute('aria-expanded', String(!mini)); rt.title = mini ? '메뉴 펼치기' : '메뉴 접기'; };
+    paintMini(); rt.addEventListener('click', function () { mini = !mini; try { localStorage.setItem(RK, mini ? 'mini' : 'full'); } catch (e) {} paintMini(); });
     var d = document.createElement('dialog'); d.id = 'me-dlg'; d.setAttribute('aria-labelledby', 'me-t');
     d.innerHTML = '<h2 id="me-t">내 정보</h2><p class="muted small" style="margin-top:4px">샘플 운영자 · <span class="role"></span></p>' +
       '<div class="row" style="margin-top:20px;justify-content:flex-end"><button class="btn" type="button" data-close autofocus>닫기</button></div>';

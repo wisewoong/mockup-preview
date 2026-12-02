@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>운영자 시청 - 말씀ON 운영사</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="operator-shell.css">
+<link rel="stylesheet" href="operator-reports.css">
+<link rel="stylesheet" href="operator-monitoring.css">
+</head>
+<body data-default="role:op s:normal kind:live state:none st:ok ch:normal tab:chat sv:ok ce:none nb:off">
+<!-- 운영자 시청 화면(user-site/live.html 마크업·클래스 재사용). 조치 버튼은 영상 위에 두지 않는다. 모든 이름·채팅·수치는 샘플 -->
+<header id="site-header" data-active="monitoring" data-title="운영자 시청"></header>
+<div class="mockbar"><div class="wrap">
+  <div data-rolebar></div>
+  <div class="group"><b>화면 상태</b><button data-set="s:normal">정상</button><button data-set="s:loading">로딩</button><button data-set="s:loaderr">불러오기 실패</button><button data-set="s:notfound">대상 없음</button></div>
+  <div class="group"><b>종류</b><button data-set="kind:live">라이브</button><button data-set="kind:vod">다시보기</button></div>
+  <div class="group"><b>조치 상태</b><button data-set="state:none">없음</button><button data-set="state:blinded">가려짐</button><button data-set="state:forced">강제 종료</button></div>
+  <div class="group" data-show="kind=live"><b>영상</b><button data-set="st:ok">재생</button><button data-set="st:interrupted">송출 끊김</button><button data-set="st:ended">방송 끝남</button><button data-set="st:playerr">재생 실패</button></div>
+  <div class="group" data-show="kind=live"><b>채팅</b><button data-set="ch:normal">있음</button><button data-set="ch:loading">로딩</button><button data-set="ch:empty">0건</button><button data-set="ch:lost">연결 끊김</button><button data-set="ch:closed">닫힘(예배)</button><button data-set="ch:ended">종료</button></div>
+  <div class="group" data-show="kind=live"><b>새 채팅 띠</b><button data-set="nb:off">없음</button><button data-set="nb:on">새 채팅 1개</button></div>
+  <div class="group" data-show="kind=live"><b>채팅 조치 오류</b><button data-set="ce:none">없음</button><button data-set="ce:fail">실패</button></div>
+  <div class="group"><b>저장 결과</b><button data-set="sv:ok">성공</button><button data-set="sv:saving">저장 중</button><button data-set="sv:fail">실패</button><button data-set="sv:conflict">상태 바뀜</button></div>
+</div></div>
+
+<div class="wrap op">
+  <nav id="op-nav" class="op-nav" aria-label="운영사 메뉴"></nav>
+  <main class="op-main mon-wide">
+    <p><a href="monitoring.html">← 모니터링</a></p>
+    <section data-show="s=loading" role="status" aria-busy="true" style="margin-top:12px"><p class="muted">불러오는 중</p><div class="skeleton" style="aspect-ratio:16/9;max-width:720px;margin-top:8px"></div><div class="skeleton" style="height:56px;margin-top:12px;max-width:720px"></div></section>
+    <div class="notice danger" role="alert" data-show="s=loaderr" style="margin-top:12px"><strong>불러오지 못했어요</strong><p style="margin-top:8px"><button class="btn" type="button" data-set="s:normal">다시 시도</button></p></div>
+    <div class="empty" data-show="s=notfound" style="margin-top:12px"><p><strong>대상을 찾을 수 없거나 운영사 열람 범위 밖이에요</strong></p><p><a class="btn" href="monitoring.html">목록으로</a></p></div>
+
+    <div data-show="s=normal" style="margin-top:12px">
+      <div class="notice danger" role="status" data-show="state=blinded" style="margin-bottom:12px"><strong>시청자에게는 가려진 상태예요</strong><p>사유 <span class="why-cat">외부 후원 유도</span></p></div>
+      <p class="notice" id="msg" role="status" tabindex="-1" hidden style="margin-bottom:12px"></p>
+      <div class="live-grid" data-fs-box id="grid">
+        <div class="stage" role="region" aria-label="영상" data-show="kind=live">
+          <img src="../user-site/img/bible.jpg" alt="방송 화면 예시">
+          <div class="pbar" data-show="st=ok state=none|blinded"><button class="btn ib" type="button" aria-pressed="false" aria-label="재생" title="재생"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M7 5l12 7-12 7z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="btn ib" type="button" aria-pressed="false" aria-label="소리 켜기" title="소리 켜기"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M4 9.5v5h4l5 4v-13l-5 4zM16 9.5l5 5M21 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+          <button type="button" class="fsbtn chatbtn" id="chatbtn" aria-pressed="true" aria-label="채팅 닫기" title="채팅 닫기"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg></button><button type="button" class="fsbtn" id="fsbtn" aria-label="전체화면으로 보기" title="전체화면"><svg class="i-enter" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="i-exit" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="over" data-show="st=interrupted state=none|blinded" role="status"><div><p><strong>송출이 잠시 끊겼어요</strong></p><p class="muted">방송이 이어지면 다시 재생돼요.</p></div></div>
+          <div class="over" data-show="st=ended state=none|blinded" role="status"><div><p><strong>방송이 끝났어요</strong></p></div></div>
+          <div class="over" data-show="state=forced" role="status"><div><p><strong>운영 조치로 종료한 방송이에요</strong></p><p><a class="btn" href="monitoring.html?kind=vod">다시보기 확인</a></p></div></div>
+          <div class="over" data-show="st=playerr state=none|blinded" role="alert"><div><p><strong>영상을 재생하지 못했어요</strong></p><p><button class="btn" type="button" data-set="st:ok">다시 시도</button></p></div></div>
+        </div>
+        <div class="pstage" data-show="kind=vod" role="region" aria-label="영상"><img src="../user-site/img/bible.jpg" alt="다시보기 화면 예시 (앱에서는 video controls)"></div>
+
+        <div class="head">
+          <div class="lh">
+            <span class="lh-av"><img src="https://randomuser.me/api/portraits/men/65.jpg" alt=""></span>
+            <div class="lh-txt">
+              <p class="lh-who"><a href="station-detail.html?g=active"><strong>샘물교회 이정훈 목사</strong></a> <span class="vbadge" aria-label="인증 목회자, 운영사 확인">인증 목회자</span></p>
+              <h1 data-show="kind=live">로마서 8장 강해 12회</h1><h1 data-show="kind=vod">선교지 소식 전하기</h1>
+            </div>
+            <p class="lh-stat"><span data-show="kind=live st=ok|interrupted state=none|blinded">시청 312명</span><strong class="lh-time" data-show="kind=live st=ok|interrupted state=none|blinded">방송 중 00:23:14</strong><span>신고 2 (참고)</span></p>
+            <div class="lh-tags"><span class="cat">강해</span><span class="tag">전체 공개</span><span class="tag bad" data-show="state=blinded">가려짐</span><span class="tag off" data-show="state=forced">강제 종료</span></div>
+          </div>
+          <p class="help" data-show="kind=live">운영자 시청은 시청 수에 넣지 않아요.</p>
+
+          <p class="help" data-show="kind=vod">댓글은 곧 지원돼요.</p>
+        </div>
+
+        <section class="mon-ops" aria-labelledby="h-ops"><h2 id="h-ops">운영 조치</h2>
+          <p data-show="state=none">적용 중인 조치가 없어요.</p>
+          <dl class="kv" data-show="state=blinded"><dt>현재 상태</dt><dd>가려짐</dd><dt>사유 분류</dt><dd class="why-cat">외부 후원 유도</dd><dt>소유자용 설명</dt><dd id="why-own">샘플 설명: 화면에 계좌번호 안내가 노출됐어요.</dd><dt>내부 메모</dt><dd id="why-memo">샘플 메모</dd></dl>
+          <p data-show="state=forced">강제 종료된 방송이에요. 되돌릴 수 없어요.</p>
+          <div class="row"><button class="btn bad" type="button" id="blind" data-show="state=none|forced">블라인드</button><button class="btn" type="button" id="unblind" data-show="state=blinded">블라인드 해제</button><button class="btn danger end" type="button" id="force" data-show="kind=live state=none|blinded">방송 강제 종료</button></div>
+        </section>
+        <div class="tabs-m" role="group" aria-label="보기 전환" data-show="kind=live">
+          <button type="button" data-set="tab:chat">채팅</button><button type="button" data-set="tab:info">정보</button><button type="button" data-set="tab:log">이력</button>
+        </div>
+
+        <div class="info">
+          <h2>방송 정보</h2>
+          <dl><dt>카테고리</dt><dd>강해</dd><dt data-show="kind=live">방송 시작</dt><dd data-show="kind=live">오늘 오전 11시</dd><dt data-show="kind=vod">등록</dt><dd data-show="kind=vod">11월 20일</dd><dt data-show="kind=live">방송 모드</dt><dd data-show="kind=live">일반 방송</dd><dt>공개 범위</dt><dd>전체 공개</dd></dl>
+          <h3 style="margin-top:16px">최근 신고 (참고)</h3>
+          <ul class="plain" aria-label="최근 신고 (샘플)"><li>샘플 시각 · 외부 후원 유도 · <span class="tag wait">검토 대기</span> <a href="report-detail.html">신고 보기</a></li><li>샘플 시각 · 기타 · <span class="tag ok">처리 완료</span> <a href="report-detail.html">신고 보기</a></li></ul>
+          <p class="muted small">신고 건수만으로 조치하지 않아요.</p>
+        </div>
+
+        <div class="mon-log">
+          <h2>조치 이력</h2>
+          <p data-show="state=none" class="muted" id="log-empty">조치 이력이 없어요</p>
+          <ol class="tl" id="log" style="margin-top:8px"></ol>
+          <p class="muted small">이력은 수정·삭제할 수 없어요.</p>
+        </div>
+
+
+        <div class="side" data-show="kind=live">
+          <section class="panel" id="p-chat" aria-labelledby="h-chat">
+            <h2 id="h-chat">채팅</h2>
+            <div class="body list" role="log" aria-label="채팅 메시지" tabindex="0" data-show="ch=normal|lost|closed|ended">
+              <p class="muted small" role="status" data-show="ch=closed|ended">채팅이 닫혀 있어요(저장된 메시지).</p>
+              <div class="msg host" data-m="1"><b class="who">샘물지기<span class="tag host">방송자</span></b><span class="body-t">안녕하세요. 오늘은 로마서 8장입니다.</span></div>
+              <div class="msg" data-m="2"><b class="who">푸른언덕</b><span class="body-t">후원은 샘플 계좌로 보내 주세요(가상)</span><span class="tag wait rep">신고 2</span></div>
+              <div class="msg mgr" data-m="3"><b class="who">은빛나무<span class="tag mgr">매니저</span></b><span class="body-t">채팅은 천천히 입력해 주세요.</span></div>
+              <div class="msg admin" data-m="4"><b class="who">말씀지기<span class="tag admin">관리자</span></b><span class="body-t">오늘도 함께해 주셔서 감사합니다.</span></div>
+              <div class="msg" data-m="5" data-hid="op"><b class="who">하늘바람</b><span class="body-t">샘플 가려진 메시지</span><span class="mark"><span class="tag off">가려짐(운영)</span><span>욕설·혐오·괴롭힘</span></span></div>
+              <div class="msg" data-m="6" data-hid="st"><b class="who">한도윤</b><span class="body-t">방송국이 숨긴 메시지</span><span class="mark"><span class="tag off">숨김(방송국)</span></span></div>
+            </div>
+            <!-- 새 채팅 띠: 바닥이 아닐 때 새 채팅이 오면 보인다(목업은 상태 막대 nb). 운영자는 1개부터 개수, 99+까지. 알림은 처음 나타날 때 한 번(#nb-say) -->
+            <div class="newbar-w" data-show="ch=normal|lost|closed|ended"><button type="button" class="newbar" id="newbar" data-nc="2" aria-label="새 채팅 1개, 맨 아래로" data-show="nb=on"><span class="nb-pre"><b class="who">들꽃향기</b>새로 도착한 샘플 채팅이에요</span><span class="nb-n" aria-hidden="true">1</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="sr" role="status" id="nb-say"></span></div>
+            <p class="body muted" role="status" data-show="ch=loading">채팅을 불러오는 중</p>
+            <p class="body muted" data-show="ch=empty">아직 채팅이 없어요.</p>
+            <div class="composer" data-show="ch=lost" role="alert"><div class="notice danger"><strong>채팅 연결이 끊겼어요</strong></div><button class="btn block" type="button" style="margin-top:8px" data-set="ch:normal">다시 연결</button></div>
+            <div class="composer"><p class="help" style="margin:0">운영자는 채팅을 보낼 수 없어요.</p></div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<dialog id="hide-dlg" class="wide" aria-labelledby="hide-t"><h2 id="hide-t">이 메시지를 가릴까요?</h2>
+  <p style="margin-top:12px"><strong class="m-nick"></strong></p><blockquote class="quote m-text" style="margin:8px 0 0"></blockquote>
+  <fieldset class="radios" id="hr" aria-describedby="hr-e" style="margin-top:12px"><legend>사유 분류 <span class="muted">필수</span></legend><span class="err" id="hr-e" hidden>사유 분류를 선택해 주세요.</span></fieldset>
+  <label class="field" style="margin-top:12px"><span class="label">내부 메모 <span class="muted">선택</span></span><textarea class="textarea" id="hide-memo" rows="2"></textarea></label>
+  <div class="row" style="margin-top:20px;justify-content:flex-end"><button class="btn" type="button" data-close autofocus>취소</button><button class="btn danger" type="button" id="hide-go">가리기</button></div></dialog>
+
+<dialog id="show-dlg" class="wide" aria-labelledby="show-t"><h2 id="show-t">가리기를 해제할까요?</h2>
+  <p style="margin-top:12px"><strong class="m-nick"></strong></p><blockquote class="quote m-text" style="margin:8px 0 0"></blockquote>
+  <dl class="kv"><dt>가림 분류</dt><dd class="m-cat"></dd><dt>가림 메모</dt><dd>샘플 가림 메모</dd></dl>
+  <p class="help">방송국이 따로 숨긴 메시지라면 방송국 숨김은 그대로예요.</p>
+  <label class="field" style="margin-top:12px"><span class="label">내부 메모(해제 사유) <span class="muted">필수</span></span><textarea class="textarea" id="show-memo" rows="2" aria-describedby="show-e"></textarea><span class="err" id="show-e" hidden>해제 사유를 입력해 주세요.</span></label>
+  <div class="row" style="margin-top:20px;justify-content:flex-end"><button class="btn" type="button" data-close autofocus>취소</button><button class="btn primary" type="button" id="show-go">해제</button></div></dialog>
+
+<script src="operator-shell.js"></script>
+<script src="operator-monitoring.js"></script>
+<script>
+(function () {
+  var b = document.body, $ = function (i) { return document.getElementById(i); }, acts = [], target = null;
+  var LABEL = { blind: '블라인드', unblind: '블라인드 해제', force: '강제 종료' };
+  $('hr-e').insertAdjacentHTML('beforebegin', window.MON_REASONS.map(function (r) { return '<label><input type="radio" name="hr" value="' + r + '"> ' + r + '</label>'; }).join(''));
+  function msg(t) { var m = $('msg'); m.hidden = false; m.innerHTML = '<strong>' + t + '</strong>'; m.focus(); }
+  function drawLog() {
+    var base = b.dataset.state === 'none' ? [] : [['샘플 시각', b.dataset.state === 'forced' ? '강제 종료' : '블라인드', '영상', '외부 후원 유도', '샘플 운영자2', '샘플 설명', '샘플 메모']];
+    var all = acts.concat(base);
+    $('log').innerHTML = all.map(function (a) { return '<li><strong>' + a[1] + '</strong> · ' + a[2] + ' · ' + a[4] + ' · ' + a[0] + '<br>분류 ' + (a[3] || '—') + (a[5] ? '<br>설명 ' + a[5] : '') + (a[6] ? '<br><span class="muted">내부 메모 ' + a[6] + '</span>' : '') + '</li>'; }).join('');
+    $('log-empty').hidden = all.length > 0;
+  }
+  // 채팅 ⋯: 운영 가림이 없으면 가리기, 있으면 해제. 방송국 숨김은 별개 축이라 그 위에도 가릴 수 있고 해제하면 방송국 숨김이 남는다
+  function drawMenus() {
+    document.querySelectorAll('.msg').forEach(function (m) {
+      var old = m.querySelector('.msg-more'); if (old) old.remove();
+      var err = m.querySelector('.err'); if (err) err.remove();
+      var nick = m.querySelector('.who').firstChild.textContent.trim();
+      var x = document.createElement('button'); x.type = 'button'; x.className = 'msg-more'; x.textContent = '⋯'; x.setAttribute('aria-label', nick + ' 메시지 조치'); x.setAttribute('aria-haspopup', 'dialog'); m.appendChild(x);
+      x.addEventListener('click', function () {
+        target = m; var d = $(m.dataset.hid === 'op' ? 'show-dlg' : 'hide-dlg');
+        d.querySelector('.m-nick').textContent = nick; d.querySelector('.m-text').textContent = m.querySelector('.body-t').textContent;
+        var c = d.querySelector('.m-cat'); if (c) c.textContent = m.querySelector('.mark:not([hidden]) span:last-child').textContent;
+        d.querySelectorAll('input').forEach(function (i) { i.checked = false; }); d.querySelectorAll('textarea').forEach(function (i) { i.value = ''; }); d.querySelectorAll('.err').forEach(function (e) { e.hidden = true; });
+        d._opener = x; d.showModal();
+      });
+    });
+    if (b.dataset.ce === 'fail') { var m = document.querySelector('.msg[data-m="2"]'); if (m) m.insertAdjacentHTML('beforeend', '<p class="err" role="alert">메시지를 가리지 못했어요. <button class="btn" type="button">다시 시도</button></p>'); }
+  }
+  $('hide-go').addEventListener('click', function () {
+    var r = document.querySelector('input[name=hr]:checked'); $('hr-e').hidden = !!r; if (!r) { document.querySelector('input[name=hr]').focus(); return; }
+    var mk = target.querySelector('.mark'); if (mk) { mk.hidden = true; target.dataset.st = '1'; } // 방송국 숨김 위에 가리기
+    target.dataset.hid = 'op'; target.querySelector('.body-t').insertAdjacentHTML('afterend','<span class="mark"><span class="tag off">가려짐(운영)</span><span>' + r.value + '</span></span>');
+    acts.unshift(['방금', '채팅 가리기', '채팅 ' + target.querySelector('.who').firstChild.textContent.trim(), r.value, '샘플 운영자', '', $('hide-memo').value.trim()]);
+    $('hide-dlg').close(); drawMenus(); drawLog(); target.querySelector('.msg-more').focus();
+  });
+  $('show-go').addEventListener('click', function () {
+    var t = $('show-memo'); $('show-e').hidden = !!t.value.trim(); if (!t.value.trim()) { t.focus(); return; }
+    delete target.dataset.hid; target.querySelector('.mark:not([hidden])').remove();
+    if (target.dataset.st) { target.dataset.hid = 'st'; target.querySelector('.mark').hidden = false; }
+    acts.unshift(['방금', '채팅 가리기 해제', '채팅 ' + target.querySelector('.who').firstChild.textContent.trim(), '', '샘플 운영자', '', t.value.trim()]);
+    $('show-dlg').close(); drawMenus(); drawLog(); target.querySelector('.msg-more').focus();
+  });
+  function done(act, reason, own, memo) {
+    if (reason) document.querySelectorAll('.why-cat').forEach(function (e) { e.textContent = reason; });
+    if (own) $('why-own').textContent = own; $('why-memo').textContent = memo || '—';
+    acts.unshift(['방금', LABEL[act], b.dataset.kind === 'live' ? '방송' : '영상', reason, '샘플 운영자', own, memo]);
+    b.dataset.state = act === 'blind' ? 'blinded' : act === 'force' ? 'forced' : 'none';
+    window.mockRender(); msg(act === 'blind' ? '블라인드했어요' : act === 'force' ? '방송을 강제 종료했어요' : '블라인드를 해제했어요');
+  }
+  ['blind', 'unblind', 'force'].forEach(function (act) {
+    $(act).addEventListener('click', function () { var live = b.dataset.kind === 'live'; window.monOpen(act, { title: live ? '로마서 8장 강해 12회' : '선교지 소식 전하기', channel: '샘물교회 이정훈 목사', live: live }, this, done); });
+  });
+  var last = '';
+  window.mockAfter = function () {
+    var g = $('grid'); g.dataset.st = b.dataset.kind === 'vod' || b.dataset.state === 'forced' ? 'ended' : b.dataset.st; g.dataset.tab = b.dataset.tab; g.classList.toggle('no-chat', b.dataset.kind === 'vod');
+    var key = b.dataset.ce; if (key !== last) { last = key; drawMenus(); }
+    drawLog();
+  };
+  $('chatbtn').addEventListener('click', function () { var off = $('grid').classList.toggle('chat-off'); this.setAttribute('aria-pressed', String(!off)); this.setAttribute('aria-label', off ? '채팅 열기' : '채팅 닫기'); this.title = off ? '채팅 열기' : '채팅 닫기'; });
+  $('fsbtn').addEventListener('click', function () { if (document.fullscreenElement) document.exitFullscreen(); else $('grid').requestFullscreen(); });
+  // 닉네임 색(앱 shared nickTone 과 같은 해시, 같은 사람은 늘 같은 색). 방송자·관리자·매니저는 역할 색이 이긴다
+  document.querySelectorAll('#p-chat .msg').forEach(function (m) { var k = m.querySelector('.who').firstChild.textContent.trim(), h = 0; for (var i = 0; i < k.length; i++) h = (h * 31 + k.charCodeAt(i)) >>> 0; m.setAttribute('data-nc', h % 6); });
+  // 새 채팅 띠(목업): 누르면 맨 아래로(움직임 줄이기면 즉시), 띠를 숨기고 포커스는 목록으로. 알림은 띠가 나타날 때 한 번, 숨으면 비운다
+  var nb = $('newbar'), vis = false, sync = function () { if (vis === !nb.hidden) return; vis = !nb.hidden; $('nb-say').textContent = vis ? '새 채팅이 있어요' : ''; };
+  nb.addEventListener('click', function () { var l = document.querySelector('#p-chat .list[role="log"]'); l.scrollTo({ top: l.scrollHeight, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); nb.hidden = true; l.focus(); });
+  new MutationObserver(sync).observe(nb, { attributes: true, attributeFilter: ['hidden'] });
+  window.mockRender(); drawMenus(); sync();
+})();
+</script>
+</body>
+</html>

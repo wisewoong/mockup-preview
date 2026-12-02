@@ -4,7 +4,7 @@ dialog.wide { max-width: 640px; }
 .sf .field { min-width: 160px; flex: 1 1 160px; }
 .cur button.sum { all: unset; cursor: pointer; display: flex; flex-direction: column; gap: 2px; min-height: var(--tap, 44px); }
 .cur button.sum:focus-visible { outline: 2px solid var(--info); outline-offset: 2px; }
-.cur button.sum[aria-pressed="true"] .lbl { color: var(--strong); text-decoration: underline; text-underline-offset: 3px; }
+.cur button.sum[aria-pressed="true"] .lbl { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
 .tags { display: inline-flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; }
 .mask { font-family: var(--disp, inherit); letter-spacing: .04em; }
 .tbl-wrap .num { text-align: right; }

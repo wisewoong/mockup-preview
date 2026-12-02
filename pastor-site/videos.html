@@ -14,13 +14,13 @@
   <div data-rolebar></div>
   <div class="group"><b>목록</b><button data-set="s:normal">기본</button><button data-set="s:empty">0건</button><button data-set="s:loading">로딩</button><button data-set="s:partial">부분 실패</button><button data-set="s:loaderr">전체 실패</button></div>
   <div class="group"><b>처리 상태</b><button data-set="pr:run">처리 중</button><button data-set="pr:ready">준비 완료</button><button data-set="pr:failed">실패</button><button data-set="pr:retrying">다시 처리 중</button><button data-set="pr:failedagain">다시 실패</button><button data-set="pr:reqsent">요청 접수</button><button data-set="pr:opproc">운영자 처리 중</button><button data-set="pr:opdone">운영자 완료</button><button data-set="pr:opfail">처리 불가</button></div>
-  <div class="group"><b>공개 범위</b><button data-set="vis:private">비공개</button><button data-set="vis:link">링크 공개</button><button data-set="vis:public">전체 공개</button><b>권리 확인</b><button data-set="rt:need">필요</button><button data-set="rt:done">완료</button><b>출처</b><button data-set="src:auto">자동 녹화</button><button data-set="src:upload">업로드</button><b>운영 조치</b><button data-set="op:none">없음</button><button data-set="op:blocked">차단</button></div>
+  <div class="group"><b>공개 범위</b><button data-set="vis:private">비공개</button><button data-set="vis:link">링크 공개</button><button data-set="vis:public">전체 공개</button><b>권리 확인</b><button data-set="rt:need">필요</button><button data-set="rt:done">완료</button><b>출처</b><button data-set="src:auto">자동 녹화</button><button data-set="src:upload">업로드</button><b>운영 조치</b><button data-set="op:none">없음</button><button data-set="op:blocked">가려짐</button><button data-set="op:forced">강제 종료</button></div>
   <div class="group"><b>상세·대화상자</b><button data-set="dlg:closed">닫힘</button><button data-set="dlg:detail">상세 열림</button><button data-set="dlg:rc">권리 확인 게이트</button><button data-set="dlg:pub">공개 변경 확인</button><button data-set="dlg:reject">서버 거절</button><button data-set="dlg:saveerr">저장 실패</button><button data-set="dlg:conflict">동시 변경</button><button data-set="dlg:ok">성공</button></div>
   <div class="group"><b>댓글 관리 탭</b><button data-set="cs:normal">댓글 있음</button><button data-set="cs:empty">0건</button><button data-set="cs:loading">로딩</button><button data-set="cs:err">실패</button><button id="open-cm" data-set="vt:cm">탭 열기</button></div>
   <p class="muted">대화상자가 열려 있으면 이 막대는 눌리지 않아요. 먼저 닫아 주세요. 상세 시트는 어느 행의 [관리]를 눌러도 막대 값(첫 행)을 보여 주는 목업이에요. 사용자 결정 전: 운영자 재처리 요청의 수신 화면. 구독 알림은 체크박스(최초 공개 1회, 05 Q49).</p>
 </div></div>
 
-<main class="wrap"><div class="col">
+<main class="wrap"><div class="col wide">
 <section data-show="role=mgr"><div class="empty"><p><strong>이 화면은 관리자 이상만 쓸 수 있어요</strong></p><p><a class="btn" href="live-control.html">채팅 관리로</a></p></div></section>
 
 <div class="stack" data-show="role=owner|adm0|admall">
@@ -52,7 +52,7 @@
   <div class="tabs" role="group" aria-label="상세 보기" style="margin-top:8px"><button type="button" role="tab" data-set="vt:info" aria-selected="true">상세</button><button type="button" role="tab" data-set="vt:cm" aria-selected="false">댓글 관리</button></div>
   <div class="stack" style="margin-top:12px" data-show="vt=info">
     <p><strong id="v-name">샘플 설교 영상</strong> <span class="tag" id="v-src"></span></p>
-    <div class="notice danger" role="alert" data-show="op=blocked"><strong>운영 조치로 공개할 수 없어요</strong><p class="small">사유와 이의제기는 <a href="sanctions.html">제재 안내</a>에서 볼 수 있어요.</p></div>
+    <div class="notice danger" role="status" data-show="op=blocked"><strong>운영 조치로 가려진 영상이에요</strong><dl><dt>사유</dt><dd>외부 후원 유도</dd><dt>설명</dt><dd>샘플 설명: 화면에 계좌번호 안내가 노출됐어요.</dd><dt>조치 시각</dt><dd><span class="slot">일시</span></dd></dl><p><a href="sanctions.html?kind=blind-vod">제재 안내 ›</a> <span aria-disabled="true">이의제기 접수는 아직 할 수 없어요</span></p></div>
     <div class="notice danger" role="alert" data-show="dlg=reject"><strong>권리 확인이 필요해서 공개할 수 없어요</strong><p class="small">선택한 값은 그대로 남아 있어요.</p></div>
     <div class="notice danger" role="alert" data-show="dlg=saveerr"><strong>저장하지 못했어요. 다시 시도해 주세요</strong><p class="small">선택한 값은 그대로 남아 있어요.</p></div>
     <div class="notice danger" role="alert" data-show="dlg=conflict"><strong>다른 사람이 먼저 바꿨어요</strong><p class="small">화면을 새로 불러와 주세요.</p></div>
@@ -97,6 +97,16 @@
     </div>
     <p class="small muted" id="rcdone" hidden>권리 확인을 마쳤어요 (<span class="slot">날짜</span>).</p>
 
+    <div class="field"><span class="label">썸네일 (선택)</span>
+      <div class="preview" style="padding:0;overflow:hidden"><p class="small">등록한 썸네일이 없어요</p></div>
+      <p class="row" style="margin-top:8px"><label class="btn lnk">이미지 등록<input class="sr" type="file" accept="image/jpeg,image/png" aria-describedby="vth-h"></label><button class="btn lnk" type="button" aria-expanded="true">영상에서 장면 고르기</button></p>
+      <div class="stack">
+        <div class="preview" style="padding:0;overflow:hidden"><img src="../user-site/img/chapel.jpg" alt="고른 장면 미리보기" style="width:100%;height:100%;object-fit:cover;display:block"></div>
+        <label class="field"><span class="label">장면 위치 · <span class="slot">4:13</span></span><input type="range" min="0" max="2530" value="253" style="accent-color:var(--accent)"></label>
+        <p class="row"><button class="btn lnk" type="button">이 장면으로 등록</button><button class="btn" type="button">닫기</button></p>
+      </div>
+      <p class="help" id="vth-h">JPEG·PNG, 2MB 이하, 가로로 긴 이미지(16:9 권장). 장면을 읽지 못하는 영상은 이미지를 직접 등록해 주세요.</p>
+    </div>
     <div class="field" id="share"><span class="label" id="sh-l" style="font-weight:700;display:block;margin-bottom:6px">공유 링크</span>
       <p class="help" id="sh-no" style="margin-top:0">비공개라서 링크로는 볼 수 없어요. 공개 범위를 바꾸면 링크를 쓸 수 있어요.</p>
       <span class="row" id="sh-on"><input class="input" style="flex:1" readonly value="https://sample.example/v/sample" aria-labelledby="sh-l"><button class="btn" type="button" id="shcopy" data-icon="copy" data-label="공유 링크 복사"></button></span>
@@ -157,7 +167,9 @@
     ];
   }
   function pass(x) { return (!F.pr || (GRP[x.pr] || 'failed') === F.pr) && (!F.vis || x.vis === F.vis) && (!F.src || x.src === F.src) && (!F.need || x.rt === 'need'); }
-  function lab(x) { return x.op === 'blocked' ? '차단됨 · 공개 불가' : PL[x.pr]; }
+  function lab(x) { return PL[x.pr]; }
+  // 운영 조치는 처리 상태·공개 범위와 별도 축이라 태그를 따로 붙인다
+  function mod(x) { return x.op === 'blocked' ? '<span class="tag bad">가려짐</span>' : x.op === 'forced' ? '<span class="tag off">강제 종료</span>' : ''; }
   function chips(g, label, opts) {
     return '<fieldset class="fgroup"><legend class="label">' + label + '</legend><span class="chips">' + opts.map(function (o) {
       return '<button class="chip" type="button" data-f="' + g + ':' + o[0] + '" aria-pressed="' + (F[g] === o[0]) + '">' + o[1] + '</button>'; }).join('') + '</span></fieldset>';
@@ -179,9 +191,9 @@
     var all = rows(), r = all.filter(pass), norm = d.s === 'normal' || d.s === 'partial';
     if (d.s === 'partial') r = r.slice(0, 3);
     put($('tb'), r.map(function (x) {
-      return '<tr><th scope="row"><span class="vtitle"><span class="preview vthumb">썸네일</span><span>' + x.n + '</span></span></th><td>' + SL[x.src] + '</td><td><span class="tag' + (/failed|opfail/.test(x.pr) || x.op === 'blocked' ? ' bad' : x.pr === 'ready' ? ' ok' : /^(run|retrying|opproc)$/.test(x.pr) ? ' wip' : '') + '">' + lab(x) + '</span></td><td>' + VL[x.vis] + '</td><td>' + (x.rt === 'done' ? '완료 (<span class="slot">날짜</span>)' : '<span class="tag wait">확인 필요</span>') + '</td><td>' + btn(x) + '</td></tr>'; }).join(''));
+      return '<tr><th scope="row"><span class="vtitle"><span class="preview vthumb">썸네일</span><span>' + x.n + '</span></span></th><td>' + SL[x.src] + '</td><td><span class="tag' + (/failed|opfail/.test(x.pr) ? ' bad' : x.pr === 'ready' ? ' ok' : /^(run|retrying|opproc)$/.test(x.pr) ? ' wip' : '') + '">' + lab(x) + '</span> ' + mod(x) + '</td><td>' + VL[x.vis] + '</td><td>' + (x.rt === 'done' ? '완료 (<span class="slot">날짜</span>)' : '<span class="tag wait">확인 필요</span>') + '</td><td>' + btn(x) + '</td></tr>'; }).join(''));
     put($('cards'), r.map(function (x) {
-      return '<div class="mc"><p class="vtitle"><span class="preview vthumb">썸네일</span><strong>' + x.n + '</strong></p><p class="small"><span class="tag' + (/failed|opfail/.test(x.pr) || x.op === 'blocked' ? ' bad' : x.pr === 'ready' ? ' ok' : /^(run|retrying|opproc)$/.test(x.pr) ? ' wip' : '') + '">' + lab(x) + '</span>' + VL[x.vis] + ' · ' + SL[x.src] + '</p><p class="small"><span class="muted">권리 확인</span> ' + (x.rt === 'done' ? '완료' : '<span class="tag wait">확인 필요</span>') + '</p><div class="mem-acts">' + btn(x) + '</div></div>'; }).join(''));
+      return '<div class="mc"><p class="vtitle"><span class="preview vthumb">썸네일</span><strong>' + x.n + '</strong></p><p class="small"><span class="tag' + (/failed|opfail/.test(x.pr) ? ' bad' : x.pr === 'ready' ? ' ok' : /^(run|retrying|opproc)$/.test(x.pr) ? ' wip' : '') + '">' + lab(x) + '</span>' + mod(x) + ' ' + VL[x.vis] + ' · ' + SL[x.src] + '</p><p class="small"><span class="muted">권리 확인</span> ' + (x.rt === 'done' ? '완료' : '<span class="tag wait">확인 필요</span>') + '</p><div class="mem-acts">' + btn(x) + '</div></div>'; }).join(''));
     $('f0').hidden = !(norm && !r.length);
     $('listbox').hidden = !norm || !r.length;
     var run = all.filter(function (x) { return GRP[x.pr] === 'run'; }).length, bad = all.filter(function (x) { return !GRP[x.pr]; }).length, n = $('proc-note');
@@ -191,18 +203,18 @@
   function sheet() {
     var owner = d.role === 'owner', blocked = d.op === 'blocked';
     $('v-src').textContent = SL[d.src];
-    $('a-pr').textContent = PL[d.pr]; $('a-vis').textContent = VL[d.vis]; $('a-op').textContent = blocked ? '차단됨 · 공개 불가' : '없음';
+    $('a-pr').textContent = PL[d.pr]; $('a-vis').textContent = VL[d.vis]; $('a-op').textContent = blocked ? '가려짐 · 공개 불가' : d.op === 'forced' ? '강제 종료' : '없음';
     $('a-rt').innerHTML = d.rt === 'done' ? '완료 (<span class="slot">날짜</span>)' : '<span class="tag wait">확인 필요</span>';
     var noPub = blocked || /^(failed|retrying|failedagain|reqsent|opproc|opfail)$/.test(d.pr);
     document.querySelectorAll('input[name=vis]').forEach(function (r) { r.checked = r.value === d.vis; r.disabled = noPub; });
-    var w = blocked ? '운영 조치로 공개 범위를 바꿀 수 없어요' : noPub ? '처리가 끝나야 공개 범위를 바꿀 수 있어요' : d.pr === 'run' ? '처리가 끝날 때까지 공개는 대기해요. 지금 선택해 두면 처리 뒤 적용돼요' : '';
+    var w = blocked ? '운영 조치 중에는 바꿀 수 없어요' : noPub ? '처리가 끝나야 공개 범위를 바꿀 수 있어요' : d.pr === 'run' ? '처리가 끝날 때까지 공개는 대기해요. 지금 선택해 두면 처리 뒤 적용돼요' : '';
     $('vis-why').textContent = w; $('vis-why').hidden = !w;
     $('rc').hidden = d.rt === 'done'; $('rcdone').hidden = d.rt !== 'done';
     $('rcform').hidden = d.rt === 'done' || !(rcOpen || d.dlg === 'reject');
-    $('rcopen').disabled = !owner; $('rcown').hidden = owner;
+    $('rcopen').disabled = !owner || blocked; $('rcown').hidden = owner && !blocked; $('rcown').textContent = blocked ? '운영 조치 중에는 바꿀 수 없어요' : '권리 확인 저장은 소유자만 할 수 있어요';
     var rw = !owner ? '권리 확인 저장은 소유자만 할 수 있어요' : !$('rcchk').checked ? '내용을 확인하고 체크해 주세요' : '';
     $('rcsave').disabled = !!rw; $('rcsave').classList.toggle('primary', !rw); $('rcwhy').textContent = rw;
-    $('rcopen').classList.toggle('primary', owner);
+    $('rcopen').classList.toggle('primary', owner && !blocked);
     $('sh-no').hidden = d.vis !== 'private'; $('sh-on').hidden = d.vis === 'private'; if (d.vis === 'private') $('shok').hidden = true;
     $('rc-go').disabled = !owner; $('rc-own').hidden = owner;
     $('pub-to').textContent = VL[pending] || VL.public;

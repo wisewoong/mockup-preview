@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>모니터링 - 말씀ON 운영사</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="operator-shell.css">
+<link rel="stylesheet" href="operator-reports.css">
+<link rel="stylesheet" href="operator-monitoring.css">
+</head>
+<body data-default="role:op s:normal kind:live f:all sv:ok">
+<!-- 운영자 모니터링 목록. 신고 수는 참고 정보. 썸네일은 사용자 사이트의 Unsplash 사진(가상), 이름·수치는 모두 샘플 -->
+<header id="site-header" data-active="monitoring"></header>
+<div class="mockbar"><div class="wrap">
+  <div data-rolebar></div>
+  <div class="group"><b>화면 상태</b><button data-set="s:normal">정상</button><button data-set="s:empty">0건</button><button data-set="s:loading">로딩</button><button data-set="s:loaderr">불러오기 실패</button><button data-set="s:stale">갱신 실패</button></div>
+  <div class="group"><b>저장 결과</b><button data-set="sv:ok">성공</button><button data-set="sv:saving">저장 중</button><button data-set="sv:fail">실패</button><button data-set="sv:conflict">상태 바뀜</button></div>
+  <p class="muted">추천안(사용자 확인 전): 블라인드·해제·강제 종료는 일반·최고 관리자 모두. 사유 분류는 임시 목록. 시청자에게 분류를 보이는 것은 법무 확인 전.</p>
+</div></div>
+
+<div class="wrap op">
+  <nav id="op-nav" class="op-nav" aria-label="운영사 메뉴"></nav>
+  <main class="op-main mon-wide stack">
+    <div class="mon-head"><h1>모니터링</h1><p class="row" style="gap:12px"><span class="muted small">마지막 갱신 <strong>14:32:05</strong></span><button class="btn" type="button" id="refresh">새로 고침</button></p></div>
+    <p class="muted small">신고 수는 참고 정보예요. 신고 건수만으로 조치하지 않아요.</p>
+    <div class="chips" role="group" aria-label="종류"><button class="chip" type="button" data-set="kind:live">진행 중 방송</button><button class="chip" type="button" data-set="kind:vod">다시보기</button></div>
+    <div class="chips" role="group" aria-label="조치 상태"><button class="chip" type="button" data-set="f:all">전체</button><button class="chip" type="button" data-set="f:blinded">가려짐</button><button class="chip" type="button" data-set="f:forced" data-show="kind=live">강제 종료</button></div>
+    <p class="notice" id="msg" role="status" tabindex="-1" hidden></p>
+    <div class="notice danger" role="alert" data-show="s=stale"><strong>갱신하지 못했어요 (마지막 14:32:05)</strong><p style="margin-top:8px"><button class="btn" type="button" data-set="s:normal">다시 시도</button></p></div>
+
+    <section data-show="s=loading" role="status" aria-busy="true"><p class="muted">불러오는 중</p><ul class="mon-grid" style="margin-top:12px"><li><div class="skeleton mon-thumb"></div><div class="skeleton" style="height:20px;margin-top:8px"></div></li><li><div class="skeleton mon-thumb"></div><div class="skeleton" style="height:20px;margin-top:8px"></div></li><li><div class="skeleton mon-thumb"></div><div class="skeleton" style="height:20px;margin-top:8px"></div></li><li><div class="skeleton mon-thumb"></div><div class="skeleton" style="height:20px;margin-top:8px"></div></li></ul></section>
+    <div class="notice danger" role="alert" data-show="s=loaderr"><strong>목록을 불러오지 못했어요</strong><p style="margin-top:8px"><button class="btn" type="button" data-set="s:normal">다시 시도</button></p></div>
+    <div class="empty" data-show="s=empty kind=live f=all"><p><strong>지금 진행 중인 방송이 없어요</strong></p></div>
+    <div class="empty" data-show="s=empty kind=vod f=all"><p><strong>영상이 없어요</strong></p></div>
+    <div class="empty" data-show="s=empty f=blinded|forced"><p><strong>조건에 맞는 항목이 없어요</strong></p></div>
+
+    <ul class="mon-grid" id="grid" data-show="s=normal|stale" aria-label="목록 (샘플)"></ul>
+    <p data-show="s=normal|stale" style="text-align:center"><button class="btn" type="button">더 보기</button></p>
+  </main>
+</div>
+
+<script src="operator-shell.js"></script>
+<script src="operator-monitoring.js"></script>
+<script>
+(function () {
+  var $ = function (i) { return document.getElementById(i); };
+  var P = '../user-site/img/';
+  var D = [
+    { kind: 'live', title: '로마서 8장 강해 12회', ch: '샘물교회 이정훈 목사', cat: '강해', at: '오늘 11:00 시작', img: 'bible.jpg', n: 312, rp: 2, op: 1, crp: 1, st: '', vis: '전체 공개' },
+    { kind: 'live', title: '청년부 모임 나눔', ch: '푸른숲교회 오민재 목사', cat: '말씀', at: '오늘 13:40 시작', img: '', n: 18, rp: 0, st: '', vis: '링크 공개' },
+    { kind: 'live', title: '새벽빛 찬양과 기도 제목이 아주 길어서 두 줄이 되는 경우를 확인하는 방송', ch: '새벽빛교회 한지은 전도사', cat: '찬양', at: '오늘 14:05 시작', img: 'praise.jpg', n: 187, rp: 5, st: 'blind', vis: '전체 공개' },
+    { kind: 'vod', title: '지난 주일 설교 다시보기', ch: '은혜교회 박성민 목사', cat: '예배', at: '11월 24일 등록', img: 'sanctuary.jpg', rp: 0, st: '', vis: '전체 공개' },
+    { kind: 'vod', title: '선교지 소식 전하기', ch: '열방교회 최은서 선교사', cat: '선교', at: '11월 20일 등록', img: 'mission.jpg', rp: 3, st: 'blind', vis: '전체 공개' },
+    { kind: 'live', title: '수요 기도 모임', ch: '샘물교회 이정훈 목사', cat: '기도', at: '11월 18일 시작', img: 'prayer-hands.jpg', rp: 1, st: 'force', vis: '전체 공개' }
+  ];
+  var TAG = { blind: '<span class="tag bad">가려짐</span>', force: '<span class="tag off">강제 종료</span>' };
+  window.mockAfter = function (b) {
+    var kind = b.dataset.kind;
+    if (kind === 'vod' && b.dataset.f === 'forced') { b.dataset.f = 'all'; window.mockRender(); return; } // 영상에는 강제 종료가 없다
+    // 전체: 라이브는 송출 중만, 영상은 올라온 것. 가려짐·강제 종료는 끝난 방송도 포함. 최신순(샘플 순서)
+    var f = b.dataset.f, rows = D.filter(function (x) { return x.kind === kind && (f === 'blinded' ? x.st === 'blind' : f === 'forced' ? x.st === 'force' : !(kind === 'live' && x.st === 'force')); });
+    $('grid').innerHTML = rows.map(function (x) {
+      var href = 'monitoring-detail.html?kind=' + x.kind + (x.st === 'blind' ? '&state=blinded' : x.st === 'force' ? '&state=forced' : '');
+      return '<li><article><a class="mon-thumb" href="' + href + '" tabindex="-1" aria-hidden="true">' + (x.img ? '<img src="' + P + x.img + '" alt="">' : '미리보기 없음') + '</a>' +
+        '<h2>' + x.title + '</h2><p class="small muted">' + x.ch + ' · ' + x.cat + ' · ' + x.at + '</p>' +
+        '<p class="tags">' + (x.kind === 'live' && x.st !== 'force' ? '<span class="badge live">LIVE</span>' : '') + (TAG[x.st] || '') + '<span class="tag">' + x.vis + '</span></p>' +
+        '<p class="small">' + (x.kind === 'live' && x.st !== 'force' ? '시청 ' + x.n + '명' : '') + (x.rp ? (x.kind === 'live' && x.st !== 'force' ? ' · ' : '') + '신고 ' + x.rp + (x.op ? '(처리 전 ' + x.op + ')' : '') + (x.crp ? ' · 채팅 신고 ' + x.crp : '') + ' <span class="muted">(참고)</span>' : '') + '</p>' +
+        '<a class="go" href="' + href + '" aria-label="' + x.title + ' 확인·조치">확인·조치 ›</a></article></li>';
+    }).join('');
+  };
+  $('refresh').addEventListener('click', function () { $('msg').hidden = false; $('msg').textContent = '새로 불러왔어요'; });
+  window.mockRender();
+})();
+</script>
+</body>
+</html>

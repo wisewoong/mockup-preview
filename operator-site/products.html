@@ -35,7 +35,7 @@
 
       <section aria-labelledby="h-cur" data-show="s=normal|saveerr|conflict"><h2 id="h-cur">현재 판매 상품</h2>
         <p class="muted small" style="margin:4px 0 8px">적용 시작 날짜 <span class="slot">샘플 날짜</span> · 환산 비율은 열매 수량과 원화 가격으로 계산해 보여줘요</p>
-        <div class="tbl-wrap cards"><table><caption class="sr">현재 판매 상품</caption>
+        <div class="tbl-wrap cards"><table class="n2 n3 n4 n6"><caption class="sr">현재 판매 상품</caption>
           <thead><tr><th scope="col">상품명</th><th scope="col">열매 수량</th><th scope="col">원화 가격</th><th scope="col">환산 비율</th><th scope="col">판매</th><th scope="col">정렬</th><th scope="col"><span class="sr">작업</span></th></tr></thead>
           <tbody>
             <tr><th scope="row">샘플 상품 A</th><td data-label="열매 수량"><span class="slot">V1</span></td><td data-label="원화 가격"><span class="slot">V1</span></td><td data-label="환산 비율" class="muted"><span class="slot">계산값</span></td><td data-label="판매"><span class="tag ok">판매 중</span></td><td data-label="정렬">1</td><td><button class="linkbtn" type="button" data-open="edit-dlg" data-role="super">새 버전으로 변경</button></td></tr>
@@ -63,7 +63,7 @@
             <label class="field"><span class="label">적용 시작일 <span class="muted">필수</span></span><span class="help">내일부터 고를 수 있어요 <span class="slot">사용자 결정 전</span></span><input class="input" id="f-date" type="date" aria-describedby="f-date-e"><span class="err" id="f-date-e" hidden>내일 이후 날짜를 골라 주세요.</span></label>
             <label class="field"><span class="label">사유 <span class="muted">필수</span></span><textarea class="textarea" id="f-why" rows="3" aria-describedby="f-why-e"></textarea><span class="err" id="f-why-e" hidden>사유를 입력해 주세요.</span></label>
             <h3>변경 전 → 후</h3>
-            <div class="tbl-wrap"><table><caption class="sr">변경 전후 비교</caption>
+            <div class="tbl-wrap"><table class="n2 n3"><caption class="sr">변경 전후 비교</caption>
               <thead><tr><th scope="col">항목</th><th scope="col">현재</th><th scope="col">새 값</th></tr></thead>
               <tbody><tr><th scope="row">열매 수량</th><td><span class="slot">V1</span></td><td id="c-qty" class="muted">—</td></tr>
               <tr><th scope="row">원화 가격</th><td><span class="slot">V1</span></td><td id="c-price" class="muted">—</td></tr>
@@ -86,7 +86,7 @@
 </div>
 
 <dialog id="add-dlg" aria-labelledby="add-t"><h2 id="add-t">상품 새 버전을 추가할까요?</h2>
-  <div class="tbl-wrap" style="margin-top:12px"><table><caption class="sr">변경 전후 비교</caption>
+  <div class="tbl-wrap" style="margin-top:12px"><table class="n2 n3"><caption class="sr">변경 전후 비교</caption>
     <thead><tr><th scope="col">항목</th><th scope="col">현재</th><th scope="col">새 값</th></tr></thead>
     <tbody><tr><th scope="row">열매 수량</th><td><span class="slot">V1</span></td><td id="d-qty">—</td></tr>
     <tr><th scope="row">원화 가격</th><td><span class="slot">V1</span></td><td id="d-price">—</td></tr></tbody></table></div>

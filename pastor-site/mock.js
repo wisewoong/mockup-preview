@@ -43,6 +43,9 @@
   };
 })();
 
+// 닉네임 색 해시(앱 packages/shared nickTone 과 같은 규칙, 사용자 사이트 mock.js 와 같음): 같은 사람은 늘 같은 색 0~5
+window.nickTone = function (k) { var h = 0; for (var i = 0; i < k.length; i++) h = (h * 31 + k.charCodeAt(i)) >>> 0; return h % 6; };
+
 // 목회자 사이트 목업 공통 스크립트(검토용). 시청자 mock.js에서 필요한 것만 가져왔다.
 // 아이콘: data-icon="이름" data-label="접근성 이름", data-keep 이면 글자도 남긴다.
 (function () {
@@ -54,7 +57,18 @@
     user: S('<circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2.2"/>' + P('M4 21a8 8 0 0116 0')),
     site: S(P('M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5')),
     copy: S(P('M9 9h11v11H9zM5 15V4h11')),
-    bell: S(P('M6 17v-6a6 6 0 0112 0v6l2 2H4z') + P('M10 21h4'))
+    bell: S(P('M6 17v-6a6 6 0 0112 0v6l2 2H4z') + P('M10 21h4')),
+    // 왼쪽 레일 아이콘(키는 nav() 의 메뉴 키와 같다)
+    dashboard: S(P('M4 4h7v7H4zM13 4h7v4h-7zM13 11h7v9h-7zM4 14h7v6H4z')),
+    live: S('<circle cx="12" cy="12" r="2.2" fill="currentColor"/>' + P('M7.8 16.2a6 6 0 010-8.4M16.2 7.8a6 6 0 010 8.4M5 19a10 10 0 010-14M19 5a10 10 0 010 14')),
+    videos: S(P('M4 5h16v14H4zM10 9l5 3-5 3z')),
+    donation: S(P('M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z')),
+    stats: S(P('M4 20h16M7 17v-6M12 17V5M17 17v-9')),
+    settlements: S(P('M6 3.5h12v17l-3-2-3 2-3-2-3 2zM9 9h6M9 13h6')),
+    chat: S(P('M4 5h16v11H10l-5 4v-4H4z')),
+    schedule: S(P('M4 6h16v14H4zM4 10h16M8 3.5V7M16 3.5V7')),
+    notices: S(P('M4 10v4h4l9 5V5l-9 5zM20 9v6')),
+    members: S('<circle cx="9" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="2.2"/>' + P('M3 20a6 6 0 0112 0M16 5a3.5 3.5 0 010 6.5M18 14.5a6 6 0 013 5.5'))
   };
   window.mockIcons = function (root) {
     (root || document).querySelectorAll('[data-icon]:not([data-iconed])').forEach(function (el) {
@@ -101,12 +115,13 @@
   var PR = window.pnRead = {};
   window.pnItems = function (role) { var k = role === 'owner' ? 'O' : role === 'mgr' ? 'M' : 'A'; return PN.filter(function (n) { return n[6].indexOf(k) > -1; }); };
   window.pnUnread = function (role) { return window.pnItems(role).filter(function (n) { return n[7] && !PR[n[0]]; }).length; };
-  function nav(role, a, tab) {
+  function nav(role, a, tab, icons) {
     // PC: 소유자 전체(정산은 소유자만), 관리자(전체 부여)는 정산 제외, 부여 없는 관리자는 라이브 시작·후원 설정도 숨김, 매니저는 채팅 관리만
     // 하단 탭은 4항목 이내(대시보드·라이브·영상·현황), 나머지는 내 정보 메뉴
     var K = role === 'mgr' ? ['chat'] : role === 'adm0' ? ['dashboard', 'videos', 'chat', 'stats'] : tab ? ['dashboard', 'live', 'videos', 'stats'] : ['dashboard', 'live', 'videos', 'donation', 'stats'].concat(role === 'owner' ? ['settlements'] : []);
     if (!tab && role !== 'mgr') K.push('schedule', 'notices', 'members'); // 방송국 공지: 소유자·관리자만(매니저 숨김), 하단 4칸에는 못 넣어 '내 정보' 대화상자로
-    return K.map(function (k) { var n = D[k]; return '<a href="' + n[1] + '"' + (a === n[0] || (a === 'live' && n[0] === 'chat') ? ' aria-current="page"' : '') + '>' + n[2] + '</a>'; }).join('');
+    var G = { donation: 1, stats: 1, settlements: 1, schedule: 2, notices: 2, members: 2 }; // 레일 묶음(없으면 0). 보이는 항목끼리 비교해 선이 겹치거나 끝에 남지 않는다
+    return K.map(function (k, i) { var n = D[k]; return (icons && i && (G[k] || 0) !== (G[K[i - 1]] || 0) ? '<hr>' : '') + '<a href="' + n[1] + '"' + (a === n[0] || (a === 'live' && n[0] === 'chat') ? ' aria-current="page"' : '') + '>' + (icons ? '<span data-icon="' + k + '" data-keep></span><span class="t">' + n[2] + '</span>' : n[2]) + '</a>'; }).join('');
   }
   if (q.get('theme')) document.documentElement.dataset.theme = q.get('theme');
   document.querySelectorAll('[data-default]').forEach(function (el) {
@@ -115,15 +130,20 @@
   if (!b.dataset.role) b.dataset.role = 'owner';
   q.forEach(function (v, k) { if (k !== 'theme') b.dataset[k] = v; });
 
-  var meDlg, multi = (b.dataset.stations || '3') !== '1';
+  var meDlg, rail, multi = (b.dataset.stations || '3') !== '1';
   if (H) {
     H.className = 'topbar';
-    H.innerHTML = '<div class="wrap"><a class="brand" href="dashboard.html">말씀ON 목회자</a><nav class="nav" aria-label="주 메뉴"></nav>' +
+    H.innerHTML = '<div class="wrap"><button class="btn ib hbtn railtoggle" type="button" aria-label="왼쪽 메뉴" aria-controls="rail"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><a class="brand" href="dashboard.html">말씀ON 목회자</a><nav class="nav" aria-label="주 메뉴"></nav>' +
       (multi ? '<button class="btn who" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="st-dlg" data-open="st-dlg"><strong>' + ST + '</strong><span class="tag role"></span><span class="caret" aria-hidden="true">▾</span></button>'
         : '<span class="who"><strong>' + ST + '</strong> <span class="tag role"></span></span>') +
       '<div class="htools"><a class="btn ib hbtn bellbtn" href="notifications.html" data-icon="bell" data-label="알림">알림</a><a class="btn ib hbtn hide-m" href="../user-site/main.html" data-icon="site" data-label="시청자 사이트로 이동">사이트 이동</a>' +
       '<button class="btn hbtn" type="button" data-open="me-dlg" data-icon="user" data-label="내 정보">내 정보</button></div></div>';
     window.mockIcons(H);
+    // 왼쪽 레일(1024px 이상, 표시는 CSS): 상단 내비와 같은 항목·같은 권한 규칙. 점검·재동의 화면도 상단 내비를 보이므로 같이 둔다
+    var RK = 'mw.rail.pastor', mini = false; try { mini = localStorage.getItem(RK) === 'mini'; } catch (e) {}
+    var rt = H.querySelector('.railtoggle'), paintMini = function () { b.classList.toggle('rail-mini', mini); rt.setAttribute('aria-expanded', String(!mini)); rt.title = mini ? '메뉴 펼치기' : '메뉴 접기'; };
+    paintMini(); rt.addEventListener('click', function () { mini = !mini; try { localStorage.setItem(RK, mini ? 'mini' : 'full'); } catch (e) {} paintMini(); });
+    rail = document.createElement('nav'); rail.id = 'rail'; rail.className = 'rail'; rail.setAttribute('aria-label', '사이드 메뉴'); H.insertAdjacentElement('afterend', rail); b.classList.add('has-rail');
     var T = document.createElement('nav'); T.className = 'bottombar four'; T.setAttribute('aria-label', '하단 메뉴'); document.body.appendChild(T);
     meDlg = document.createElement('dialog'); meDlg.id = 'me-dlg'; meDlg.setAttribute('aria-labelledby', 'me-t');
     meDlg.innerHTML = '<h2 id="me-t">내 정보</h2><p class="muted small" style="margin-top:4px">' + ST + ' · <span class="role"></span></p>' +
@@ -154,6 +174,7 @@
     if (H) {
       H.querySelector('.nav').innerHTML = nav(role, a);
       document.querySelector('.bottombar').innerHTML = nav(role, a, true);
+      if (rail) { rail.innerHTML = nav(role, a, false, true); window.mockIcons(rail); rail.querySelectorAll('a').forEach(function (l) { l.title = l.textContent.trim(); }); }
       [['me-schedule', role === 'mgr' || role === 'adm0'], ['me-payout', role !== 'owner'], ['me-notices', role === 'mgr'], ['me-members', role === 'mgr'], ['me-station', role === 'mgr'], ['me-sanc', role === 'mgr'], ['me-verify', role === 'mgr'], ['me-inquiry', role === 'mgr'], ['me-stations', !multi], ['me-donation', role === 'mgr' || role === 'adm0'], ['me-settle', role !== 'owner']].forEach(function (x) { var l = document.getElementById(x[0]); if (l) l.hidden = x[1]; });
       var un = a === 'notifications' && b.dataset.s === 'empty' ? 0 : window.pnUnread(role), bell = H.querySelector('.bellbtn'), bt = un > 0 ? '알림, 안 읽음 ' + un + '개' : '알림', cn = bell.querySelector('.cnt');
       if (!cn) { cn = document.createElement('span'); cn.className = 'cnt'; cn.setAttribute('aria-hidden', 'true'); bell.appendChild(cn); }
