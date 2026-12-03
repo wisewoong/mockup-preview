@@ -266,6 +266,22 @@
     .live-grid.is-fs.chat-over #p-chat .list { max-height: calc(1.4em * 4); }
     .live-grid.is-fs.chat-over .stage .over { padding-right: 16px; place-items: start center; } /* 안내는 위쪽, 글자는 아래 */
   }
+  /* ===== 채팅 접기(2026-12-03, NAV-DESIGN 끝 절): 일반 화면(.is-fs 아님)에서만. 접으면 영상이 옆으로 넓어지고 영상 오른쪽 가장자리에 "채팅 열기" 탭이 남는다 ===== */
+  .chat-fold-btn, .chat-open { display: none; }
+  .chat-fold-btn { width: 44px; height: 44px; flex: none; place-items: center; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--text); cursor: pointer; } .chat-fold-btn:hover { background: var(--s2); }
+  #p-chat > .chat-head h2 { margin-right: auto; } .live-grid:not(.is-fs) #p-chat > .chat-head { padding-left: 8px; }
+  .chat-open { position: absolute; z-index: 3; right: 0; top: 50%; transform: translateY(-50%); width: 44px; height: 88px; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 0; border: 0; border-radius: 12px 0 0 12px; background: rgba(4,34,42,.78); color: #fff; cursor: pointer; }
+  .chat-open:hover { background: rgba(4,34,42,.92); } .chat-open:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
+  .co-n { min-width: 24px; padding: 0 5px; border-radius: 999px; background: #F4F5F7; color: #16181B; font-size: .75rem; font-weight: 700; line-height: 20px; text-align: center; font-variant-numeric: tabular-nums; } .co-n:empty { display: none; }
+  .live-grid:not(.is-fs) .chatbtn { display: none; } /* 영상 위 채팅 보기 순환 버튼은 전체화면 전용(일반 화면에서 누르면 전체화면 선택값을 덮어쓴다) */
+  @media (min-width: 768px), (orientation: landscape) and (max-height: 500px) { /* 2열 배치가 있는 폭만(세로 폰은 위아래 배치라 제공 안 함) */
+    .live-grid:not(.is-fs) .chat-fold-btn { display: grid; }
+    body:not(:is([data-state="noaccess"], [data-state="suspended"], [data-state="closed"], [data-state="blinded"], [data-state="forced"])) .live-grid.chat-fold:not(.is-fs) .chat-open { display: flex; }
+    .live-grid:not(.is-fs) { transition: grid-template-columns .2s ease-out, column-gap .2s ease-out; }
+    .live-grid.chat-fold:not(.is-fs), body.has-rail:not(.rail-mini) .live-grid.chat-fold:not(.is-fs) { grid-template-columns: minmax(0, 1fr) 0; column-gap: 0; }
+    .live-grid.chat-fold:not(.is-fs) .side { visibility: hidden; overflow: hidden; transition: visibility 0s .2s; }
+  }
+  @media (prefers-reduced-motion: reduce) { .live-grid:not(.is-fs), .live-grid.chat-fold:not(.is-fs) .side { transition: none; } }
   </style>
 </head>
 <body data-notabs data-default="variant:general state:normal tab:chat lp:yes me:viewer dm:normal nb:off">
@@ -307,6 +323,10 @@
   <div class="group"><b>새 메시지 띠</b>
     <button data-set="nb:off">없음</button><button data-set="nb:on">새 메시지 3개</button>
   </div>
+  <div class="group"><b>채팅 접기 새 메시지</b>
+    <button data-set="fn:0 fd:0">0개</button><button data-set="fn:3 fd:0">채팅 3</button><button data-set="fn:5 fd:2">채팅 5 + 후원 2</button><button data-set="fn:120 fd:0">120개(99+)</button>
+    <p class="help">채팅을 접은 상태(영상 오른쪽 가장자리 "채팅 열기" 탭)에서만 보여요. 쿼리 <code>?fold=1</code>로 접은 채 시작.</p>
+  </div>
   <div class="group"><b>내 역할</b>
     <button data-set="me:viewer">시청자</button><button data-set="me:host">방송자</button><button data-set="me:admin">관리자</button><button data-set="me:mgr">매니저</button>
     <p class="help">방송자는 자기 방송에 후원·구독하지 않는다(사용자 결정).</p>
@@ -327,7 +347,7 @@
   <div class="stage" role="region" aria-label="방송 영상">
     <!-- 전체화면 위 방송 정보 줄(전체화면에서만 보임, 읽기 전용) -->
     <div class="fs-top" role="group" aria-label="방송 정보"><span class="lh-av"><img data-show="variant=general" src="../portraits/men/65.jpg" alt=""><img data-show="variant=worship" src="../portraits/men/75.jpg" alt=""></span><div class="fs-tx"><p class="fs-who"><strong data-show="variant=general">샘물교회 이정훈 목사</strong><strong data-show="variant=worship">은혜교회 박성민 목사</strong> <span class="vbadge" aria-label="인증 목회자, 운영사 확인" title="운영사가 교단 인증서를 확인했어요. [B1 문구 법무 확인 전]"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5 13 3.5v4c0 3-2.1 5.4-5 6.5-2.9-1.1-5-3.5-5-6.5v-4z"/><path d="M5.6 8.1l1.7 1.7 3.2-3.4"/></svg>인증 목회자</span></p><p class="fs-title"><span data-show="variant=general">로마서 8장 강해 12회</span><span data-show="variant=worship">주일 낮 예배 실시간 방송</span></p><p class="fs-stat" data-show="stage=ok|interrupted"><span data-show="variant=general">시청 312명</span><span data-show="variant=worship">시청 1,284명</span><strong class="lh-time" data-show="variant=general">방송 중 00:23:14</strong><strong class="lh-time" data-show="variant=worship">방송 중 00:12:48</strong></p></div></div>
-    <img data-show="variant=general" src="img/bible.jpg" alt="방송 화면 예시"><img data-show="variant=worship" src="img/sanctuary.jpg" alt="방송 화면 예시"><div class="pbar" data-show="stage=ok"><button class="btn" data-toggle aria-pressed="false" data-icon="play" data-label="재생" data-loff="재생" data-lon="일시정지">재생</button><button class="btn" data-toggle aria-pressed="false" data-icon="mute" data-label="소리 끄기" data-loff="소리 끄기" data-lon="소리 켜기">소리 끄기</button><span class="fs-live">LIVE</span></div><button type="button" class="fsbtn chatbtn" data-chat-toggle data-view="side" aria-label="채팅 보기: 나란히. 누르면 숨김" title="채팅 나란히 (누르면 숨김)"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path class="cv-off" d="M3 3l18 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="display:none"/></svg></button><button type="button" class="fsbtn" data-fs aria-label="전체화면으로 보기" title="전체화면"><svg class="i-enter" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="i-exit" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <img data-show="variant=general" src="img/bible.jpg" alt="방송 화면 예시"><img data-show="variant=worship" src="img/sanctuary.jpg" alt="방송 화면 예시"><div class="pbar" data-show="stage=ok"><button class="btn" data-toggle aria-pressed="false" data-icon="play" data-label="재생" data-loff="재생" data-lon="일시정지">재생</button><button class="btn" data-toggle aria-pressed="false" data-icon="mute" data-label="소리 끄기" data-loff="소리 끄기" data-lon="소리 켜기">소리 끄기</button><span class="fs-live">LIVE</span></div><button type="button" class="chat-open" data-chat-open data-icon="panel-open" data-label="채팅 열기" aria-expanded="false" aria-controls="chat-side"><span class="co-n" aria-hidden="true"></span></button><p class="sr" role="status" aria-live="polite" id="co-say"></p><button type="button" class="fsbtn chatbtn" data-chat-toggle data-view="side" aria-label="채팅 보기: 나란히. 누르면 숨김" title="채팅 나란히 (누르면 숨김)"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path class="cv-off" d="M3 3l18 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="display:none"/></svg></button><button type="button" class="fsbtn" data-fs aria-label="전체화면으로 보기" title="전체화면"><svg class="i-enter" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="i-exit" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <!-- 운영 조치: 시청자에게는 사유 분류만. 설명·메모·담당자와 제목·썸네일·채팅 기록은 보이지 않는다 -->
     <div class="over" data-show="stage=blinded" role="status"><div><p><strong>운영 조치로 가려진 방송이에요</strong></p><p class="muted">사유: 외부 후원 유도</p><p class="muted">다시 공개되면 자동으로 재생돼요.</p><a class="btn" href="main.html">메인으로 이동</a></div></div>
     <div class="over" data-show="stage=forced" role="status"><div><p><strong>운영 조치로 종료된 방송이에요</strong></p><p class="muted">사유: 외부 후원 유도</p><a class="btn" href="channel.html">방송국으로 이동</a></div></div>
@@ -394,7 +414,7 @@
     <button data-set="tab:chat">채팅</button><button data-set="tab:don">후원 메시지</button><button data-set="tab:info">정보</button>
   </div>
 
-  <div class="side">
+  <div class="side" id="chat-side">
     <!-- 후원 메시지 말풍선: 채팅과 분리된 고정 영역 -->
     <section class="panel" id="p-don" aria-labelledby="h-don">
       <h2 id="h-don">후원 메시지</h2>
@@ -417,7 +437,7 @@
     </section>
 
     <section class="panel" id="p-chat" aria-labelledby="h-chat">
-      <div class="chat-head"><h2 id="h-chat" tabindex="-1">채팅</h2><button type="button" class="chat-x" data-icon="x" data-label="채팅 닫기" data-chat-close></button></div>
+      <div class="chat-head"><button type="button" class="chat-fold-btn" data-icon="panel-close" data-label="채팅 접기" aria-expanded="true" aria-controls="chat-side" data-chat-fold></button><h2 id="h-chat" tabindex="-1">채팅</h2><button type="button" class="chat-x" data-icon="x" data-label="채팅 닫기" data-chat-close></button></div>
       <div class="body list" role="log" aria-label="채팅 메시지" tabindex="0" data-show="chat=open|slow|guest|lost|closedpastor|blocked|unverified|restricted">
         <!-- 표시 이름은 닉네임 가정. 실명 노출 없음 -->
         <p class="msg host"><b class="who">샘물지기<span class="tag host">방송자</span><span class="tag me" data-show="me=host chat=open|slow|lost|closedpastor">나</span></b>안녕하세요. 오늘은 로마서 8장입니다.</p>

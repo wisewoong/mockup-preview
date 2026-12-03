@@ -38,6 +38,8 @@
     subs: S(P('M7 3.5h10M5 7h14M4 10.5h16v10H4zM10.5 13l4 2.5-4 2.5z')),
     cal: S(P('M4 6h16v14H4zM4 10h16M8 3.5V7M16 3.5V7')),
     help: S('<circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2.2"/>' + P('M9.5 9.5a2.5 2.5 0 114 2c-1 .7-1.5 1.2-1.5 2.3M12 17v.2')),
+    'panel-close': S(P('M5 5v14M10 12h10M16 8l4 4-4 4')),
+    'panel-open': S(P('M19 5v14M14 12H4M8 8l-4 4 4 4')),
     ttsmute: S(P(spk + 'M17 9.5a4 4 0 010 5'), 'i-off') + S(P(spk + 'M16 9.5l5 5M21 9.5l-5 5'), 'i-on')
   };
   function label(el) {
@@ -63,32 +65,7 @@
   var b = document.body, q = new URLSearchParams(location.search);
   var H = document.getElementById('site-header');
   var FILE = location.pathname.split('/').pop() || 'main.html';
-  // 햄버거 드로어(설계 문서 참조): 모바일은 왼쪽 서랍, 768+는 헤더 아래 오른쪽 패널. 같은 <dialog id="drawer">를 쓴다.
-  var DR = [['보관', [['즐겨찾기', 'star', 'favorites.html']]], ['도움', [['내 신고', 'flag', 'reports.html'], ['문의하기', 'mail', 'inquiry.html']]]];
-  function buildDrawer() {
-    var d = document.createElement('dialog'); d.id = 'drawer'; d.className = 'drawer'; d.setAttribute('aria-label', '전체 메뉴');
-    var h = '<div class="dr-in"><div class="dr-top"><h2>메뉴</h2><button class="btn" type="button" data-icon="x" data-label="메뉴 닫기" data-dr-close>닫기</button></div>' +
-      '<p class="dr-login"><a class="btn" data-dr-login href="login.html">로그인</a></p>';
-    DR.forEach(function (g, i) {
-      h += '<h3 id="dg' + i + '">' + g[0] + '</h3><ul aria-labelledby="dg' + i + '">' + g[1].map(function (r) {
-        return '<li><a data-dr-need href="' + r[2] + '" data-to="' + r[2] + '"><span data-icon="' + r[1] + '" data-label="' + r[0] + '" data-keep></span><span class="t">' + r[0] + '</span><span class="hint" data-dr-hint hidden>로그인 필요</span></a></li>';
-      }).join('') + '</ul>';
-    });
-    h += '<h3 id="dg9">다른 사이트</h3><ul aria-labelledby="dg9"><li><a href="../pastor-site/index.html" target="_blank" rel="noopener" data-dr-ext><span data-icon="external" data-keep></span><span class="t">목회자 사이트로 가기<span class="sr"> (새 창)</span></span></a>' +
-      '<p class="sub"><span class="slot">목회자 사이트 주소 [배포 주소 확정 전]</span></p><p class="sub">목회자 사이트는 로그인을 따로 해요.</p></li></ul>' +
-      '<ul class="dr-bottom"><li><a href="help.html" data-to="help.html"><span data-icon="help" data-keep></span><span class="t">도움말·공지</span></a></li><li><a href="terms.html" data-to="terms.html"><span data-icon="doc" data-keep></span><span class="t">약관·정책</span></a></li></ul></div>';
-    d.innerHTML = h; document.body.appendChild(d);
-    plainIcons(d);
-    d.querySelectorAll('.dr-top .btn[data-icon]').forEach(function (e) { e.classList.add('ib'); });
-    return d;
-  }
-  var drawer = null, drOpener = null, mq = window.matchMedia('(min-width: 768px)');
-  function setExp(v) { document.querySelectorAll('[aria-controls="drawer"]').forEach(function (x) { x.setAttribute('aria-expanded', v); }); }
-  function openDrawer(btn) {
-    if (!drawer) { drawer = buildDrawer(); wireDrawer(); }
-    drOpener = btn.id; drawerPaint(); setExp(false); btn.setAttribute('aria-expanded', 'true'); drawer.showModal();
-    if (mq.matches) { var f = drawer.querySelector('a[href]:not([hidden])'); if (f) f.focus(); } else drawer.querySelector('[data-dr-close]').focus();
-  }
+  var mq = window.matchMedia('(min-width: 768px)');
   // 알림 팝오버(헤더 종): 더보기 드로어와 같은 dialog 방식. 768+는 헤더 아래 오른쪽 패널, 모바일은 위에서 내려오는 전폭 시트. 앱은 App.vue 의 #nfpop
   var NF = [['unread', '새벽빛교회가 라이브를 시작했어요', '수요 찬양의 밤', '5분 전', 'live.html?variant=general'], ['unread', '곧 시작해요', '청년부 모임 나눔 · 오늘 저녁 8시', '1시간 전', 'live.html?variant=general'], ['unread', '새 다시보기가 올라왔어요', '로마서 8장 강해 12회', '어제', 'videos.html?v=detail'], ['', '은혜교회 공지', '이번 주일 예배는 오전 11시에 시작해요', '어제', 'channel.html?tab=notice&id=n1'], ['', '말씀ON 운영 공지가 올라왔어요', '', '2일 전', 'help.html?t=notice']];
   var nf = null, nfOpener = null;
@@ -108,23 +85,12 @@
     }
     nfOpener = btn; btn.setAttribute('aria-expanded', 'true'); nf.showModal(); nf.querySelector(mq.matches ? 'a[href]' : '[data-nf-close]').focus();
   }
-  function wireDrawer() {
-    drawer.addEventListener('click', function (e) {
-      if (e.target === drawer || e.target.closest('[data-dr-close]')) return drawer.close();
-      if (e.target.closest('[data-dr-ext]')) setTimeout(function () { drawer.close(); }, 0);
-    });
-    drawer.addEventListener('close', function () {
-      setExp(false); var o = drOpener && document.getElementById(drOpener); if (o && o.offsetParent) o.focus();
-    });
-    var chg = function () { if (drawer.open) drawer.close(); };
-    if (mq.addEventListener) mq.addEventListener('change', chg); else mq.addListener(chg);
-  }
   // 아이콘 span은 글자 없이 아이콘만 쓰므로 접근성 이름 제거(옆 글자가 이름)
   function plainIcons(root) {
     if (window.mockIcons) window.mockIcons(root);
     root.querySelectorAll('span[data-icon]').forEach(function (e) { e.removeAttribute('aria-label'); e.removeAttribute('title'); e.classList.remove('ik', 'ib'); e.classList.add('dri'); });
   }
-  // 로그인이 필요한 링크(드로어·레일 공용)
+  // 로그인이 필요한 링크(레일)
   function needPaint(root, g) {
     root.querySelectorAll('[data-dr-need]').forEach(function (a) {
       var to = a.dataset.to; a.href = g ? 'login.html?next=' + encodeURIComponent(to) : to;
@@ -132,7 +98,7 @@
       if (to === FILE) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
   }
-  // 왼쪽 레일(설계: NAV-DESIGN.md 2026-11-28 변경). 보이는 폭(1280px 이상)은 CSS가 정한다. 드로어의 모든 항목이 레일이나 헤더에서 닿아야 한다.
+  // 왼쪽 레일(설계: NAV-DESIGN.md 2026-11-28·2026-12-03). 1280 이상은 늘 보이고, 1279 이하는 헤더 ≡ 로 여는 왼쪽 사이드바(같은 마크업 한 벌)다.
   var rail = null;
   var ST = { // [방송국명, 카테고리, 사진, 시청자 수(0 = 방송 안 함)]. 모두 샘플, 방송 중이 먼저
     sub: ['구독 중', 'subscriptions.html', [['은혜교회', '예배', 'men/75', 1284], ['샘물교회', '강해', 'men/65', 312], ['새벽빛교회', '찬양', 'women/65', 187], ['푸른숲교회', '성경공부', 'men/52', 0]]],
@@ -145,7 +111,7 @@
     function need(href, icon, text) { return item(href, icon, text, { a: 'data-dr-need data-to="' + href + '"', hint: 1 }); }
     function pub(href, icon, text) { return item(href, icon, text, { a: 'data-pub="' + href + '"' }); }
     var r = document.createElement('nav'); r.className = 'rail'; r.id = 'rail'; r.setAttribute('aria-label', '사이드 메뉴');
-    r.innerHTML = '<ul>' + menu('main.html', 'live', live, 'live') + menu('videos.html', 'video', '다시보기', 'videos') + menu('subscriptions.html', 'subs', '구독', 'subs') + menu('upcoming.html', 'cal', '방송 예정', 'up') + menu('activity.html', 'clock', '내 활동', 'act') + need('favorites.html', 'star', '즐겨찾기') + '</ul>' +
+    r.innerHTML = '<div class="rail-top"><button class="btn ib hbtn" type="button" data-icon="x" data-label="메뉴 닫기" data-rail-close>닫기</button><a class="brand" href="main.html">말씀ON</a></div><ul>' + menu('main.html', 'live', live, 'live') + menu('videos.html', 'video', '다시보기', 'videos') + menu('subscriptions.html', 'subs', '구독', 'subs') + menu('upcoming.html', 'cal', '방송 예정', 'up') + menu('activity.html', 'clock', '내 활동', 'act') + need('favorites.html', 'star', '즐겨찾기') + '</ul>' +
       '<div class="rail-st"></div>' +
       '<ul>' + need('reports.html', 'flag', '내 신고') + need('inquiry.html', 'mail', '문의하기') + pub('help.html', 'help', '도움말·공지') + pub('terms.html', 'doc', '약관·정책') + '</ul>' +
       '<div><ul>' + item('../pastor-site/index.html', 'external', '목회자 사이트로 가기<span class="sr"> (새 창)</span>', { a: 'target="_blank" rel="noopener"' }) + '</ul>' +
@@ -158,6 +124,29 @@
     var mb = document.querySelector('.mockbar .wrap');
     if (mb) mb.insertAdjacentHTML('afterbegin', '<div class="group rail-demo"><b>왼쪽 레일</b><button data-set="rail:sub">구독 있음</button><button data-set="rail:zero">구독 0</button><button data-set="rail:loading">레일 로딩</button><button data-set="rail:error">레일 실패</button></div>');
     return r;
+  }
+  // ≡ 왼쪽 사이드바(1279 이하): 레일과 같은 <nav> 한 벌을 옆에서 밀어 연다. 열린 동안 나머지는 inert(포커스 가둠), Esc·닫기·바깥·새 창 링크로 닫는다. 1280 이상이 되면 닫는다.
+  function wireNav() {
+    var mb = document.getElementById('menubtn'), scrim = document.createElement('div'), wide = window.matchMedia('(min-width: 1280px)');
+    scrim.className = 'rail-scrim'; scrim.hidden = true; scrim.setAttribute('aria-hidden', 'true'); rail.insertAdjacentElement('afterend', scrim);
+    function isOpen() { return rail.classList.contains('is-open'); }
+    function set(on, focus) {
+      if (isOpen() === on) return;
+      rail.classList.toggle('is-open', on); b.classList.toggle('nav-open', on); scrim.hidden = !on;
+      Array.prototype.forEach.call(document.body.children, function (e) { if (e !== rail && e !== scrim && !/^(SCRIPT|STYLE|DIALOG)$/.test(e.tagName)) e.inert = on; });
+      if (mb) mb.setAttribute('aria-expanded', String(on));
+      if (on) rail.querySelector('[data-rail-close]').focus(); else if (focus && mb && mb.offsetParent) mb.focus();
+    }
+    if (mb) mb.addEventListener('click', function () { set(!isOpen(), true); });
+    scrim.addEventListener('click', function () { set(false, true); });
+    rail.addEventListener('click', function (e) {
+      if (e.target.closest('[data-rail-close]')) set(false, true);
+      else if (e.target.closest('a[target="_blank"]')) setTimeout(function () { set(false, true); }, 0);
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && isOpen()) set(false, true); });
+    var chg = function () { if (wide.matches) set(false, false); };
+    if (wide.addEventListener) wide.addEventListener('change', chg); else wide.addListener(chg);
+    window.mockCloseNav = function () { set(false, false); };
   }
   function railList(mode) {
     if (mode === 'loading') return '<div aria-busy="true"><p class="sr" role="status">방송국 목록을 불러오는 중</p>' + new Array(6).join('<div class="sk" aria-hidden="true"><span class="skeleton av28"></span><span class="skeleton line"></span></div>') + '</div>';
@@ -180,14 +169,6 @@
     // 접힌 레일은 아이콘만이라 모든 링크에 이름을 title 로 단다
     rail.querySelectorAll('a').forEach(function (l) { var t = l.querySelector('.n b') || l.querySelector('.t > [aria-hidden]') || l.querySelector('.t') || l, h = l.querySelector('.hint'); l.title = t.textContent.trim() + (h && !h.hidden ? ', ' + h.textContent : ''); });
   }
-  function drawerPaint() {
-    if (!drawer) return;
-    var g = isGuest();
-    drawer.querySelector('.dr-login').hidden = !g;
-    drawer.querySelectorAll('.dr-bottom a').forEach(function (a) { if (a.dataset.to === FILE) a.setAttribute('aria-current', 'page'); });
-    needPaint(drawer, g);
-    drawer.querySelector('[data-dr-login]').href = FILE === 'login.html' ? 'login.html' : 'login.html?next=' + encodeURIComponent(FILE);
-  }
   // 약관 개정 예고 배너(상태 n=upcoming에서만): 헤더 아래 한 줄, 닫으면 이 탭 세션 동안 숨김. 약관·동의·로그인 화면에는 띄우지 않는다.
   function revBar() {
     var o = document.getElementById('revbar'), gone = false;
@@ -205,7 +186,8 @@
     var a = H.dataset.active || '', c = function (k) { return a === k ? ' aria-current="page"' : ''; };
     var live = '<span aria-hidden="true">LIVE</span><span class="sr">라이브</span>';
     var tabsOn = !document.body.hasAttribute('data-notabs') && (a === 'live' || a === 'videos');
-    H.innerHTML = '<div class="wrap"><button class="btn ib hbtn hide-d" id="menubtn" type="button" data-icon="menu" data-label="메뉴 열기" aria-haspopup="dialog" aria-expanded="false" aria-controls="drawer">메뉴</button>' +
+    var hasRail = ['maintenance.html', 'consent.html'].indexOf(FILE) < 0; // 점검·재동의 게이트 화면에는 레일도 ≡ 도 두지 않는다
+    H.innerHTML = '<div class="wrap">' + (hasRail ? '<button class="btn ib hbtn" id="menubtn" type="button" data-icon="menu" data-label="메뉴 열기" aria-expanded="false" aria-controls="rail">메뉴</button>' : '') +
       '<button class="btn ib hbtn railtoggle" type="button" data-icon="menu" data-label="왼쪽 메뉴" aria-controls="rail">왼쪽 메뉴</button>' +
       '<a class="brand" href="main.html">말씀ON</a>' +
       '<nav class="nav" aria-label="주 메뉴"><a href="main.html"' + c('live') + '>' + live + '</a><a href="videos.html"' + c('videos') + '>다시보기</a><a href="subscriptions.html"' + c('subs') + '>구독</a><a href="upcoming.html"' + c('up') + '>방송 예정</a></nav>' +
@@ -213,11 +195,10 @@
       '<div class="htools"><a class="btn ib hbtn hide-d srch" href="search.html" data-icon="search" data-label="검색">검색</a><button class="btn ib hbtn bellbtn" type="button" data-icon="bell" data-label="알림" aria-haspopup="dialog" aria-expanded="false" aria-controls="nfpop">알림</button>' +
       '<a class="btn hbtn actbtn" href="activity.html" data-icon="clock" data-label="내 활동" data-keep' + c('act') + '><span class="lbl">내 활동</span></a>' +
       '<a class="btn loginbtn" href="login.html" hidden>로그인</a>' +
-      '<a class="btn hbtn hide-m me" href="my.html" data-icon="user" data-label="MY" data-keep' + c('my') + '><span class="lbl">MY</span></a>' +
-      '<button class="btn hbtn hide-m" id="morebtn" type="button" data-icon="menu" data-label="더보기" data-keep aria-haspopup="dialog" aria-expanded="false" aria-controls="drawer"><span class="lbl">더보기</span></button></div></div>' +
+      '<a class="btn hbtn hide-m me" href="my.html" data-icon="user" data-label="MY" data-keep' + c('my') + '><span class="lbl">MY</span></a></div></div>' +
       (tabsOn ? '<nav class="subtabs" aria-label="화면 구분"><a href="main.html"' + c('live') + '>' + live + '</a><a href="videos.html"' + c('videos') + '>다시보기</a></nav>' : '');
     H.className = 'topbar'; if (window.mockIcons) window.mockIcons(H);
-    if (['maintenance.html', 'consent.html'].indexOf(FILE) < 0) rail = buildRail(); // 점검·재동의 게이트 화면에는 레일을 두지 않는다
+    if (hasRail) { rail = buildRail(); wireNav(); }
     // 왼쪽 메뉴 접기: 이 기기에만 저장. 시청 화면은 들어오면 자동으로 접고 그 방문의 변경은 저장하지 않는다
     var RK = 'mw.rail.user', auto = FILE === 'live.html' || (FILE === 'videos.html' && q.get('v') === 'detail'), mini = auto;
     if (!auto) try { mini = localStorage.getItem(RK) === 'mini'; } catch (e) {}
@@ -225,7 +206,7 @@
     paintMini();
     rt.addEventListener('click', function () { mini = !mini; if (!auto) try { localStorage.setItem(RK, mini ? 'mini' : 'full'); } catch (e) {} paintMini(); });
     H.querySelectorAll('[data-keep]:not(.me)').forEach(function (e) { e.setAttribute('aria-label', e.dataset.label); });
-    H.addEventListener('click', function (e) { var t = e.target.closest('[aria-controls="drawer"]'); if (t) openDrawer(t); t = e.target.closest('.bellbtn'); if (t) openNf(t); });
+    H.addEventListener('click', function (e) { var t = e.target.closest('.bellbtn'); if (t) openNf(t); });
     if (!document.body.hasAttribute('data-notabs')) {
       var T = document.createElement('nav'); T.className = 'bottombar'; T.setAttribute('aria-label', '하단 메뉴');
       var home = a === 'live' || a === 'videos' ? ' aria-current="page"' : '';
@@ -240,7 +221,7 @@
     var lb = document.querySelector('.loginbtn'), ab = document.querySelector('.actbtn');
     if (lb) { lb.hidden = !guest; lb.href = lg; }
     if (ab) ab.hidden = guest;
-    drawerPaint(); railPaint(); revBar();
+    railPaint(); revBar();
     var bell = document.querySelector('.bellbtn');
     if (bell) {
       bell.hidden = guest;
@@ -294,7 +275,7 @@
     var isLive = box.classList.contains('live-grid');
     if (isLive && box.classList.contains('is-fs')) { live(false); return; }
     if (!isLive && nativeEl()) { exitNative(); return; }
-    if (isLive) live(true);
+    if (isLive) { if (window.mockCloseNav) window.mockCloseNav(); live(true); } // 열린 ≡ 사이드바가 있으면 먼저 닫는다
     var req = box.requestFullscreen || box.webkitRequestFullscreen;
     if (req) { var p = req.call(box); if (p && p.catch) p.catch(function () {}); }
     else if (!isLive) alert('이 브라우저는 요소 전체화면을 지원하지 않아요. (목업 안내)');
@@ -385,6 +366,35 @@
     m.setAttribute('data-nc', h % 6);
   });
   apply();
+})();
+
+// 채팅 접기(2026-12-03): 일반 화면에서 오른쪽 채팅 열을 접고 영상 오른쪽 가장자리의 "채팅 열기" 탭으로 연다. 전체화면(.is-fs)은 위 3모드가 우선이라 접힘 규칙을 무시한다(CSS).
+// 저장: localStorage mw.chat.collapse=1(열면 키 삭제), 전체화면 선택 mw.chat.view.fs와 독립. 앱은 LiveView.vue 가 같은 규칙. 새 메시지 수(채팅+후원)는 목업 막대의 fn·fd 로 만든다.
+(function () {
+  var g = document.querySelector('.live-grid'), side = document.getElementById('chat-side'), body = document.body; if (!g || !side) return;
+  var KEY = 'mw.chat.collapse', fb = g.querySelector('[data-chat-fold]'), ob = g.querySelector('[data-chat-open]'), pill = ob.querySelector('.co-n'), say = document.getElementById('co-say'), prev = 0, fold = false;
+  try { fold = localStorage.getItem(KEY) === '1'; } catch (e) { /* 저장소 없음 */ }
+  if (body.dataset.fold === '1') fold = true; // 캡처용 쿼리 ?fold=1
+  function count() { return fold ? (+body.dataset.fn || 0) + (+body.dataset.fd || 0) : 0; }
+  function paint() {
+    var n = count(), d = fold ? +body.dataset.fd || 0 : 0, t = n > 99 ? '99+' : String(n);
+    g.classList.toggle('chat-fold', fold); fb.setAttribute('aria-expanded', String(!fold));
+    pill.textContent = n ? t : '';
+    var l = n ? '채팅 열기, 새 메시지 ' + (n > 99 ? '99개 이상' : n + '개') + (d ? '(후원 ' + d + '개 포함)' : '') : '채팅 열기';
+    ob.setAttribute('aria-label', l); ob.title = l;
+    // 접힌 동안 숨은 알림: 0→1이면 "새 메시지가 있어요", 이후 10건 단위
+    if (!fold || !n) say.textContent = ''; else if (!prev) say.textContent = '새 메시지가 있어요'; else if (Math.floor(n / 10) > Math.floor(prev / 10)) say.textContent = '새 메시지 ' + (n > 99 ? '99개 이상' : n + '개');
+    prev = n;
+  }
+  function set(on) { // 사용자가 누를 때만
+    fold = on; try { if (on) localStorage.setItem(KEY, '1'); else localStorage.removeItem(KEY); } catch (e) { /* 저장 못 해도 동작 */ }
+    if (!on) { body.dataset.fn = '0'; body.dataset.fd = '0'; if (window.mockRender) window.mockRender(); }
+    paint(); var t = on ? ob : document.getElementById('h-chat'); if (t) t.focus();
+  }
+  fb.addEventListener('click', function () { set(true); });
+  ob.addEventListener('click', function () { set(false); });
+  new MutationObserver(paint).observe(body, { attributes: true, attributeFilter: ['data-fn', 'data-fd'] });
+  paint();
 })();
 
 // 공유 시트(목업): [data-share="제목 · 방송국"] 버튼이 <dialog>를 연다. 상태는 body data-sh = ok|copyfail|linkfail|restricted (쿼리 ?sh=). OS 공유 지원 기기는 이 화면 대신 OS 시트가 열린다.
