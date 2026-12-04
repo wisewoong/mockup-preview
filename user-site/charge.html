@@ -186,8 +186,10 @@
 
     <div class="field">
       <label class="label" for="msg">후원 메시지 (선택)</label>
-      <textarea class="textarea" id="msg" name="msg" aria-describedby="msg-help msg-err"></textarea>
+      <textarea class="textarea" id="msg" name="msg" aria-describedby="msg-help msg-tts msg-err" data-max="200"></textarea>
+      <div class="em-row"><button class="btn ib em-btn" type="button" data-icon="smile" data-label="이모지" aria-haspopup="dialog" aria-expanded="false" aria-controls="empop" data-emoji-for="#msg">이모지</button><p class="em-cnt" data-count-for="msg">0/200</p></div>
       <p class="help" id="msg-help">계좌번호나 연락처 같은 개인 정보는 쓸 수 없어요.</p>
+      <p class="help" id="msg-tts" data-show="tts=above">이모지는 음성으로 읽지 않아요.</p>
       <p class="err" id="msg-err" data-show="ds=filtered">메시지에 쓸 수 없는 내용이 있어요. 고친 뒤 다시 보내 주세요.</p>
     </div>
 
@@ -243,6 +245,8 @@
     el.setSelectionRange(i, i);
   });
 </script>
+<script src="emoji-data.js"></script>
+<script src="emoji.js"></script>
 <script src="mock.js"></script>
 </body>
 </html>

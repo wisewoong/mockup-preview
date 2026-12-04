@@ -470,8 +470,9 @@
       </div>
       <div class="composer" data-show="chat=open|slow">
         <label class="field"><span class="label">채팅 입력</span>
-          <span class="r"><input class="input" type="text" name="chat" autocomplete="off" placeholder="채팅 입력" aria-describedby="chat-h"><button class="btn" data-icon="send" data-label="채팅 보내기"><span class="snd-t">보내기</span></button></span></label>
+          <span class="r"><input class="input" type="text" name="chat" autocomplete="off" placeholder="채팅 입력" aria-describedby="chat-h" data-max="200"><button class="btn ib em-btn" type="button" data-icon="smile" data-label="이모지" aria-haspopup="dialog" aria-expanded="false" aria-controls="empop" data-emoji-for="input[name=chat]">이모지</button><button class="btn" data-icon="send" data-label="채팅 보내기"><span class="snd-t">보내기</span></button></span></label>
         <p class="help" id="chat-h">계좌번호나 연락처 같은 개인 정보는 입력할 수 없어요.</p>
+        <p class="em-cnt" data-count-for="chat" data-late hidden></p>
       </div>
       <div class="composer guest" data-show="chat=guest"><div class="r guest"><p>채팅은 로그인하면 입력할 수 있어요.</p><a class="btn" href="login.html?next=live.html">로그인</a></div></div>
       <div class="composer" data-show="chat=blocked"><div class="notice danger" role="status"><strong>이 방송국에서 채팅이 제한됐어요</strong><p>채팅은 읽을 수 있어요. 궁금한 점은 <a href="inquiry.html?k=blocked">운영팀 문의</a>로 알려 주세요.</p></div></div>
@@ -520,6 +521,8 @@
     b.dataset.don = (s === 'ended' || s === 'unverified' || s === 'restricted' || (s === 'limited' && b.dataset.lp === 'no')) ? 'off' : (gone ? 'none' : 'on');
   };
 </script>
+<script src="emoji-data.js"></script>
+<script src="emoji.js"></script>
 <script src="mock.js"></script>
 </body>
 </html>

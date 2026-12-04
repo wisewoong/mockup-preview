@@ -115,8 +115,8 @@
     <div class="section-head"><h2 id="h-cm">댓글 3</h2><span class="muted small">최신순</span></div>
 
     <div data-show="c=normal|empty|hidden|filtered|failed|loading|loadfail">
-      <label class="field"><span class="label">댓글</span><textarea class="textarea" name="cm"></textarea></label>
-      <p class="help">글자 수: <span class="slot">최대 글자 수</span></p>
+      <label class="field"><span class="label">댓글</span><textarea class="textarea" name="cm" data-max="500"></textarea></label>
+      <div class="em-row"><button class="btn ib em-btn" type="button" data-icon="smile" data-label="이모지" aria-haspopup="dialog" aria-expanded="false" aria-controls="empop" data-emoji-for="textarea[name=cm]">이모지</button><p class="em-cnt" data-count-for="cm">0/500</p></div>
       <p class="err" role="alert" data-show="c=filtered">이 표현은 사용할 수 없어요.</p>
       <p class="err" role="alert" data-show="c=failed">댓글을 등록하지 못했어요. 다시 시도해 주세요.</p>
       <p style="margin-top:8px"><button class="btn">등록</button></p>
@@ -143,6 +143,8 @@
     b.dataset.lv = s === 'empty' ? 'empty' : s === 'loading' ? 'loading' : s === 'error' ? 'error' : (cat !== 'all' ? 'catempty' : 'grid');
   };
 </script>
+<script src="emoji-data.js"></script>
+<script src="emoji.js"></script>
 <script src="mock.js"></script>
 </body>
 </html>

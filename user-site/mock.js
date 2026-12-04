@@ -20,6 +20,7 @@
     share: S(P('M12 15V4M8 8l4-4 4 4M5 12v8h14v-8')),
     flag: S(P('M6 21V4M6 4h11l-2 4 2 4H6')),
     send: S(P('M21 3L10 14M21 3l-7 18-4-7-7-4z')),
+    smile: S('<circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2.2"/>' + P('M8.5 14a4 4 0 007 0M9 9.5v.2M15 9.5v.2')),
     heart: S(P('M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z')),
     retry: S(P('M20 12a8 8 0 11-2.5-5.8M20 4v5h-5')),
     bookmark: S(P('M7 4h10v17l-5-4-5 4z', 1)),
@@ -153,7 +154,7 @@
     if (mode === 'error') return '<div class="fail" role="alert"><p class="small">방송국 목록을 불러오지 못했어요</p><button class="btn flush" type="button" data-rail-retry>다시 시도</button></div>';
     var s = ST[mode];
     return '<div class="rail-head"><h2 id="rail-h">' + s[0] + '</h2><a href="' + s[1] + '" aria-label="' + s[0] + ' 전체보기">전체보기</a></div><ul aria-labelledby="rail-h">' + s[2].map(function (x) {
-      return '<li><a class="st" href="channel.html"><img src="../portraits/' + x[2] + '.jpg" alt="" loading="lazy"><span class="n"><b>' + x[0] + '</b><small>' + x[1] + '</small></span>' +
+      return '<li><a class="st" href="channel.html"><img src="https://randomuser.me/api/portraits/' + x[2] + '.jpg" alt="" loading="lazy"><span class="n"><b>' + x[0] + '</b><small>' + x[1] + '</small></span>' +
         (x[3] ? '<span class="lv"><span class="badge">LIVE</span><small><span class="sr">시청 </span>' + x[3].toLocaleString('ko-KR') + '명</small></span>' : '') + '</a></li>';
     }).join('') + '</ul>';
   }
