@@ -284,7 +284,7 @@
   @media (prefers-reduced-motion: reduce) { .live-grid:not(.is-fs), .live-grid.chat-fold:not(.is-fs) .side { transition: none; } }
   </style>
 </head>
-<body data-notabs data-default="variant:general state:normal tab:chat lp:yes me:viewer dm:normal nb:off">
+<body data-notabs data-default="sc:filled variant:general state:normal tab:chat lp:yes me:viewer dm:normal nb:off">
 <!-- 이 목업의 방송 썸네일은 Unsplash 무료 사진(img/)이며 실제 방송 화면이 아니다. -->
 <!-- mock: 방송 제목, 방송국, 목회자 이름, 채팅 내용, 후원 금액, 시청자 수는 모두 목업 값이다. -->
 
@@ -404,7 +404,9 @@
     <dl>
       <dt>카테고리</dt><dd data-show="variant=general">강해</dd><dd data-show="variant=worship">예배</dd>
       <dt>방송 시작</dt><dd>오늘 오전 11시</dd>
+      <dt data-show="sc=filled">정기 방송</dt><dd data-show="sc=filled"><span style="display:block">화·목 20:00</span><span style="display:block">토 10:00</span></dd>
     </dl>
+    <p class="help" data-show="sc=filled">정기 방송 시간은 방송국 사정으로 바뀔 수 있어요. 한국 시간 기준이에요.</p>
     <p>이번 주는 로마서 8장 후반부를 함께 읽고 말씀을 나눕니다.</p>
     <div class="row icons" style="margin-top:12px"><button class="btn" data-icon="share" data-keep data-share="로마서 8장 강해 12회 · 샘물교회 이정훈 목사">공유</button><button class="btn" data-icon="flag" data-keep data-report="로마서 8장 강해 12회">신고</button></div>
   </div>

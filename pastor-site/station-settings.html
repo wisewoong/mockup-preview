@@ -6,7 +6,7 @@
 <title>방송국 설정 - 말씀ON 목회자</title>
 <link rel="stylesheet" href="styles.css">
 </head>
-<body data-default="role:owner s:normal f:none st:active cert:on img:ok dlg:closed">
+<body data-default="sc:filled role:owner s:normal f:none st:active cert:on img:ok dlg:closed">
 <!-- data-active="station"은 NAV 키에 없는 값이라 상단·하단 메뉴 강조 없음이 의도(진입점은 내 정보 메뉴). 방송국 설정(설계 문서 참조). 글자수·형식·용량·주소 규칙은 슬롯. 탐지 문구는 create-station과 통일. 제재 예고 표현 없음 -->
 <header id="site-header" data-active="station"></header>
 
@@ -79,6 +79,24 @@
       <p class="help" id="f-help" hidden>운영자가 검토할 수 있어요. 잘못 걸렸다고 생각하면 <a href="sanctions.html">이의제기</a>해 주세요 <span class="slot">경로 결정 전</span></p>
     </section>
 
+    <section class="stack" aria-labelledby="h-sc" style="margin-top:24px">
+      <h2 id="h-sc">정기 방송 시간</h2>
+      <p class="help">매주 반복되는 방송 시간이에요. 특정 날짜 방송은 <a href="schedule.html">방송 예약</a>에서 정해요.</p>
+      <fieldset class="chips" id="sc-days" tabindex="-1" aria-describedby="sc-day-e" style="border:0;padding:0;margin:0;min-width:0;flex-wrap:wrap;overflow:visible"><legend class="label" style="width:100%;margin-bottom:6px;font-weight:700">요일</legend>
+        <button class="chip" type="button" aria-pressed="false">월</button><button class="chip" type="button" aria-pressed="false">화</button><button class="chip" type="button" aria-pressed="false">수</button><button class="chip" type="button" aria-pressed="false">목</button><button class="chip" type="button" aria-pressed="false">금</button><button class="chip" type="button" aria-pressed="false">토</button><button class="chip" type="button" aria-pressed="false">일</button>
+      </fieldset>
+      <span class="err" id="sc-day-e" role="alert" hidden></span>
+      <div class="field"><label class="label" for="sc-t">시간</label>
+        <input class="input" id="sc-t" type="time" step="300" aria-describedby="sc-t-e">
+        <span class="err" id="sc-t-e" role="alert" hidden></span></div>
+      <p><button class="btn" type="button" id="sc-add" aria-describedby="sc-max-e">추가</button></p>
+      <span class="err" id="sc-max-e" role="alert" hidden></span>
+      <ul class="stack" id="sc-list" aria-label="정기 방송 시간 목록"></ul>
+      <p class="help" id="sc-empty">아직 정한 시간이 없어요. 정하면 시청자의 방송 정보에 보여요.</p>
+      <p class="help" id="sc-n"></p>
+      <p class="sr" role="status" id="sc-sr"></p>
+    </section>
+
     <section class="stack" aria-labelledby="h-pub" style="margin-top:24px">
       <h2 id="h-pub">공개 설정</h2>
       <div class="field"><label class="label" for="ct">대표 카테고리</label>
@@ -102,7 +120,7 @@
 
     <section class="panel stack" aria-labelledby="h-pv">
       <h2 id="h-pv">시청자에게 보이는 모습</h2>
-      <div class="fgrid"><span class="imgprev" aria-hidden="true">프로필</span><div style="min-width:0;flex:1"><p><strong id="pv-n"></strong></p><p class="small muted clamp2" id="pv-i"></p></div></div>
+      <div class="fgrid"><span class="imgprev" aria-hidden="true">프로필</span><div style="min-width:0;flex:1"><p><strong id="pv-n"></strong></p><p class="small muted clamp2" id="pv-i"></p><p class="small" id="pv-sc" hidden><span class="muted">정기 방송</span> <span id="pv-sc-v"></span></p></div></div>
     </section>
 
     <div class="cs-save"><button class="btn primary" type="submit" id="go">저장</button><span class="help" role="status" id="dirty" hidden style="margin-top:0">저장하지 않은 변경이 있어요</span></div>
@@ -152,14 +170,49 @@
     if (d.dlg === 'vis' && !V.open) V.showModal(); else if (d.dlg !== 'vis' && V.open) V.close();
   };
   function dirty() { if (/^(normal|saved|saveerr)$/.test(d.s)) { d.s = 'dirty'; window.mockRender(); } }
-  $('frm').addEventListener('input', function (e) { if (e.target.id !== 'ur') { dirty(); $('pv-n').textContent = $('nm').value; $('pv-i').textContent = $('it').value; } });
-  $('frm').addEventListener('change', dirty);
+  $('frm').addEventListener('input', function (e) { if (e.target.id !== 'ur' && e.target.id !== 'sc-t') { dirty(); $('pv-n').textContent = $('nm').value; $('pv-i').textContent = $('it').value; } });
+  $('frm').addEventListener('change', function (e) { if (e.target.id !== 'sc-t') dirty(); });
   function clr(inp, pv, t) { inp.value = ''; pv.textContent = t; dirty(); inp.focus(); }
   $('im-clr').onclick = function () { clr($('im'), $('pv-p'), '프로필 이미지 없음'); };
   $('bg-clr').onclick = function () { clr($('bg'), $('pv-b'), '배경 이미지 없음'); };
   $('im').addEventListener('change', function () { $('pv-p').textContent = this.files[0] ? '선택한 파일' : '프로필 이미지 없음'; });
   $('bg').addEventListener('change', function () { $('pv-b').textContent = this.files[0] ? '선택한 파일' : '배경 이미지 없음'; });
   $('ur-cp').onclick = function () { $('ur-ok').hidden = false; };
+  // 정기 방송 시간: 로컬 편집(dirty), 저장은 하단 저장 한 번에 전체 교체
+  var MAX = 14, DN = '월화수목금토일', slots = d.sc === 'empty' ? [] : [{ w: 2, t: '20:00' }, { w: 4, t: '20:00' }, { w: 6, t: '10:00' }];
+  function groups() {
+    var m = {}; slots.forEach(function (s) { (m[s.t] = m[s.t] || []).push(s.w); });
+    return Object.keys(m).sort().map(function (t) { var w = m[t].sort(function (a, b) { return a - b; });
+      return { t: t, w: w, label: (w.length === 7 ? '매일' : w.map(function (x) { return DN.charAt(x - 1); }).join('·')) + ' ' + t }; });
+  }
+  function scErr(id, msg, f) { var e = $(id); e.hidden = !msg; e.textContent = msg ? '오류: ' + msg : ''; if (f) { if (msg) f.setAttribute('aria-invalid', 'true'); else f.removeAttribute('aria-invalid'); } }
+  function scRender(focusIdx) {
+    var g = groups(), ul = $('sc-list'); ul.textContent = '';
+    g.forEach(function (x) {
+      var li = document.createElement('li'); li.className = 'row'; li.style.justifyContent = 'space-between';
+      var st = document.createElement('strong'); st.textContent = x.label;
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'btn lnk'; b.textContent = '삭제'; b.setAttribute('aria-label', x.label + ' 삭제');
+      b.onclick = function () { var i = g.indexOf(x); slots = slots.filter(function (s) { return !(s.t === x.t && x.w.indexOf(s.w) >= 0); }); dirty(); scRender(i); $('sc-sr').textContent = x.label + ' 삭제했어요'; };
+      li.appendChild(st); li.appendChild(b); ul.appendChild(li);
+    });
+    $('sc-empty').hidden = !!g.length; $('sc-n').hidden = !g.length;
+    $('sc-n').innerHTML = slots.length + '/<span class="slot">' + MAX + '</span>개 · 요일 하나가 1개로 세어져요';
+    $('pv-sc').hidden = !g.length; $('pv-sc-v').textContent = g.map(function (x) { return x.label; }).join(', ');
+    if (focusIdx != null) { var bs = ul.querySelectorAll('button'); (bs[focusIdx] || $('sc-days')).focus(); }
+  }
+  document.querySelectorAll('#sc-days .chip').forEach(function (c) { c.addEventListener('click', function () { c.setAttribute('aria-pressed', String(c.getAttribute('aria-pressed') !== 'true')); }); });
+  $('sc-add').onclick = function () {
+    var days = [], t = $('sc-t').value;
+    document.querySelectorAll('#sc-days .chip').forEach(function (c, i) { if (c.getAttribute('aria-pressed') === 'true') days.push(i + 1); });
+    var add = days.filter(function (w) { return !slots.some(function (s) { return s.w === w && s.t === t; }); });
+    scErr('sc-day-e', days.length ? '' : '요일을 하나 이상 고르세요'); scErr('sc-t-e', t ? '' : '시간을 입력하세요', $('sc-t'));
+    scErr('sc-max-e', days.length && t && slots.length + add.length > MAX ? '정기 방송 시간은 최대 ' + MAX + '개까지 둘 수 있어요 (요일 하나가 1개로 세어져요)' : '');
+    if (!days.length) { $('sc-days').focus(); return; } if (!t) { $('sc-t').focus(); return; } if (!$('sc-max-e').hidden) { $('sc-add').focus(); return; }
+    add.forEach(function (w) { slots.push({ w: w, t: t }); });
+    document.querySelectorAll('#sc-days .chip').forEach(function (c) { c.setAttribute('aria-pressed', 'false'); }); $('sc-t').value = '';
+    dirty(); scRender(); $('sc-sr').textContent = add.length + '개 추가했어요. 모두 ' + slots.length + '개예요'; $('sc-days').focus();
+  };
+  scRender();
   function doSave() {
     d.s = 'saving'; window.mockRender();
     clearTimeout(timer); timer = setTimeout(function () { d.s = 'saved'; initVis = curVis(); window.mockRender(); var n = $('n-saved'); n.focus(); }, 1000);
