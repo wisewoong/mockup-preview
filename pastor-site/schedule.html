@@ -46,6 +46,8 @@
         <input class="input" id="sc-title" type="text" autocomplete="off" aria-describedby="e-title"><span class="err" id="e-title" role="alert" hidden></span></div>
       <div class="field"><label class="label" for="sc-cat">카테고리</label>
         <select class="input" id="sc-cat"><option>설교</option><option>예배</option><option>강해</option><option>찬양</option></select></div>
+      <label class="field"><span class="label">공개 범위</span><select class="input" id="sc-vis" aria-describedby="h-vis"><option value="public">전체 공개</option><option value="unlisted">링크 공개</option><option value="private">비공개</option></select><span class="help" id="h-vis" hidden></span></label>
+      <label class="field"><span class="label">설명 (선택)</span><textarea class="input" id="sc-desc" rows="3"></textarea></label>
       <div class="field"><label class="label" for="sc-at">예정 시각 <span class="muted">필수</span></label>
         <input class="input" id="sc-at" type="datetime-local" aria-describedby="h-at e-at"><p class="help" id="h-at">지금보다 뒤의 시각만 고를 수 있어요 · 고를 수 있는 범위 <span class="slot">기간</span></p>
         <span class="err" id="e-at" role="alert" hidden></span></div>
@@ -100,6 +102,8 @@
   }
   window.mockAfter = function () { list(); };
   function err(id, msg, f) { var e = $('e-' + id); e.hidden = !msg; e.textContent = msg ? '오류: ' + msg : ''; if (msg) f.setAttribute('aria-invalid', 'true'); else f.removeAttribute('aria-invalid'); }
+  var VIS_H = { unlisted: '링크를 아는 사람만 볼 수 있어요. 방송 예정 목록에는 나오지 않고 구독자 알림도 가지 않아요.', private: '비공개 예약은 시청자에게 보이지 않고 알림도 가지 않아요.' };
+  $('sc-vis').addEventListener('change', function () { var h = $('h-vis'); h.textContent = VIS_H[this.value] || ''; h.hidden = !h.textContent; });
   $('sc-cat').addEventListener('change', function () { $('sc-worship').checked = this.value === '예배'; });
   $('sc-form').addEventListener('submit', function () {
     var t = $('sc-title').value.trim(), at = $('sc-at').value, first = null;
