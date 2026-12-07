@@ -954,3 +954,7 @@ input[type="file"]::file-selector-button:hover { background: var(--s2); }
   body.rail-mini .rail hr { margin-left: 8px; margin-right: 8px; }
 }
 @media (max-width: 767px) { #sc-add { width: 100%; min-height: var(--tap); } }
+
+/* 정기 방송 시간 요일 칩: 글자 한 자 폭이면 선택 밑줄이 안 보여 폭을 넓히고, 제목(요일)은 다른 입력 라벨과 같은 색 */
+#sc-days > legend { color: var(--strong); }
+#sc-days .chip { min-width: var(--tap); justify-content: center; }
