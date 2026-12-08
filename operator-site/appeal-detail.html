@@ -48,7 +48,7 @@
       <p class="row"><span class="tag k-name"></span><span class="tag" id="st-tag"></span><span class="muted">접수일 샘플 날짜</span><span class="muted">처리 기한 <span class="slot">처리 기한(정책)</span></span></p>
       <p class="only-m" data-show="st=sent|resub|review|more"><a class="linkbtn" href="#frm">처리하기 ↓</a></p>
 
-      <div class="notice" data-show="s=locked" role="status"><strong>다른 운영자가 처리 중이에요 (샘플 운영자2)</strong><p>먼저 연 운영자가 담당해요. 지금은 읽기만 할 수 있어요. <span class="slot">잠금 해제 방식 미정</span></p></div>
+      <div class="notice" data-show="s=locked" role="status"><strong>다른 운영자가 처리 중이에요 (샘플 운영자2)</strong><p>먼저 맡은 운영자가 담당해요. 지금은 읽기만 할 수 있어요.</p><p data-show="role=super"><button class="btn" type="button">내가 담당하기</button></p></div>
       <div class="notice" data-show="s=self" role="status"><strong>내가 내린 조치에 대한 이의제기예요</strong><p>다른 운영자가 처리해요. 읽기만 할 수 있어요. <span class="slot">운영자가 1명일 때 처리 방법 미정</span></p></div>
       <div class="notice danger" data-show="s=saveerr" role="alert"><strong>저장하지 못했어요</strong><p>입력한 내용은 그대로 두었어요.</p></div>
       <div class="notice" data-show="s=saved" role="status" id="saved" tabindex="-1">
@@ -94,6 +94,7 @@
 
         <form class="panel stack rd-form" id="frm" onsubmit="return false" aria-labelledby="h-f" novalidate data-show="st=sent|resub|review|more">
           <h2 id="h-f">처리</h2>
+          <p data-show="st=sent|resub" style="margin:0"><button class="linkbtn" type="button" style="padding-left:0">검토 시작</button></p>
           <fieldset class="radios" id="f-res" aria-describedby="f-res-e res-why"><legend>결과 <span class="muted">필수</span></legend>
             <label><input type="radio" name="res" value="ok" aria-controls="f-next why-f"> 인용</label>
             <label><input type="radio" name="res" value="no" aria-controls="why-f"> 기각</label>

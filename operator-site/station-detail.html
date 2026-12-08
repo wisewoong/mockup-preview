@@ -124,9 +124,13 @@
             <label class="field xin" id="x-date" hidden><span class="label">폐쇄 예정일 <span class="muted">필수</span></span><input class="input" type="date" id="f-date" aria-describedby="f-date-e f-date-h"><span class="err" id="f-date-e" hidden>폐쇄 예정일을 골라 주세요.</span><span class="help" id="f-date-h" style="display:block">최소 고지 기간 <span class="slot">기간(법무 확인 전)</span></span></label>
             <p class="help xin" id="x-step" hidden></p>
 
-            <label class="field"><span class="label">사유 <span class="muted">필수</span></span><textarea class="textarea" id="f-why" rows="4" aria-describedby="f-why-e f-why-h"></textarea><span class="err" id="f-why-e" hidden>사유를 입력해 주세요.</span><span class="help" id="f-why-h" style="display:block">소유자 안내 화면에 그대로 보여요. 신고자 등 제3자 정보는 적지 마세요.</span></label>
+            <div class="stack xin" id="x-pub" hidden>
+              <label class="field"><span class="label">사유 분류(방송국에 보임) <span class="muted">필수</span></span><select class="input" id="f-code" aria-describedby="f-code-e"><option value="">선택해 주세요</option><option>외부 후원 유도</option><option>저작권 침해</option><option>사칭</option><option>욕설·혐오·괴롭힘</option><option>허위 정보</option><option>스팸·도배</option><option>기타</option></select><span class="err" id="f-code-e" hidden>사유 분류를 골라 주세요.</span></label>
+              <label class="field"><span class="label">방송국에 보이는 설명 <span class="muted">필수</span></span><textarea class="textarea" id="f-pub" rows="3" maxlength="500" aria-describedby="f-pub-e f-pub-h"></textarea><span class="err" id="f-pub-e" hidden>방송국에 보이는 설명을 입력해 주세요.</span><span class="help" id="f-pub-h" style="display:block">방송국의 제재 안내에 그대로 보여요. 신고자 등 제3자 정보는 적지 마세요.</span></label></div>
 
-            <div class="field" id="f-ev"><span class="label">증거 <span class="muted" id="ev-req">필수, 1개 이상</span></span>
+            <label class="field"><span class="label">내부 사유 <span class="muted">필수</span></span><textarea class="textarea" id="f-why" rows="4" aria-describedby="f-why-e f-why-h"></textarea><span class="err" id="f-why-e" hidden>사유를 입력해 주세요.</span><span class="help" id="f-why-h" style="display:block">운영사 안에서만 봐요. 방송국에는 보이지 않아요.</span></label>
+
+            <div class="field" id="f-ev"><span class="label">내부 증거 <span class="muted" id="ev-req">필수, 1개 이상</span></span>
               <p class="help" style="margin:0 0 8px">형식 <span class="slot">형식</span>, 최대 <span class="slot">개수</span>개, 한 개당 <span class="slot">크기</span></p>
               <label class="btn pick-file"><input class="sr" type="file" id="f-file" multiple aria-label="파일 선택, 증거 자료" aria-describedby="f-ev-e f-ev-h">파일 선택</label>
               <span class="err" id="f-ev-e" style="display:block" hidden>증거를 1개 이상 첨부해 주세요.</span>
@@ -208,6 +212,7 @@
     if (g() !== 'limited') return [];
     return k === 'rec' ? curLim : (LIMS[k] || []);
   }
+  var PUB = { limit: 1, suspend: 1, closeconfirm: 1 }; // 방송국에 분류·설명이 보이는 조치
   function act() { var r = document.querySelector('input[name=act]:checked'); return r ? r.value : ''; }
   function actName(a) { return a === 'release' ? ({ limited: '제한 해제', suspended: '정지 해제', closing: '폐쇄 예고 해제' }[g()] || '해제') : A[a]; }
   function evN() { return document.querySelectorAll('#f-files [data-ev=ok]').length; }
@@ -285,7 +290,7 @@
   }
   function preLim(L) { document.querySelectorAll('input[name=li]').forEach(function (x) { x.checked = L.indexOf(x.value) > -1; }); }
   function sync() {
-    var a = act(); $('x-limit').hidden = a !== 'limit'; $('x-susp').hidden = a !== 'suspend'; $('x-date').hidden = a !== 'closenotice';
+    var a = act(); $('x-limit').hidden = a !== 'limit'; $('x-susp').hidden = a !== 'suspend'; $('x-date').hidden = a !== 'closenotice'; $('x-pub').hidden = !PUB[a];
     $('x-step').hidden = a !== 'closestep'; if (a === 'closestep') $('x-step').textContent = step() + '단계 "' + STEPS[step() - 1] + '" 완료로 기록해요.';
     $('ev-req').textContent = a === 'release' ? '선택' : '필수, 1개 이상';
     $('f-ev-e').hidden = $('f-ev-e').hidden || a === 'release';
@@ -326,6 +331,8 @@
       ['f-act', !a, function () { return document.querySelector('.opt:not([hidden]) input:not(:disabled)') || $('save'); }],
       ['f-lim', a === 'limit' && !itemsSel().length, function () { return document.querySelector('input[name=li]'); }],
       ['f-date', a === 'closenotice' && !$('f-date').value, function () { return $('f-date'); }],
+      ['f-code', PUB[a] && !$('f-code').value, function () { return $('f-code'); }],
+      ['f-pub', PUB[a] && !$('f-pub').value.trim(), function () { return $('f-pub'); }],
       ['f-why', !$('f-why').value.trim(), function () { return $('f-why'); }],
       ['f-ev', a !== 'release' && !evN(), function () { return $('f-file'); }]], first = null;
     bad.forEach(function (x) {
@@ -336,13 +343,13 @@
       if (x[1] && !first) first = x[2]();
     });
     if (first) { first.focus(); return; }
-    P = { act: a, items: itemsSel(), date: $('f-date').value || '샘플 날짜', live: (document.querySelector('input[name=live]:checked') || {}).value, reason: $('f-why').value.trim(), ev: evN(), rel: document.querySelectorAll('input[name=rel]:checked').length };
+    P = { act: a, items: itemsSel(), date: $('f-date').value || '샘플 날짜', live: (document.querySelector('input[name=live]:checked') || {}).value, code: $('f-code').value, pub: $('f-pub').value.trim(), reason: $('f-why').value.trim(), ev: evN(), rel: document.querySelectorAll('input[name=rel]:checked').length };
     $('dlg')._opener = this; b.dataset.dlg = 'impact'; openDlg('a');
   });
   function sample() {
     var G = g(), sp = sup(), a = { active: 'limit', limited: 'limit', suspended: sp ? 'release' : 'fix', closing: sp ? (step() >= 6 ? 'closeconfirm' : 'closestep') : 'fix', closed: 'fix' }[G];
     if (b.dataset.dlg === 'closeconfirm') a = 'closeconfirm';
-    return { act: a, items: ['broadcast', 'donate'], date: '샘플 날짜', live: 'now', reason: '샘플 사유입니다. 소유자 안내 화면에 그대로 보이는 문구의 예시예요.', ev: 2, rel: 1 };
+    return { act: a, items: ['broadcast', 'donate'], date: '샘플 날짜', live: 'now', code: '외부 후원 유도', pub: '샘플 설명: 방송 화면에 계좌번호 안내가 노출됐어요.', reason: '샘플 내부 사유예요.', ev: 2, rel: 1 };
   }
   function lines() {
     var z = b.dataset.imp === 'zero', n = z ? '샘플 0' : '샘플 N', a = P.act, o = [];
@@ -374,7 +381,8 @@
     } else {
       $('d-t').textContent = a === 'closeconfirm' ? '방송국을 폐쇄할까요?' : '이 조치를 기록할까요?';
       $('b-kv').innerHTML = kv([['방송국', sname()], ['조치', actName(a)]].concat(a === 'limit' ? [['제한 항목', P.items.map(function (k) { return LI[k]; }).join('·')]] : [], a === 'closenotice' ? [['폐쇄 예정일', P.date]] : [],
-        [['담당자', '샘플 운영자 (자동 기록)'], ['시각', '기록하는 순간 자동으로 남아요'], ['사유', P.reason.slice(0, 40) + (P.reason.length > 40 ? '…' : '')], ['증거', P.ev + '건']]));
+        PUB[a] ? [['사유 분류', P.code], ['방송국에 보이는 설명', P.pub.slice(0, 40) + (P.pub.length > 40 ? '…' : '')]] : [],
+        [['담당자', '샘플 운영자 (자동 기록)'], ['시각', '기록하는 순간 자동으로 남아요'], ['내부 사유', P.reason.slice(0, 40) + (P.reason.length > 40 ? '…' : '')], ['증거', P.ev + '건']]));
       $('b-nm-w').hidden = a !== 'closeconfirm'; $('b-ck-w').hidden = !(a === 'suspend' || a === 'closenotice'); $('b-two').hidden = !(a === 'closeconfirm' || a === 'suspend');
       $('b-nm').value = ''; $('b-nm').removeAttribute('aria-invalid'); $('b-nm-e').hidden = true; $('b-ck').checked = false;
       $('b-err').hidden = $('b-conf').hidden = true; $('b-go').textContent = '기록'; gate();
@@ -414,7 +422,7 @@
     else if (a === 'closeconfirm') { b.dataset.g = 'closed'; }
     else if (a === 'release') { b.dataset.g = 'active'; b.dataset.lim = 'none'; }
     hist.unshift({ k: a === 'fix' ? '정정 기록' : k, who: '샘플 운영자', t: '방금', r: P.reason.slice(0, 40), ev: P.ev, x: x, rel: P.rel, n: '됨' });
-    $('f-why').value = ''; $('f-date').value = ''; document.querySelectorAll('input[name=act]:checked,input[name=rel]:checked').forEach(function (i) { i.checked = false; });
+    $('f-why').value = ''; $('f-code').value = ''; $('f-pub').value = ''; $('f-date').value = ''; document.querySelectorAll('input[name=act]:checked,input[name=rel]:checked').forEach(function (i) { i.checked = false; });
     lastSig = '';
     done('조치를 기록했어요: ' + sname() + ' · ' + k);
   });

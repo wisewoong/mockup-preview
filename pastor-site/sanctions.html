@@ -48,7 +48,6 @@
     <div id="s-items" hidden></div>
     <p id="s-go"></p>
 
-    <p class="help c-only" hidden><span aria-disabled="true">이의제기 접수는 아직 할 수 없어요</span></p>
     <section class="stack" aria-labelledby="ap-h" data-show="role=adm0|admall"><h3 id="ap-h">이의제기</h3><p class="help">이의제기는 소유자만 할 수 있어요</p></section>
 
     <section class="stack" aria-labelledby="ap-h2" id="ap" data-show="role=owner">
@@ -56,21 +55,21 @@
       <p class="help" id="ap-closed" hidden>이 방송국은 더 쓸 수 없어요. 문의는 <a href="inquiry.html?from=sanc">운영팀 문의</a>로 해 주세요.</p>
       <div class="notice" role="status" id="n-sent" tabindex="-1" data-show="appeal=sent|review"><strong>이의제기를 접수했어요. 결과는 알림으로 알려 드려요 <a href="notifications.html">알림에서 보기 ›</a></strong><p class="small"><span class="tag wait" data-show="appeal=review">검토 중</span></p></div>
       <div class="notice" role="status" data-show="appeal=ok"><strong><span class="tag ok">받아들여짐</span> 조치를 풀었어요</strong><p class="small">해제 시각 <span class="slot">시각</span></p></div>
-      <div class="notice" role="status" data-show="appeal=no"><strong><span class="tag bad">받아들여지지 않음</span></strong><p class="small">사유 <span class="slot">사유</span></p><p class="small">다른 의견이 있으면 <span class="slot">추가 이의제기 가능 여부</span></p></div>
+      <div class="notice" role="status" data-show="appeal=no"><strong><span class="tag bad">받아들여지지 않음</span></strong><p class="small">사유 <span class="slot">사유</span></p><p class="small">같은 조치에는 다시 이의제기할 수 없어요</p></div>
       <div class="notice" role="status" data-show="appeal=more"><strong>내용을 더 보내 주세요</strong><p class="small">요청 내용 <span class="slot">요청 내용</span></p></div>
       <div class="notice danger" role="alert" id="n-fail" tabindex="-1" data-show="appeal=fail"><strong>오류: 보내지 못했어요. 입력한 내용과 파일은 그대로예요</strong><p style="margin-top:8px"><button class="btn lnk" type="button" id="ap-retry" data-icon="retry" data-keep>다시 시도</button></p></div>
-      <p class="help" data-show="appeal=late">이의제기할 수 있는 기간이 지났어요 <span class="slot">기간</span>. 문의는 <a href="inquiry.html?from=sanc">운영팀 문의</a>로 해 주세요.</p>
+      <p class="help" data-show="appeal=late">이의제기할 수 있는 기간이 지났어요. 문의는 <a href="inquiry.html?from=sanc">운영팀 문의</a>로 해 주세요.</p>
 
       <div class="stack panel" data-show="appeal=sent|review|ok|no|more"><h3>내가 보낸 내용</h3><p class="small"><span class="slot">내가 쓴 사유</span></p><p class="small">파일 <span class="slot">파일명</span></p></div>
 
       <form class="stack" id="ap-f" novalidate aria-label="이의제기" data-show="appeal=none|more|fail">
         <div class="field"><label class="label" for="ap-r">사유 (필수)</label>
           <textarea class="textarea" id="ap-r" aria-describedby="ap-rh ap-re"></textarea>
-          <span class="help" id="ap-rh">글자수 <span class="slot">N자 이내</span></span>
+          <span class="help" id="ap-rh">2000자 이내</span>
           <span class="err" id="ap-re" role="alert" hidden></span></div>
         <div class="field"><label class="label" for="ap-fl">증빙 파일</label>
-          <input class="input" id="ap-fl" type="file" multiple aria-describedby="ap-fh ap-fe">
-          <span class="help" id="ap-fh">형식 <span class="slot">형식</span> · 용량 <span class="slot">용량</span> · 개수 <span class="slot">개수</span></span>
+          <input class="input" id="ap-fl" type="file" multiple disabled aria-describedby="ap-fh ap-fe">
+          <span class="help" id="ap-fh">파일 첨부는 곧 지원돼요</span>
           <span class="err" id="ap-fe" role="alert" hidden></span>
           <ul class="plain" id="ap-list"></ul></div>
         <button class="btn primary" type="submit" id="ap-go">이의제기 보내기</button>
@@ -89,7 +88,7 @@
     'station-p': ['방송국 폐쇄 예정', '방송국이 폐쇄될 예정이에요. 폐쇄 전까지 안내에 따라 정산·영상 보관을 정리해야 해요. <span class="slot">폐쇄 전 안내 범위</span>', '', '<p class="small muted">폐쇄 예정 (샘플)</p><ul class="plain"><li>폐쇄 예정일 <span class="slot">날짜</span></li><li>진행 단계 <span class="slot">단계</span></li><li>최소 고지 기간 <span class="slot">기간</span></li></ul>'],
     'station-s': ['방송국 정지', '방송국이 정지됐어요. <span class="slot">정지 중 제한 사항</span>', ''],
     'station-c': ['방송국 폐쇄', '방송국을 더 쓸 수 없어요', ''],
-    // 콘텐츠 조치(5번째 값 true): 분류+설명만, 증거·신고 건수 줄 없음, 이의제기 접수는 아직 없음
+    // 콘텐츠 조치(5번째 값 true): 분류+설명만, 증거·신고 건수 줄 없음
     'blind-live': ['방송 가림', '운영 조치로 시청자에게 영상이 가려졌어요. 송출은 계속돼요.', '<a class="btn lnk" href="live-control.html?op=blinded">채팅 관리로</a>', '', true],
     'blind-vod': ['영상 가림', '운영 조치로 가려진 영상이에요. 시청자는 볼 수 없어요.', '<a class="btn lnk" href="videos.html?op=blocked">영상 관리로</a>', '', true],
     force: ['방송 강제 종료', '운영 조치로 방송이 종료됐어요. 이 방송은 다시 송출할 수 없어요. 녹화본이 있으면 비공개로 남아요.', '<a class="btn lnk" href="live-start.html?op=forced">라이브 시작으로</a>', '', true],
@@ -97,7 +96,7 @@
     ext: ['외부 후원 정보 검토', '운영자가 검토 중이에요. 확정된 조치가 아니에요', '']
   };
   function rows() {
-    var k = d.kind, st = k === 'force' ? 'ended' : d.appeal === 'ok' && !K[k][4] ? 'done' : k === 'ext' ? 'rev' : k === 'station-p' ? 'plan' : 'on';
+    var k = d.kind, st = k === 'force' ? 'ended' : d.appeal === 'ok' && k !== 'force' ? 'done' : k === 'ext' ? 'rev' : k === 'station-p' ? 'plan' : 'on';
     return [{ k: k, st: st }, { k: 'blind-vod', st: 'done' }];
   }
   function tag(st) { return st === 'plan' ? '<span class="tag wait">폐쇄 예정</span>' : st === 'on' ? '<span class="tag bad">적용 중</span>' : st === 'rev' ? '<span class="tag wait">검토 중</span>' : st === 'ended' ? '<span class="tag off">종료 처리됨</span>' : '<span class="tag ok">해제됨</span>'; }
@@ -115,11 +114,10 @@
     var k = K[d.kind], closed = d.kind === 'station-c';
     $('s-kind').textContent = k[0]; $('s-tag').innerHTML = tag(rows()[0].st); $('s-note').innerHTML = k[1]; $('s-go').innerHTML = k[2]; $('s-go').hidden = !k[2]; $('s-items').innerHTML = k[3] || ''; $('s-items').hidden = !k[3];
     $('ap-closed').hidden = !closed;
-    var content = !!k[4];
-    document.querySelectorAll('#s-dlg .c-only').forEach(function (e) { e.hidden = !content; });
-    document.querySelectorAll('#s-dlg .s-only').forEach(function (e) { e.hidden = content; });
-    $('s-why').innerHTML = content ? '외부 후원 유도' : '<span class="slot">사유</span>';
-    if (content) document.querySelectorAll('#s-dlg section[data-show]').forEach(function (e) { e.hidden = true; });
+    var content = !!k[4], station = d.kind.indexOf('station') === 0; // 콘텐츠·방송국 조치는 분류+설명만
+    document.querySelectorAll('#s-dlg .c-only').forEach(function (e) { e.hidden = !(content || station); });
+    document.querySelectorAll('#s-dlg .s-only').forEach(function (e) { e.hidden = content || station; });
+    $('s-why').innerHTML = content || station ? '외부 후원 유도' : '<span class="slot">사유</span>';
     var m = $('s-dlg');
     if (d.dlg === 'detail' && d.s !== 'normal') d.dlg = 'closed';
     if (d.dlg === 'detail' && !m.open) { if (m._i == null) m._i = '0'; m.showModal(); }

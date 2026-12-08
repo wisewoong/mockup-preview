@@ -25,8 +25,8 @@
 
 <main class="wrap"><div class="col wide">
 <!-- 운영 조치 알림(매니저 포함). 자동으로 사라지지 않는다 -->
-<div class="notice danger" role="status" data-show="op=blinded"><strong>운영 조치로 시청자에게 영상이 가려졌어요</strong><p>송출은 계속되고 있어요. 시청자는 영상과 채팅을 볼 수 없어요.</p><dl><dt>사유</dt><dd>외부 후원 유도</dd><dt>설명</dt><dd>샘플 설명: 화면에 계좌번호 안내가 노출됐어요.</dd><dt>조치 시각</dt><dd><span class="slot">일시</span></dd></dl><p><a href="sanctions.html?kind=blind-live" data-show="role=owner|adm0|admall">제재 안내 ›</a> <span aria-disabled="true">이의제기 접수는 아직 할 수 없어요</span></p></div>
-<div class="notice danger" role="status" data-show="op=forced"><strong>운영 조치로 방송이 종료됐어요</strong><p>이 방송은 다시 송출할 수 없어요. 녹화본이 있으면 비공개로 남아요. <a href="live-start.html">새 방송 준비 ›</a></p><dl><dt>사유</dt><dd>외부 후원 유도</dd><dt>설명</dt><dd>샘플 설명: 화면에 계좌번호 안내가 노출됐어요.</dd><dt>조치 시각</dt><dd><span class="slot">일시</span></dd></dl><p><a href="sanctions.html?kind=force" data-show="role=owner|adm0|admall">제재 안내 ›</a> <span aria-disabled="true">이의제기 접수는 아직 할 수 없어요</span></p></div>
+<div class="notice danger" role="status" data-show="op=blinded"><strong>운영 조치로 시청자에게 영상이 가려졌어요</strong><p>송출은 계속되고 있어요. 시청자는 영상과 채팅을 볼 수 없어요.</p><dl><dt>사유</dt><dd>외부 후원 유도</dd><dt>설명</dt><dd>샘플 설명: 화면에 계좌번호 안내가 노출됐어요.</dd><dt>조치 시각</dt><dd><span class="slot">일시</span></dd></dl><p><a href="sanctions.html?kind=blind-live" data-show="role=owner|adm0|admall">제재 안내 ›</a> <span class="muted">이의제기는 소유자가 제재 안내에서 해요</span></p></div>
+<div class="notice danger" role="status" data-show="op=forced"><strong>운영 조치로 방송이 종료됐어요</strong><p>이 방송은 다시 송출할 수 없어요. 녹화본이 있으면 비공개로 남아요. <a href="live-start.html">새 방송 준비 ›</a></p><dl><dt>사유</dt><dd>외부 후원 유도</dd><dt>설명</dt><dd>샘플 설명: 화면에 계좌번호 안내가 노출됐어요.</dd><dt>조치 시각</dt><dd><span class="slot">일시</span></dd></dl><p><a href="sanctions.html?kind=force" data-show="role=owner|adm0|admall">제재 안내 ›</a> <span class="muted">이의제기는 소유자가 제재 안내에서 해요</span></p></div>
 <section data-show="role=mgr">
   <h1>내 역할</h1>
   <p style="margin-top:8px">샘플 방송국 <span class="tag mgr">매니저</span></p>
@@ -47,7 +47,7 @@
   <div class="notice danger" role="alert" data-show="s=limited"><strong>방송국 일부 기능이 제한되어 있어요</strong><p>운영자가 고른 기능만 막혀요. 어떤 기능이 제한됐는지는 <a href="sanctions.html">제재 안내</a>에서 볼 수 있어요. 해제는 운영자가 직접 해요.</p></div>
   <div class="notice" role="status" data-show="s=closing"><strong>방송국이 곧 폐쇄돼요</strong><p>폐쇄 예정일은 <span class="slot">기한</span>이에요. 그 전에 필요한 영상과 정산 내역을 확인해 주세요. 방송과 새 영상 올리기는 폐쇄 예정 중에도 <span class="slot">운영자가 정한 범위</span> 안에서만 할 수 있어요.</p></div>
   <div class="notice danger" role="alert" data-show="s=suspended"><strong>방송국이 정지되었어요</strong><p>사유와 이의제기 방법은 알림에서 볼 수 있어요. <a href="notifications.html">알림에서 보기 ›</a></p></div>
-  <div class="notice danger" role="alert" data-show="s=closed"><strong>방송국이 폐쇄되었어요</strong><p>폐쇄된 방송국에서는 방송과 영상 올리기를 할 수 없어요.</p></div>
+  <div class="notice danger" role="alert" data-show="s=closed"><strong>방송국이 폐쇄되었어요</strong><p>폐쇄된 방송국에서는 방송과 영상 올리기를 할 수 없어요. <a href="sanctions.html?kind=station-c" data-show="role=owner|adm0|admall">제재 안내 ›</a></p></div>
   <div class="notice" data-show="role=owner|admall adj=on"><strong>후원 설정이 조정되었어요</strong><p>운영사 한도가 바뀌어 설정이 자동으로 조정됐어요.</p><p style="margin-top:8px"><a class="btn lnk" href="donation-settings.html?adj=on">후원 설정 보기</a></p></div>
   <!-- 방송 중일 때만 "오늘 할 일" 위에 보이는 방송 상태 카드(평소에는 아래 방송 상태 카드) -->
   <section class="panel live-card" aria-labelledby="h-live-on" data-show="live=on role=owner|admall s=normal|new|limited|suspended|closed">
@@ -62,6 +62,8 @@
   <section class="panel todo" aria-labelledby="h-todo">
     <h2 id="h-todo">오늘 할 일</h2>
     <div data-show="s=normal|limited|suspended|closing|closed|error">
+      <div class="item" data-show="role=owner|adm0|admall s=limited|suspended|closed"><p><strong data-show="s=limited">방송국이 제한 중이에요</strong><strong data-show="s=suspended">방송국이 정지됐어요</strong><strong data-show="s=closed">방송국이 폐쇄됐어요</strong><br><span class="muted small">사유와 범위는 제재 안내에서 볼 수 있어요</span></p><a class="btn lnk" href="sanctions.html">제재 안내</a></div>
+      <div class="item" data-show="role=owner|adm0|admall op=blinded"><p><strong>가려진 방송·영상 1건</strong><br><span class="muted small">운영 조치로 시청자에게 보이지 않아요</span></p><a class="btn lnk" href="sanctions.html?kind=blind-vod">제재 안내</a></div>
       <div class="item" data-show="role=owner|admall"><p><strong>예정 방송을 시작할 시간이에요</strong><br><span class="muted small">샘플 예정 방송 제목</span></p><a class="btn lnk" href="live-start.html" data-show="role=owner|admall s=normal|error">라이브 시작</a><span data-show="role=owner|admall s=limited|suspended|closed"><button class="btn" disabled aria-describedby="why-t2">라이브 시작</button><span class="help" id="why-t2">방송국 상태 때문에 지금은 쓸 수 없어요</span></span></div>
       <div class="item"><p><strong>권리 확인이 필요한 영상 2개</strong><br><span class="muted small">확인 전에는 공개할 수 없어요</span></p><a class="btn lnk" href="videos.html?rt=need">확인하기</a></div>
       <div class="item" data-show="auth=review|rejected|revoked"><p><strong>인증 결과를 확인해 주세요</strong></p><a class="btn lnk" href="#h-auth">보기</a></div>
