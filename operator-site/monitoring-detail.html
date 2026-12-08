@@ -140,8 +140,9 @@
 
 <dialog id="cm-dlg" class="wide" aria-labelledby="cm-t"><h2 id="cm-t">이 댓글을 숨길까요?</h2>
   <p style="margin-top:12px"><strong class="m-nick"></strong></p><blockquote class="quote m-text" style="margin:8px 0 0"></blockquote>
+  <p class="help" id="cm-over-h" hidden>운영 숨김으로 바꾸면 방송국이 해제할 수 없게 돼요.</p>
   <label class="field" style="margin-top:12px"><span class="label">사유(내부 기록) <span class="muted">필수</span></span><textarea class="textarea" id="cm-why" rows="2" maxlength="500" aria-describedby="cm-e"></textarea><span class="err" id="cm-e" hidden>사유를 입력해 주세요.</span></label>
-  <div class="row" style="margin-top:20px;justify-content:flex-end"><button class="btn" type="button" data-close autofocus>취소</button><button class="btn danger" type="button" id="cm-go">숨기기</button></div></dialog>
+  <div class="row" style="margin-top:20px;justify-content:flex-end"><button class="btn" type="button" data-close autofocus>취소</button><button class="btn danger" type="button" id="cm-go">숨기기</button><button class="btn danger" type="button" id="cm-over" hidden>운영 숨김으로 바꾸기</button></div></dialog>
 
 <script src="operator-shell.js"></script>
 <script src="operator-monitoring.js"></script>
@@ -188,20 +189,26 @@
     acts.unshift(['방금', '채팅 가리기 해제', '채팅 ' + target.querySelector('.who').firstChild.textContent.trim(), '', '샘플 운영자', '', t.value.trim()]);
     $('show-dlg').close(); drawMenus(); drawLog(); target.querySelector('.msg-more').focus();
   });
-  // 댓글 ⋯: 숨김이면 해제, 아니면 숨기기
+  // 댓글 ⋯: 숨김이면 해제, 아니면 숨기기. 방송국 숨김에는 운영 숨김으로 바꾸기도 함께
   function drawComments() {
     document.querySelectorAll('.msg[data-c]').forEach(function (m) {
       var old = m.querySelector('.msg-more'); if (old) old.remove();
       var nick = m.querySelector('.who').textContent.trim();
       var x = document.createElement('button'); x.type = 'button'; x.className = 'msg-more'; x.textContent = '⋯'; x.setAttribute('aria-label', nick + ' 댓글 조치'); x.setAttribute('aria-haspopup', 'dialog'); m.appendChild(x);
       x.addEventListener('click', function () {
-        target = m; var d = $('cm-dlg'), hid = !!m.dataset.hid;
-        $('cm-t').textContent = hid ? '숨김을 해제할까요?' : '이 댓글을 숨길까요?'; $('cm-go').textContent = hid ? '해제' : '숨기기'; $('cm-go').className = 'btn ' + (hid ? 'primary' : 'danger');
+        target = m; var d = $('cm-dlg'), hid = !!m.dataset.hid, st = m.dataset.hid === 'st';
+        $('cm-over').hidden = $('cm-over-h').hidden = !st;
+        $('cm-t').textContent = st ? '숨긴 댓글을 어떻게 할까요?' : hid ? '숨김을 해제할까요?' : '이 댓글을 숨길까요?'; $('cm-go').textContent = hid ? '해제' : '숨기기'; $('cm-go').className = 'btn ' + (hid ? 'primary' : 'danger');
         d.querySelector('.m-nick').textContent = nick; d.querySelector('.m-text').textContent = m.querySelector('.body-t').textContent;
         $('cm-why').value = ''; $('cm-e').hidden = true; d._opener = x; d.showModal();
       });
     });
   }
+  $('cm-over').addEventListener('click', function () {
+    var t = $('cm-why'); $('cm-e').hidden = !!t.value.trim(); if (!t.value.trim()) { t.focus(); return; }
+    target.dataset.hid = 'op'; target.querySelector('.mark').innerHTML = '<span class="tag off">가려짐(운영)</span><span></span>'; target.querySelector('.mark span:last-child').textContent = t.value.trim();
+    $('cm-dlg').close(); drawComments(); $('cm-note').hidden = false; $('cm-note').textContent = '운영 숨김으로 바꿨어요.'; target.querySelector('.msg-more').focus();
+  });
   $('cm-go').addEventListener('click', function () {
     var t = $('cm-why'); $('cm-e').hidden = !!t.value.trim(); if (!t.value.trim()) { t.focus(); return; }
     var hid = !!target.dataset.hid, nick = target.querySelector('.who').textContent.trim();
