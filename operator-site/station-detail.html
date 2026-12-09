@@ -212,7 +212,7 @@
     if (g() !== 'limited') return [];
     return k === 'rec' ? curLim : (LIMS[k] || []);
   }
-  var PUB = { limit: 1, suspend: 1, closeconfirm: 1 }; // 방송국에 분류·설명이 보이는 조치
+  var PUB = { limit: 1, suspend: 1, closenotice: 1, closeconfirm: 1 }; // 방송국에 분류·설명이 보이는 조치
   function act() { var r = document.querySelector('input[name=act]:checked'); return r ? r.value : ''; }
   function actName(a) { return a === 'release' ? ({ limited: '제한 해제', suspended: '정지 해제', closing: '폐쇄 예고 해제' }[g()] || '해제') : A[a]; }
   function evN() { return document.querySelectorAll('#f-files [data-ev=ok]').length; }
