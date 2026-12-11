@@ -1,5 +1,6 @@
 /* 문의 접수함·문의 상세 전용 (신규 색 토큰 없음). 모바일 카드 .iq: 1행 요약+상태 / 2행 유형·날짜·담당 / 3행 기한 / 전체 폭 [상세] */
 .iq td.c-req .tag { margin-left: 6px; }
+.iq td.c-title { overflow-wrap: anywhere; } /* 공백 없는 긴 제목이 표를 늘리지 않게 */
 @media (max-width: 1023px) {
   .tbl-wrap.cards.iq tr[hidden] { display: none; }
   .tbl-wrap.cards.iq tr { gap: 4px 8px; }

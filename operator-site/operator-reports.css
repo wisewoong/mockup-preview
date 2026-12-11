@@ -23,24 +23,24 @@
   .filters .chips { flex: 1 1 100%; }
   .filters label.row { width: auto; }
   .tbl-wrap.cards tr[hidden] { display: none; }
-  .tbl-wrap.cards:not(.v) tr { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
-  .tbl-wrap.cards:not(.v) tr > td { width: auto; }
-  .tbl-wrap.cards:not(.v) tr > td::before { display: none !important; }
-  .tbl-wrap.cards:not(.v) tr > td:nth-child(3) { order: 1; flex: 1 1 calc(100% - 104px); font-weight: 700; font-size: 1.05rem; }
-  .tbl-wrap.cards:not(.v) tr > td:nth-child(5) { order: 2; flex: none; }
-  .tbl-wrap.cards:not(.v) tr > td:nth-child(2) { order: 3; }
-  .tbl-wrap.cards:not(.v) tr > td:nth-child(1) { order: 4; }
-  .tbl-wrap.cards:not(.v) tr > td:nth-child(6) { order: 5; }
-  .tbl-wrap.cards:not(.v) tr > td:nth-child(4) { order: 6; width: 100%; font-size: .85rem; color: var(--muted); }
-  .tbl-wrap.cards:not(.v) tr > td:nth-child(4)::before { display: inline !important; content: "신고 "; }
-  .tbl-wrap.cards:not(.v) tr > td:nth-child(4)::after { content: "건 (참고)"; }
-  .tbl-wrap.cards:not(.v) tr > td:nth-child(7) { order: 7; width: 100%; }
+  .tbl-wrap.cards.rp tr { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+  .tbl-wrap.cards.rp tr > td { width: auto; }
+  .tbl-wrap.cards.rp tr > td::before { display: none !important; }
+  .tbl-wrap.cards.rp tr > td:nth-child(3) { order: 1; flex: 1 1 calc(100% - 104px); font-weight: 700; font-size: 1.05rem; }
+  .tbl-wrap.cards.rp tr > td:nth-child(5) { order: 2; flex: none; }
+  .tbl-wrap.cards.rp tr > td:nth-child(2) { order: 3; }
+  .tbl-wrap.cards.rp tr > td:nth-child(1) { order: 4; }
+  .tbl-wrap.cards.rp tr > td:nth-child(6) { order: 5; }
+  .tbl-wrap.cards.rp tr > td:nth-child(4) { order: 6; width: 100%; font-size: .85rem; color: var(--muted); }
+  .tbl-wrap.cards.rp tr > td:nth-child(4)::before { display: inline !important; content: "신고 "; }
+  .tbl-wrap.cards.rp tr > td:nth-child(4)::after { content: "건 (참고)"; }
+  .tbl-wrap.cards.rp tr > td:nth-child(7) { order: 7; width: 100%; }
   
-  .tbl-wrap.cards:not(.v) tr > td:nth-child(3) .small { font-weight: 400; }
+  .tbl-wrap.cards.rp tr > td:nth-child(3) .small { font-weight: 400; }
   .lock-row td:nth-child(6) .small { display: block; }
 }
 
-/* 이의제기·심사 상세 공용: 읽기 전용 dl (신규 색 토큰 없음). 위 카드 nth-child 규칙은 신고 목록 전용이라 :not(.v)로 한정 */
+/* 이의제기·심사 상세 공용: 읽기 전용 dl (신규 색 토큰 없음). 위 카드 nth-child 규칙은 신고 목록 전용이라 .rp로 한정 */
 .kv { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 16px; margin: 8px 0 0; }
 .kv dt { color: var(--muted); }
 .kv dd { margin: 0; overflow-wrap: anywhere; }
